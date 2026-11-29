@@ -418,6 +418,10 @@ func legacyUpgradeSQLCommand(t *testing.T, cfg config.Config, program string, ar
 		t.Fatal(err)
 	}
 	var command *exec.Cmd
+	// --no-defaults still reads .mylogin.cnf, while --no-login-paths is not
+	// supported by the MySQL8.0 client. Override the documented login-file path
+	// with an absent path in a fresh private directory on both client versions.
+	loginFile := filepath.Join(t.TempDir(), "absent.mylogin.cnf")
 	if container := os.Getenv("CLOUDNEST_TEST_MYSQL_CONTAINER"); container != "" {
 		if len(container) != 64 {
 			t.Fatal("expected the full disposable container ID")
@@ -435,7 +439,7 @@ func legacyUpgradeSQLCommand(t *testing.T, cfg config.Config, program string, ar
 		if err != nil || string(bytes.TrimSpace(mapping)) != parsed.Addr {
 			t.Fatal("SQL container does not match guarded DSN")
 		}
-		base := []string{"exec", "-i", "-e", "MYSQL_PWD=" + parsed.Passwd, container, program, "--no-defaults", "--no-login-paths", "--protocol=TCP", "--host=127.0.0.1", "--port=3306", "--user=" + parsed.User}
+		base := []string{"exec", "-i", "-e", "MYSQL_PWD=" + parsed.Passwd, "-e", "MYSQL_TEST_LOGIN_FILE=" + loginFile, container, program, "--no-defaults", "--protocol=TCP", "--host=127.0.0.1", "--port=3306", "--user=" + parsed.User}
 		command = exec.CommandContext(t.Context(), "docker", append(base, args...)...)
 	} else {
 		binary := program
@@ -446,9 +450,9 @@ func legacyUpgradeSQLCommand(t *testing.T, cfg config.Config, program string, ar
 		if prefix != "" {
 			binary = filepath.Join(prefix, "bin", program)
 		}
-		base := []string{"--no-defaults", "--no-login-paths", "--protocol=TCP", "--host=" + host, "--port=" + port, "--user=" + parsed.User}
+		base := []string{"--no-defaults", "--protocol=TCP", "--host=" + host, "--port=" + port, "--user=" + parsed.User}
 		command = exec.CommandContext(t.Context(), binary, append(base, args...)...)
-		command.Env = []string{"PATH=" + os.Getenv("PATH"), "MYSQL_PWD=" + parsed.Passwd}
+		command.Env = []string{"PATH=" + os.Getenv("PATH"), "MYSQL_PWD=" + parsed.Passwd, "MYSQL_TEST_LOGIN_FILE=" + loginFile}
 	}
 	return command
 }

@@ -64,7 +64,8 @@ def main():
                 result = subprocess.run(['ps', '-axo', 'pid,rss,comm'], capture_output=True, text=True, timeout=3, check=True)
                 row['processes'] = [line.strip() for line in result.stdout.splitlines()
                                     if 'ollama' in line.lower() or 'llama-server' in line.lower()
-                                    or 'integration.test' in line or ' integration.tes' in line]
+                                    or 'integration.test' in line or ' integration.tes' in line
+                                    or 'cloudnest-heif' in line]
             except Exception as error:
                 row['process_error'] = type(error).__name__
             output.write(json.dumps(row, ensure_ascii=False, allow_nan=False) + '\n')
