@@ -1,0 +1,208 @@
+{
+  "utc": "2026-11-29T00:14:08.181950+00:00",
+  "production_base": "dce05f218f263e57577a393442a88679b611b56b",
+  "baseline": "6e2c8792b343f41348bc728f6eb2accab51a010b",
+  "production_sources_unchanged": true,
+  "final_case_seconds": 18.91,
+  "final_package_seconds": 21.834,
+  "raw_run_report": {
+    "path": "/tmp/cloudnest-workspace-upgrade-report-reviewed-final.json",
+    "bytes": 3177,
+    "sha256": "baaf700b333ee72407fd2e538086379e90e4a7b61e11e7965defb739be45544c"
+  },
+  "published_report": {
+    "path": "/Users/xingyuzhao/.codex/worktrees/g08-macos-files/cloudnest/docs/remediation/WORKSPACE-UPGRADE-RECOVERY-20261129.json",
+    "bytes": 3423,
+    "sha256": "ebfd123cc0856128aa22dffb114919a6aea166621cb29706ebf80c48d7948518"
+  },
+  "code_sha256": {
+    "cloudnest_go/integration/legacy_workspace_upgrade_test.go": "fba21196e1d0b240af7d2897387172182c00a01e6c42a9a6f10c2a7232a6ca31",
+    "scripts/test-workspace-upgrade.sh": "eaef9fa0571a16dfa043bfe4f844ac2a58c56d378a4f5e449f3ea6ec74a37eac",
+    "scripts/test-ai-search.sh": "302b8132a1503e5962241846beccce99d1e17d6fb2b21c7b3df69d7d7d1638d1",
+    "scripts/test-integration.sh": "85f72cdeb84fa09e19917a8e10da1a0c3e5af07e5afec38a4f570a1bc1f05b44",
+    ".github/workflows/backend.yml": "ce875525a25d04502d9b7c402d63f718d9ea1ea9aaa8904567041f0919cd79ad"
+  },
+  "logs": [
+    {
+      "path": "/tmp/cloudnest-workspace-upgrade-initial-20261128.log",
+      "bytes": 4880,
+      "sha256": "720b3a3869e7f9e9e0c6ff2849fbf225aeb713834060118d85619de3f3f246c7"
+    },
+    {
+      "path": "/tmp/cloudnest-workspace-upgrade-v2-20261128.log",
+      "bytes": 1959,
+      "sha256": "be1e62a98e8cdf843a1e15ed7bffcadd3c31ac14c145de384c216e6bd6b1653f"
+    },
+    {
+      "path": "/tmp/cloudnest-workspace-upgrade-backup-v1-20261128.log",
+      "bytes": 5031,
+      "sha256": "00274c283c231443ba22d828c716ab04e8183ebeb98eda3b7338cf995f371c8c"
+    },
+    {
+      "path": "/tmp/cloudnest-workspace-upgrade-backup-v2-20261128.log",
+      "bytes": 2233,
+      "sha256": "fa421fdfc2c9d79f2fad212d7377a7305de172baf1ab139e615c856db6d1f76d"
+    },
+    {
+      "path": "/tmp/cloudnest-workspace-upgrade-runner-final.log",
+      "bytes": 2233,
+      "sha256": "efd03abddecf9e022064ddef457d3e807b5335f2a70b160f8dd94434f7797e14"
+    },
+    {
+      "path": "/tmp/cloudnest-workspace-upgrade-runner-startup-final.log",
+      "bytes": 4991,
+      "sha256": "f129befff8a8e6259d8aa21ac6d7c494851b612965ef804469ad9214ae3e1dcc"
+    },
+    {
+      "path": "/tmp/cloudnest-workspace-upgrade-runner-startup-diagnostic.log",
+      "bytes": 5114,
+      "sha256": "66a10e84f1465c8305fb371bc2816b547f9ffd6844a5224ca3004712d262613d"
+    },
+    {
+      "path": "/tmp/cloudnest-workspace-upgrade-runner-schema-final.log",
+      "bytes": 2233,
+      "sha256": "82f80fd698f794ccc00271fa61ee83a37d8125659714c817e2f7a96ecfcd4046"
+    },
+    {
+      "path": "/tmp/cloudnest-workspace-upgrade-runner-reviewed-final.log",
+      "bytes": 2233,
+      "sha256": "3d550fed1060188dbc91672e201215e98c7037328a44dc0f9a6bc95feeee0695"
+    },
+    {
+      "path": "/tmp/cloudnest-mysql-client-install-20261128.log",
+      "bytes": 1146,
+      "sha256": "47b55c09dcab56eedbb7ae87ee344e840c30c53952c5ad4b5873d98a32863b6b"
+    }
+  ],
+  "initial_failures": [
+    {
+      "stage": "initial compile",
+      "reason": "Unused strings import; no case executed."
+    },
+    {
+      "stage": "first backup extension",
+      "case_seconds": 9.6,
+      "package_seconds": 11.571,
+      "reason": "Existing private MySQL prefix did not contain mysqldump. No SQL backup/recovery acceptance claimed."
+    },
+    {
+      "stage": "startup assertion",
+      "case_seconds": 11.07,
+      "package_seconds": 12.93,
+      "reason": "New binary correctly rejected an earlier version-upload-binding schema gate; test incorrectly demanded the later workspace-root message."
+    },
+    {
+      "stage": "diagnostic confirmation",
+      "case_seconds": 10.94,
+      "package_seconds": 12.641,
+      "reason": "Retained exact public version-upload-binding migration error. Final checks require the observed explicit gate plus unchanged schema fingerprints, not just any process exit."
+    }
+  ],
+  "prior_successes": [
+    {
+      "stage": "actual old/new upgrade only",
+      "case_seconds": 15.0,
+      "package_seconds": 17.889
+    },
+    {
+      "stage": "offline SQL/files recovery and corruption",
+      "case_seconds": 17.49,
+      "package_seconds": 19.244
+    },
+    {
+      "stage": "reproducible runner/report",
+      "case_seconds": 18.64,
+      "package_seconds": 21.36
+    },
+    {
+      "stage": "schema before/after rejection",
+      "case_seconds": 18.83,
+      "package_seconds": 21.582
+    }
+  ],
+  "client_runtime": {
+    "prefix": "/Users/xingyuzhao/.codex/runtimes/cloudnest-mysql-client-8.4.13.1-5w5rd3kj/opt/mysql-client@8.4",
+    "manifest": {
+      "mysql-client@8.4": {
+        "version": "8.4.13.1",
+        "bottle": {
+          "cellar": "/opt/homebrew/Cellar",
+          "url": "https://ghcr.io/v2/homebrew/core/mysql-client/8.4/blobs/sha256:1df53a76760205288ac5424dff46748bc3cc149f1d3ac71415f48fd6615e9841",
+          "sha256": "1df53a76760205288ac5424dff46748bc3cc149f1d3ac71415f48fd6615e9841"
+        }
+      },
+      "zlib-ng-compat": {
+        "version": "2.3.3",
+        "bottle": {
+          "cellar": ":any",
+          "url": "https://ghcr.io/v2/homebrew/core/zlib-ng-compat/blobs/sha256:0daac190c96363dd46141a34ab1c3031acbc7016aa2648b2bf2ac8cfb1718505",
+          "sha256": "0daac190c96363dd46141a34ab1c3031acbc7016aa2648b2bf2ac8cfb1718505"
+        }
+      },
+      "zstd": {
+        "version": "1.6.0",
+        "bottle": {
+          "cellar": ":any",
+          "url": "https://ghcr.io/v2/homebrew/core/zstd/blobs/sha256:78df508100eba34ed911f4e3ced121d5d001f1a340ae800f38f2325df56bfe2a",
+          "sha256": "78df508100eba34ed911f4e3ced121d5d001f1a340ae800f38f2325df56bfe2a"
+        }
+      },
+      "openssl@4": {
+        "version": "4.1.0",
+        "bottle": {
+          "cellar": "/opt/homebrew/Cellar",
+          "url": "https://ghcr.io/v2/homebrew/core/openssl/4/blobs/sha256:d239639f77a275caa217707e126790b3f5f5c86e5bc6e2a996e5df7fdaed44a6",
+          "sha256": "d239639f77a275caa217707e126790b3f5f5c86e5bc6e2a996e5df7fdaed44a6"
+        }
+      }
+    },
+    "installer": {
+      "path": "/tmp/cloudnest-prepare-mysql-client-20261128.py",
+      "bytes": 4739,
+      "sha256": "fb5535b0ab7e640768c6c2f567a686a9072d27ad6eabd06494e994535aae5214"
+    },
+    "note": "Only private official bottles relocated and ad-hoc signed. Actual client version8.4.13; package8.4.13.1. No global Homebrew/service change."
+  },
+  "hygiene": {
+    "repository_check_passed": true,
+    "shell_syntax_passed": true,
+    "diff_check_passed": true
+  },
+  "ci_status": "New Linux8.0 upgrade/recovery job and expanded ^TestAI selector require exact-SHA publication and actual log verification.",
+  "previous_ci": {
+    "commit": "dce05f218f263e57577a393442a88679b611b56b",
+    "all_jobs_succeeded": true,
+    "native_run": 46157694268,
+    "backend_run": 46157694265,
+    "actual_logs_read": [
+      141017859703,
+      141017860033,
+      141017860175
+    ],
+    "macos26": {
+      "full_seconds": 168.196,
+      "non_utc_seconds": 12.26,
+      "photos_seconds": 28.93
+    },
+    "xcode27": {
+      "full_seconds": 237.589,
+      "non_utc_seconds": 12.037,
+      "photos_seconds": 66.83
+    },
+    "backend": {
+      "full_seconds": 494.248,
+      "network_seconds": 97.862,
+      "filtered_ai_seconds": 101.908
+    },
+    "coverage_gap": "Original test-ai-search filter excluded new Summary/Generation integration families. Local50 passed on dce05f2; expanded CI selector is part of this next batch. Do not attribute missing cases to old green CI."
+  },
+  "limitations": [
+    "Synthetic private database, not a production-data migration",
+    "Offline same absolute DATA_DIR, not portable path relocation or online backup",
+    "64MiB/1024-file fixture copy limits, not large-backup throughput",
+    "No real power-loss, multi-volume or concurrent malicious filesystem guarantee",
+    "Plain SHA256 detects corruption but is not a signed/authenticated backup",
+    "This test keeps fixture Redis/JWT state for version compatibility; incident revocation/key/FRP/Keychain recovery policy is not covered.",
+    "No production-data copy or conversion performed; general model AutoMigrate versioning and other G10/G11 requirements remain open."
+  ]
+}

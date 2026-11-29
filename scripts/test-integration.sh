@@ -43,6 +43,7 @@ docker exec -e MYSQL_PWD=cloudnest-disposable-test "$mysql_id" mysql -u root \
 mysql_addr=$(docker port "$mysql_id" 3306/tcp)
 redis_addr=$(docker port "$redis_id" 6379/tcp)
 export CLOUDNEST_TEST_DISPOSABLE=1
+export CLOUDNEST_TEST_MYSQL_CONTAINER="$mysql_id"
 export CLOUDNEST_TEST_MYSQL_DSN="cloudnest_test:cloudnest-disposable-test@tcp($mysql_addr)/cloudnest_test?charset=utf8mb4&parseTime=True&loc=UTC"
 export CLOUDNEST_TEST_REDIS_ADDR="$redis_addr"
 # The 286-case suite can exceed eight minutes on local Docker/macOS.
