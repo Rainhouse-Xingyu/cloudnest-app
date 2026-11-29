@@ -120,6 +120,8 @@ def run():
 CREATE DATABASE cloudnest_test;
 CREATE USER 'cloudnest_test'@'127.0.0.1' IDENTIFIED BY 'cloudnest-disposable-test';
 GRANT ALL PRIVILEGES ON cloudnest_test.* TO 'cloudnest_test'@'127.0.0.1';
+CREATE USER 'cloudnest_schema_reader'@'127.0.0.1' IDENTIFIED BY 'cloudnest-disposable-test';
+GRANT SELECT,EXECUTE,SHOW VIEW ON cloudnest_test.* TO 'cloudnest_schema_reader'@'127.0.0.1';
 """, text=True, check=True)
                 environment = dict(os.environ,
                     CLOUDNEST_TEST_DISPOSABLE='1', CLOUDNEST_TEST_SWIFT='1',

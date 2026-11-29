@@ -7,6 +7,7 @@ import (
 
 func TestMaintenanceRejectsAmbiguousTargetsAndPasswordArguments(t *testing.T) {
 	for _, args := range [][]string{
+		{"audit-schema", "extra"},
 		{"plan-mysql-time", "extra"},
 		{"audit-mysql-time", "extra"},
 		{"reconcile-frp-reservation", "0"}, {"reconcile-frp-reservation", "1", "CHG-42"}, {"reconcile-frp-reservation", "1", "--confirm-decommissioned", ""}, {"reconcile-frp-reservation", "1", "--confirm-decommissioned", "invalid\nreference"},

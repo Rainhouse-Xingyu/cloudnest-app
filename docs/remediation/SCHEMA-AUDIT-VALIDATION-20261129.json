@@ -1,0 +1,356 @@
+{
+  "utc": "2026-11-29T00:50:01.423800+00:00",
+  "published_parent": "037f55b7d12d36dec02eacd5e19d0afbb890ef22",
+  "local_code_commit_for_recovery": "427b7e2a2cfcca8e56b26f55179c5eaec36f8215",
+  "publication_note": "The local code commit is amended only with final evidence/docs before publishing; production/test/script file hashes below are unchanged.",
+  "schema_format_version": 1,
+  "actual_cases": [
+    {
+      "name": "TestSchemaAuditDetectsDefinitionAndLedgerDriftWithoutReadingData",
+      "seconds": 4.29
+    },
+    {
+      "name": "TestSchemaAuditRejectsOversizedDefinitionWithoutPartialFingerprint",
+      "seconds": 0.32
+    },
+    {
+      "name": "TestSchemaAuditStoredObjectsAndHiddenDefinitionPrivileges",
+      "seconds": 0.61
+    },
+    {
+      "name": "TestSchemaAuditRejectsDDLBetweenObservations",
+      "seconds": 0.33
+    },
+    {
+      "name": "TestSchemaAuditBoundsTotalMetadataRows",
+      "seconds": 0.64
+    },
+    {
+      "name": "TestSchemaAuditDatabaseDefaultsAndPartitionDrift",
+      "seconds": 0.6
+    }
+  ],
+  "actual_package_seconds": 8.522,
+  "schema_probe": {
+    "metadata_rows": 702,
+    "groups": 15,
+    "fingerprint": "463ae0e9b878a78957e5adcff71232ed90d97d6a09b9e18b5898183ab363bde7",
+    "note": "This fingerprint belongs to the synthetic probe schema, not a production migration baseline."
+  },
+  "go_validation": {
+    "commands": [
+      "make check",
+      "make test"
+    ],
+    "all_passed": true,
+    "includes_vet_build_full_unit_race": true
+  },
+  "source_pins": {
+    "count": 577,
+    "release_unchanged": true,
+    "recovery_unchanged": true,
+    "only_followup_code_delta": [
+      "cloudnest_go/integration/legacy_workspace_upgrade_test.go"
+    ],
+    "delta_reason": "Replace test-private six-group schema snapshot with production bounded audit in the opt-in legacyupgrade harness; not compiled by ordinary unit or six schema tests."
+  },
+  "code_sha256": {
+    "cloudnest_go/internal/store/schema_audit.go": "b042164934b3e9fad17d86e5a4f4c29a32ef460d00029dec1eeea55275ad742b",
+    "cloudnest_go/cmd/server/main.go": "64f9e1cc087b1e2a98cfc20a491755a430543d71ba37f93f20478cbcefb1d76b",
+    "cloudnest_go/cmd/server/maintenance.go": "6055174015a7d155f65488b490e3eef0b790dee48a28e1ffb776d519c4a2f102",
+    "cloudnest_go/cmd/server/maintenance_test.go": "a995fc0cc7b98c3314a7669cbfc5aeb534ea94b0e91b779586f9060ea776c4e3",
+    "cloudnest_go/integration/schema_audit_test.go": "fc176c7e00a85b8be32b801aac5179f403afae4cd13f8e0344a13931bc6004ff",
+    "cloudnest_go/integration/legacy_workspace_upgrade_test.go": "8e607712a4af10e9016e5cdaee6dd3ea4fdd56467d98a24bdeecf81923aae346",
+    "scripts/test-macos-backend.py": "4c340dc7789a274504d73009227caefa4b0ab5751578ffe454d3826b13006905",
+    "scripts/test-integration.sh": "89bf40bfec43907529b9b144ba10a74b1edac649bdaad3d269306213638a16c5"
+  },
+  "actual_legacy_recovery": {
+    "case_seconds": 19.14,
+    "package_seconds": 20.886,
+    "report": {
+      "after_binary_sha256": "c972d64de12d075809156dacab75ae2094e14c9efa500b6888a31e661975f6ce",
+      "before_binary_sha256": "fc18a13a17a479c1bf10ef7c221bc26a286bedd2b3b1068dc16b265f3bcac428",
+      "build_after_commit": "427b7e2a2cfcca8e56b26f55179c5eaec36f8215",
+      "build_before_archive_sha256": "d993c09d17f7b9a4325578f5dddbd76cd675d23bdea774d32c5c312aff023953",
+      "build_before_commit": "6e2c8792b343f41348bc728f6eb2accab51a010b",
+      "build_go_version": "go version go1.26.11 darwin/arm64",
+      "business_snapshot_sha256": "08d8fe4a7ed8918e221f6ac3b0cc2a052a10432d6560fde7e8d61d1758dd6e47",
+      "checks": [
+        "old binary created pre-root schema",
+        "actual legacy API users/workspace/membership/upload/version/grant",
+        "owner versions1/2 and explicit-reader version1 byte equality in four server phases",
+        "ungranted legacy member denied private file in all four phases",
+        "checked legacy business records unchanged after migration twice",
+        "old workspace root remains NULL",
+        "new workspace gets isolated root",
+        "unmigrated and restored schema rejected by actual new startup without implicit migration",
+        "corrupt SQL rejected without changing current database",
+        "SQL plus staged physical manifest restored",
+        "old binary serves restored backup",
+        "restored backup re-upgraded and served by new binary"
+      ],
+      "completed": true,
+      "corrupt_sql_rejected_before_execution": true,
+      "finished_utc": "2026-11-29T00:48:18.095543Z",
+      "go_version": "go1.26.11",
+      "harness_sha256": "8e607712a4af10e9016e5cdaee6dd3ea4fdd56467d98a24bdeecf81923aae346",
+      "limitations": [
+        "Synthetic private database, not a production-data migration",
+        "Offline same absolute DATA_DIR, not portable path relocation or online backup",
+        "64MiB/1024-file fixture copy limits, not large-backup throughput",
+        "No real power-loss, multi-volume or concurrent malicious filesystem guarantee",
+        "Plain SHA256 detects corruption but is not a signed/authenticated backup"
+      ],
+      "mysql_server_version": "8.4.13",
+      "mysqldump_version": "mysqldump  Ver 8.4.13 for macos27.2 on arm64 (Homebrew)",
+      "original_schema_sha256": "89cb908840e8e10b0d1e7c0e56165a98c53abea2a882fc217eba270d20de412f",
+      "passed": true,
+      "physical_files": {
+        "storage/.managed-v1/202611/blob-200c371012f86dbeabc4c5c19c8b9533d9d7e5145c1c18fdade4622e3fe4e3b5": "58db2e63f5215079060d208f579ff26d1d67f81dea2d4ed97fd4feb5904ccb42",
+        "storage/.managed-v1/202611/blob-22fb1e8c8e575bc4ed35d1524fde234334347aae9c3d46bb06cd6b9410e50af4": "3691d17d902d92b4d43067b569d8b8f9ffc4794a6c2210dabcac58854f355fb6",
+        "storage/.managed-v1/202611/blob-f4a77dc8a47349de6c2dd128975877bf473ed7ab32fbec3f55e219ca4c0900d3": "7029404fdfaf0b46654275e828d9bd66e8319725f93cbe587f34a4b28062cea8",
+        "storage/.transfer-admission-v1": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "storage/.transfer-volume-v1": "7c69e9dff5b45c167d114847d92a89d5247bc8381e45a67bef3b0dbc7a4d61a1"
+      },
+      "platform": "darwin/arm64",
+      "restored_schema_sha256": "89cb908840e8e10b0d1e7c0e56165a98c53abea2a882fc217eba270d20de412f",
+      "schema": "cloudnest-legacy-workspace-upgrade-v1",
+      "seconds": 19.122347875,
+      "sql_bytes": 62398,
+      "sql_sha256": "4dad5176186e367c31dd81212a9ae53bd73be06e68d44ff4b378bea520d226cc",
+      "started_utc": "2026-11-29T00:47:58.973205Z",
+      "unmigrated_startup_gates": [
+        "version_upload_binding",
+        "version_upload_binding"
+      ]
+    }
+  },
+  "earlier_attempts": [
+    {
+      "log": "initial",
+      "package_seconds": 1.846,
+      "result": "failure",
+      "reason": "Fixture index order change allowed InnoDB to discard its implicit FK index; restoring then failed with Error1553. Parent-T helper also obscured subtest attribution. Both fixture issues corrected."
+    },
+    {
+      "log": "v2",
+      "package_seconds": 6.835,
+      "result": "failure",
+      "reason": "Same ALTER dropping/readding identically named FK rejected with Error1826. Ordinary disposable DB user lacks CREATE USER (Error1227). Split fixture DDL; provision restricted reader in disposable runners."
+    },
+    {
+      "log": "v3",
+      "package_seconds": 7.763,
+      "result": "pass",
+      "scope": "Three initial schema cases, before concurrent/aggregate/partition extensions."
+    },
+    {
+      "log": "final",
+      "package_seconds": 7.929,
+      "result": "pass",
+      "scope": "Five cases, before database-default/partition extension."
+    },
+    {
+      "log": "complete",
+      "package_seconds": 3.876,
+      "result": "failure",
+      "reason": "Partition catalog mistakenly selected nonexistent engine column (Error1054). Engine remains covered by table catalog; query corrected against official PARTITIONS columns."
+    },
+    {
+      "log": "reviewed",
+      "package_seconds": 8.696,
+      "result": "pass",
+      "scope": "Six cases, before explicit server-version equality check."
+    }
+  ],
+  "prior_published_commit_ci": {
+    "commit": "037f55b7d12d36dec02eacd5e19d0afbb890ef22",
+    "all_green": true,
+    "backend_run": 46206912208,
+    "native_run": 46206912130,
+    "linux_upgrade": {
+      "job": 141171599613,
+      "case_seconds": 18.71,
+      "package_seconds": 19.733,
+      "sql_bytes": 61972,
+      "sql_sha256": "63121aa59c93eaf65ca46dfe1db1e4df19ed5a507dd2a6a4894b267d5e3f45ad"
+    },
+    "backend": {
+      "job": 141171599668,
+      "full_seconds": 411.747,
+      "network_seconds": 97.602,
+      "ai_seconds": 99.58,
+      "ai_top_level_pass": 50,
+      "ai_skips": 0,
+      "new_summary_generation_cases_verified": true
+    },
+    "native": [
+      {
+        "job": 141171599193,
+        "platform": "macOS26",
+        "full_seconds": 151.165,
+        "non_utc_seconds": 9.526
+      },
+      {
+        "job": 141171599443,
+        "platform": "Xcode27",
+        "full_seconds": 219.833,
+        "non_utc_seconds": 9.957
+      }
+    ],
+    "other_passed_jobs": [
+      141171599433,
+      141171599590,
+      141171599678,
+      141171599688
+    ],
+    "raw_acceptance_job_logs_read": [
+      141171599613,
+      141171599668,
+      141171599193,
+      141171599443
+    ]
+  },
+  "this_batch_ci": "Pending publication of final audit commit; prior CI does not validate new audit code.",
+  "artifacts": [
+    {
+      "path": "/tmp/cloudnest-schema-audit-go-release-20261129.log",
+      "bytes": 1500,
+      "sha256": "23839698b494f48772cb7f736396db9d9218c5a28499d272be5468bd223d70a6"
+    },
+    {
+      "path": "/tmp/cloudnest-schema-audit-initial-20261129.log",
+      "bytes": 6699,
+      "sha256": "5e854d50aa10b7f661e2dd0f47f67758af661bf07d6ab76276b7560ea4f46667"
+    },
+    {
+      "path": "/tmp/cloudnest-schema-audit-v2-20261129.log",
+      "bytes": 8731,
+      "sha256": "875844080b426844cdf391b0c515c14d719d19cb7e80ef82ffd61d063bc34f44"
+    },
+    {
+      "path": "/tmp/cloudnest-schema-audit-v3-20261129.log",
+      "bytes": 4518,
+      "sha256": "743b45d632883ebad12efc0abac45da3945f4d175b8de5ad88e37f7a9f0196f6"
+    },
+    {
+      "path": "/tmp/cloudnest-schema-audit-final-20261129.log",
+      "bytes": 5089,
+      "sha256": "cb2582cc683c202b8fe02e3f3c4c509fc78b2234d8d1ee77e913f015821604a7"
+    },
+    {
+      "path": "/tmp/cloudnest-schema-audit-complete-20261129.log",
+      "bytes": 10052,
+      "sha256": "0c58b87129fb59908a40867d69c894c101b346c80c0bad7daeee95629d3a0999"
+    },
+    {
+      "path": "/tmp/cloudnest-schema-audit-reviewed-20261129.log",
+      "bytes": 5396,
+      "sha256": "8a82d6c8655745501a6e85c9a0accbf366afc2356ba22f41b25bc256b288a998"
+    },
+    {
+      "path": "/tmp/cloudnest-schema-audit-release-20261129.log",
+      "bytes": 5401,
+      "sha256": "19a8d42b7b1cf0d9d7fe782dea8bb0645041ed502c57b95b3d805ff97942d994"
+    },
+    {
+      "path": "/tmp/cloudnest-workspace-upgrade-production-audit-20261129.log",
+      "bytes": 2233,
+      "sha256": "c2d74d65f25ba3722f867238eb928b1f2a623bcd0b33c8a63d77c8504ec27c31"
+    },
+    {
+      "path": "/tmp/cloudnest-workspace-upgrade-report-production-audit-20261129.json",
+      "bytes": 3178,
+      "sha256": "997c6971f6fa00718a3377f5ad62805ce4ac65eadfb8cdcbae8da62ef0cda6d4"
+    },
+    {
+      "path": "/tmp/cloudnest-schema-audit-source-initial-20261129.json",
+      "bytes": 71947,
+      "sha256": "cc9b3f52a3af422f10f62bf80c7f6910e21f4dfb702a9646c7dec0113c1d0675"
+    },
+    {
+      "path": "/tmp/cloudnest-schema-audit-source-initial-after-20261129.json",
+      "bytes": 71947,
+      "sha256": "cc9b3f52a3af422f10f62bf80c7f6910e21f4dfb702a9646c7dec0113c1d0675"
+    },
+    {
+      "path": "/tmp/cloudnest-schema-audit-source-v2-20261129.json",
+      "bytes": 71947,
+      "sha256": "8035edaeb267bd411983111077488985c3ae527eda6d7016fef22990a05a5b4f"
+    },
+    {
+      "path": "/tmp/cloudnest-schema-audit-source-v2-after-20261129.json",
+      "bytes": 71947,
+      "sha256": "8035edaeb267bd411983111077488985c3ae527eda6d7016fef22990a05a5b4f"
+    },
+    {
+      "path": "/tmp/cloudnest-schema-audit-source-v3-20261129.json",
+      "bytes": 71947,
+      "sha256": "c43ac3aaa613463e81166ece016a44eb96b071b1782cb38862adc642e99a46d2"
+    },
+    {
+      "path": "/tmp/cloudnest-schema-audit-source-v3-after-20261129.json",
+      "bytes": 71947,
+      "sha256": "c43ac3aaa613463e81166ece016a44eb96b071b1782cb38862adc642e99a46d2"
+    },
+    {
+      "path": "/tmp/cloudnest-schema-audit-source-final-20261129.json",
+      "bytes": 71947,
+      "sha256": "76f94a2220d256316db565ff6cb2c1241814c161e2662ed7b8e4a6ba75399fca"
+    },
+    {
+      "path": "/tmp/cloudnest-schema-audit-source-final-after-20261129.json",
+      "bytes": 71947,
+      "sha256": "76f94a2220d256316db565ff6cb2c1241814c161e2662ed7b8e4a6ba75399fca"
+    },
+    {
+      "path": "/tmp/cloudnest-schema-audit-source-complete-20261129.json",
+      "bytes": 71947,
+      "sha256": "3e9df196117e21816cc0bc141c0a0d0bd01954cd45c1535fef217dad546ed054"
+    },
+    {
+      "path": "/tmp/cloudnest-schema-audit-source-complete-after-20261129.json",
+      "bytes": 71947,
+      "sha256": "3e9df196117e21816cc0bc141c0a0d0bd01954cd45c1535fef217dad546ed054"
+    },
+    {
+      "path": "/tmp/cloudnest-schema-audit-source-reviewed-20261129.json",
+      "bytes": 71947,
+      "sha256": "489d5f860bedf0b01bfa4242bff7d10abd5280a00e6176ea4692b441b864bee7"
+    },
+    {
+      "path": "/tmp/cloudnest-schema-audit-source-reviewed-after-20261129.json",
+      "bytes": 71947,
+      "sha256": "489d5f860bedf0b01bfa4242bff7d10abd5280a00e6176ea4692b441b864bee7"
+    },
+    {
+      "path": "/tmp/cloudnest-schema-audit-source-release-20261129.json",
+      "bytes": 71947,
+      "sha256": "29a23778336e134522e50d863af35dfc5a3c3bd02f8337f4f3e31096d17df0aa"
+    },
+    {
+      "path": "/tmp/cloudnest-schema-audit-source-release-after-20261129.json",
+      "bytes": 71947,
+      "sha256": "29a23778336e134522e50d863af35dfc5a3c3bd02f8337f4f3e31096d17df0aa"
+    },
+    {
+      "path": "/tmp/cloudnest-schema-audit-source-recovery-20261129.json",
+      "bytes": 71947,
+      "sha256": "faa5577f3d4a8919320197f801b9f7c35417cbf0b4e3290d4b118042ab3121e1"
+    },
+    {
+      "path": "/tmp/cloudnest-schema-audit-source-recovery-after-20261129.json",
+      "bytes": 71947,
+      "sha256": "faa5577f3d4a8919320197f801b9f7c35417cbf0b4e3290d4b118042ab3121e1"
+    }
+  ],
+  "limitations": [
+    "Visible metadata is privilege-limited; wholly hidden objects cannot be detected.",
+    "Matching observations do not exclude DDL ABA or constitute an atomic DDL snapshot.",
+    "Expression hashes are comparisons, not migration approval or SQL semantic equivalence.",
+    "Compact catalog budget is not a total output/RSS hard limit.",
+    "All data is disposable synthetic data, not a production copy.",
+    "Full frozen/versioned model migrations, incident credential recovery and remaining G10/G11 are not complete.",
+    "No G01/G02 formal review was read and no PR was merged."
+  ]
+}

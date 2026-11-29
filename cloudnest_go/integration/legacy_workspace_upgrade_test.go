@@ -369,15 +369,15 @@ func legacyUpgradeRejectsUnmigratedStartup(t *testing.T, cfg config.Config, bina
 
 func legacyUpgradeSchemaSnapshot(t *testing.T, db *gorm.DB) []byte {
 	t.Helper()
-	queries := []string{
-		"SELECT table_name,table_type,engine,table_collation,create_options FROM information_schema.tables WHERE table_schema=DATABASE() ORDER BY table_name",
-		"SELECT table_name,column_name,ordinal_position,column_type,is_nullable,column_default,extra,generation_expression FROM information_schema.columns WHERE table_schema=DATABASE() ORDER BY table_name,ordinal_position",
-		"SELECT table_name,index_name,non_unique,seq_in_index,column_name,sub_part,index_type,is_visible,expression FROM information_schema.statistics WHERE table_schema=DATABASE() ORDER BY table_name,index_name,seq_in_index",
-		"SELECT constraint_name,table_name,referenced_table_name,match_option,update_rule,delete_rule FROM information_schema.referential_constraints WHERE constraint_schema=DATABASE() ORDER BY table_name,constraint_name",
-		"SELECT constraint_name,check_clause FROM information_schema.check_constraints WHERE constraint_schema=DATABASE() ORDER BY constraint_name",
-		"SELECT trigger_name,event_manipulation,event_object_table,action_statement,action_timing FROM information_schema.triggers WHERE trigger_schema=DATABASE() ORDER BY trigger_name",
+	report, err := store.AuditSchema(t.Context(), db)
+	if err != nil || !report.Stable {
+		t.Fatal("production schema audit failed", err)
 	}
-	return legacyUpgradeSnapshotQueries(t, db, queries)
+	raw, err := json.Marshal(report.Groups)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return raw
 }
 
 func legacyUpgradeFileHash(path string) (string, error) {

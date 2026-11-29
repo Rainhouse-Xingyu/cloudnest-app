@@ -40,6 +40,9 @@ docker exec -e MYSQL_PWD=cloudnest-disposable-test "$mysql_id" mysql -u root \
 # Exercise the agent startup verifier without granting TRIGGER or DDL rights.
 docker exec -e MYSQL_PWD=cloudnest-disposable-test "$mysql_id" mysql -u root \
   -e "CREATE USER 'cloudnest_agent_runtime'@'%' IDENTIFIED BY 'cloudnest-disposable-test'; GRANT SELECT,INSERT,UPDATE,DELETE,EXECUTE ON cloudnest_test.* TO 'cloudnest_agent_runtime'@'%';" >/dev/null
+# A routine can be visible through EXECUTE while its definition stays hidden.
+docker exec -e MYSQL_PWD=cloudnest-disposable-test "$mysql_id" mysql -u root \
+  -e "CREATE USER 'cloudnest_schema_reader'@'%' IDENTIFIED BY 'cloudnest-disposable-test'; GRANT SELECT,EXECUTE,SHOW VIEW ON cloudnest_test.* TO 'cloudnest_schema_reader'@'%';" >/dev/null
 mysql_addr=$(docker port "$mysql_id" 3306/tcp)
 redis_addr=$(docker port "$redis_id" 6379/tcp)
 export CLOUDNEST_TEST_DISPOSABLE=1

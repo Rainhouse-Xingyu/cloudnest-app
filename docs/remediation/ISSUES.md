@@ -24,7 +24,7 @@
 | CLIENT-001 P2 | 旧 SettingsViewModel 对普通用户也请求需显式授权的权限汇总，并展示管理员操作入口 | 57 路由契约核对；真实 GET settings/permissions 对普通用户 403 | G07/G09 按服务端能力展示；不放宽后端管理员/跨用户边界，冻结 iOS 功能开发 | 已记录兼容性边界，待新客户端实现 |
 | CLIENT-002 P2 | 旧 SettingsViewModel.logout 忽略服务端撤销错误，直接清本地会话 | 静态调用链证据；后端错误已正确返回 503 | G07 保留可重试的远端注销并展示失败状态 | 新 macOS 已实现远端注销失败重试；旧 iOS 冻结 |
 | DEP-001 P1 | 初次 govulncheck 报告 x/net、x/text、quic-go 可达漏洞；旧 Go 标准库另查 | `make vuln`；见 BASELINE | G01 按公告最小升级依赖和工具链，重新构建/扫描 | 已升级；可达/导入包告警 0，另 1 项未调用 OpenPGP 模块告警 |
-| DATA-001 P1 | `internal/store/mysql.go:NewMySQL` 每次启动 AutoMigrate，无版本/审核开关 | 审查启动调用链；仅在测试库观察建表 | G01 关闭隐式生产迁移；G06/G10 版本化迁移、备份/回滚演练 | 普通启动不再迁移；G02文件名/存储引用有版本化。G10固定旧版/私有DB的SQL与文件恢复、结构指纹/未迁移启动拒绝已实测18.91s，见[恢复记录](WORKSPACE-UPGRADE-RECOVERY.md)；其余模型版本化、生产副本/凭据恢复和完整演练仍开放 |
+| DATA-001 P1 | `internal/store/mysql.go:NewMySQL` 每次启动 AutoMigrate，无版本/审核开关 | 审查启动调用链；仅在测试库观察建表 | G01 关闭隐式生产迁移；G06/G10 版本化迁移、备份/回滚演练 | 普通启动不再迁移；G02文件名/存储引用有版本化。G10固定旧版/私有DB恢复通过，037f55b Linux8.0与全部CI已核实；[只读结构审计](SCHEMA-AUDIT.md)新增有界目录/漂移、隐藏定义和并发DDL拒绝并接入恢复比较。其余模型完整版本化、生产副本/凭据恢复和完整演练仍开放 |
 | FILE-001 P1 | `storage/mysql/file_repo.go:HasActiveNameConflict` 根目录 parent_id=0 未含 user_id | 两用户根目录创建同名目录；第二个不应冲突 | G02 对根按所有者作用域，非根按共享父目录；事务并发约束 | 已复现跨用户 409；修复后通过根/共享目录与并发测试，待 G02 PR 审查 |
 | FILE-002 P1 | `service/file_service.go:InitUpload` 不比较声明分片数与计算值 | total_size=10, chunk_size=5, total_chunks=1 | G03 溢出安全计算、数量及每片/总字节校验 | 完成声明总字节、无溢出数量计算与显式数量匹配已实现；G03 已追加精确片长/末片、不可变路径/清单 SHA-256 与入口体积/并发/期限预算；分片/合并的持久临时卷预算已追加，ZIP/缓存及大文件待做 |
 | FILE-003 P1 | `CompleteUploadPersist` 无任务行锁/CAS，无完成结果复用；mergeChunks 直接覆盖路径 | 两个完成请求并发/超时后重试；检查重复 file/物理路径损坏 | G02/G03 完成状态机、互斥/幂等结果、临时文件原子落盘 | 已复现并发完成重复记录/下载 404；独立候选路径、任务行锁和提交后清理已修；G03 已实现事务回执/完成结果复用及并发清理窗口回归；不可变分片与入口预算已补齐；新上传候选持久登记/受控回收已追加；旧未登记字节保留，真实断电/恢复演练待做 |
