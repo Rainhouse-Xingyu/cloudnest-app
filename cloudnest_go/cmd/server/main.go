@@ -57,7 +57,7 @@ func main() {
 	if err := applyCLIOverrides(&cfg, args); err != nil {
 		log.Fatalf("启动参数错误: %v", err)
 	}
-	databaseOnly := maintenance.kind == "audit-schema" || maintenance.kind == "plan-mysql-time" || maintenance.kind == "audit-mysql-time" || maintenance.kind == "reconcile-frp-reservation" || maintenance.kind == "audit-frp-configs" || maintenance.kind == "encrypt-frp-configs" || maintenance.kind == "audit-file-names" || maintenance.kind == "migrate-file-names" || maintenance.kind == "audit-storage-references" || maintenance.kind == "migrate-storage-references" || maintenance.kind == "gc-storage" || maintenance.kind == "prune-read-leases" || maintenance.kind == "audit-transfers" || maintenance.kind == "reconcile-transfers" || maintenance.kind == "set-transfer-limit"
+	databaseOnly := maintenance.kind == "plan-model-schema" || maintenance.kind == "audit-schema" || maintenance.kind == "plan-mysql-time" || maintenance.kind == "audit-mysql-time" || maintenance.kind == "reconcile-frp-reservation" || maintenance.kind == "audit-frp-configs" || maintenance.kind == "encrypt-frp-configs" || maintenance.kind == "audit-file-names" || maintenance.kind == "migrate-file-names" || maintenance.kind == "audit-storage-references" || maintenance.kind == "migrate-storage-references" || maintenance.kind == "gc-storage" || maintenance.kind == "prune-read-leases" || maintenance.kind == "audit-transfers" || maintenance.kind == "reconcile-transfers" || maintenance.kind == "set-transfer-limit"
 	if databaseOnly {
 		err = cfg.ValidateDatabase()
 	} else {
@@ -66,7 +66,7 @@ func main() {
 	if err != nil {
 		log.Fatalf("配置错误: %v", err)
 	}
-	if cfg.FRPKeyFile != "" && maintenance.kind != "audit-schema" {
+	if cfg.FRPKeyFile != "" && maintenance.kind != "audit-schema" && maintenance.kind != "plan-model-schema" {
 		cfg.FRPKeys, err = frpconfig.LoadFile(cfg.FRPKeyFile)
 		if err != nil {
 			log.Fatal(err)
@@ -117,6 +117,16 @@ func main() {
 	}
 	if maintenance.kind != "" {
 		switch maintenance.kind {
+		case "plan-model-schema":
+			ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
+			defer cancel()
+			var plan store.ModelSchemaPlan
+			plan, err = store.PlanModelSchema(ctx, db)
+			if err == nil {
+				encoder := json.NewEncoder(os.Stdout)
+				encoder.SetIndent("", "  ")
+				err = encoder.Encode(plan)
+			}
 		case "audit-schema":
 			ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
 			defer cancel()

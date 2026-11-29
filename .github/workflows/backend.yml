@@ -22,6 +22,8 @@ jobs:
         with:
           go-version-file: cloudnest_go/go.mod
           cache-dependency-path: cloudnest_go/go.sum
+      - name: Review an empty database without initializing it
+        run: ./scripts/test-integration.sh -tags=integration,schemacatalog -run '^TestModelSchemaPlanEmptyDatabaseBindsTargetAndStaysEmpty$' -timeout=3m
       - name: Export current model schema from an empty disposable database
         env:
           CLOUDNEST_TEST_SCHEMA_CATALOG_EXPORT: ${{ runner.temp }}/cloudnest-model-schema.json
