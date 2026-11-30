@@ -386,10 +386,10 @@ func modelManagedFingerprints(db *gorm.DB, spec modelMigrationSpec, objects bool
 		}
 		clean := modelTableShape{Name: name, Tail: actual.Tail, Columns: map[string]string{}, Keys: map[string]string{}, Constraints: map[string]string{}}
 		for k, v := range wanted.Columns {
-			if actual.Columns[k] != v {
+			if !modelColumnMatches(name, k, actual.Columns[k], v) {
 				return "", "", fmt.Errorf("%w: column %s.%s", ErrModelMigrationDrift, name, k)
 			}
-			clean.Columns[k] = v
+			clean.Columns[k] = actual.Columns[k]
 		}
 		for k, v := range wanted.Keys {
 			if actual.Keys[k] != v {

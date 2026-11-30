@@ -83,7 +83,7 @@ func buildModelActions(db *gorm.DB, spec modelMigrationSpec) ([]ModelMigrationAc
 		}
 		for name, definition := range actual.Columns {
 			if target, ok := wanted.Columns[name]; ok {
-				if target != definition && !(statement.Name == "upload_task" && name == "status" && spec.LegacyColumns[statement.Name][name][definition]) {
+				if !modelColumnMatches(statement.Name, name, definition, target) && !(statement.Name == "upload_task" && name == "status" && spec.LegacyColumns[statement.Name][name][definition]) {
 					return nil, fmt.Errorf("%w: column %s.%s", ErrModelMigrationDrift, statement.Name, name)
 				}
 			} else if !modelExtraAllowed(statement.Name, "column", name) {
@@ -94,7 +94,7 @@ func buildModelActions(db *gorm.DB, spec modelMigrationSpec) ([]ModelMigrationAc
 			definition, exists := actual.Columns[name]
 			if !exists {
 				actions = append(actions, ModelMigrationAction{Kind: "add_column", Table: statement.Name, Name: name})
-			} else if definition != wanted.Columns[name] {
+			} else if !modelColumnMatches(statement.Name, name, definition, wanted.Columns[name]) {
 				actions = append(actions, ModelMigrationAction{Kind: "column_comment", Table: statement.Name, Name: name})
 			}
 		}

@@ -71,6 +71,31 @@ func modelDefinitionName(text string) (string, string, error) {
 }
 
 var modelAutoIncrementCounter = regexp.MustCompile(` AUTO_INCREMENT=[0-9]+`)
+var modelTableCharset = regexp.MustCompile(` DEFAULT CHARSET=([a-zA-Z0-9_]+) COLLATE=([a-zA-Z0-9_]+)(?: |$)`)
+var modelExplicitStringCharset = regexp.MustCompile(`^((?:var)?char\([0-9]+\)|(?:tiny|medium|long)?text|enum\([^)]*\)) CHARACTER SET ([a-zA-Z0-9_]+) COLLATE ([a-zA-Z0-9_]+)( .*)?$`)
+
+// SHOW CREATE retains explicit column character-set markers after an ALTER,
+// even when they equal the table defaults. Remove only that redundant prefix;
+// never rewrite a generated expression/comment or collapse distinct collations.
+func canonicalModelColumn(definition, tail string) string {
+	table := modelTableCharset.FindStringSubmatch(tail)
+	column := modelExplicitStringCharset.FindStringSubmatch(definition)
+	if len(table) == 3 && len(column) == 5 && table[1] == column[2] && table[2] == column[3] {
+		return column[1] + column[4]
+	}
+	return definition
+}
+
+func modelColumnMatches(table, name, actual, wanted string) bool {
+	if actual == wanted {
+		return true
+	}
+	// The independent G02 name migration deliberately preserves an existing
+	// binary filename comparison. Adoption retains this known variant and the
+	// managed fingerprint records its actual definition, so a later comparison
+	// change still invalidates the completed ledger.
+	return table == "file" && name == "filename" && wanted == "varchar(255) NOT NULL" && actual == "varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL"
+}
 
 // Only parses SHOW CREATE's bounded, one-definition-per-line form for the
 // frozen model catalogs. Unknown syntax is rejected, never interpreted as DDL.
@@ -93,7 +118,7 @@ func parseModelTable(name, ddl string) (modelTableShape, error) {
 		case strings.HasPrefix(line, "`"):
 			key, rest, err = modelDefinitionName(line)
 			if err == nil {
-				s.Columns[key] = rest
+				s.Columns[key] = canonicalModelColumn(rest, s.Tail)
 				s.Order = append(s.Order, key)
 			}
 		case strings.HasPrefix(line, "PRIMARY KEY "):

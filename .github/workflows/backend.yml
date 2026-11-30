@@ -18,6 +18,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
       - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
         with:
           go-version-file: cloudnest_go/go.mod
@@ -34,6 +36,8 @@ jobs:
         env:
           CLOUDNEST_TEST_SCHEMA_CATALOG_REPLAY: ${{ runner.temp }}/cloudnest-model-schema.json
         run: ./scripts/test-integration.sh -tags=integration,schemacatalog -run '^TestModelSchemaCatalogReplayAndRealAPI$' -timeout=3m
+      - name: Upgrade the actual original initializer with retained files and account permissions
+        run: ./scripts/test-original-model-upgrade.sh
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:

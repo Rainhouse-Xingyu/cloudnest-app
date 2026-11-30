@@ -200,6 +200,61 @@ func TestVersionedModelMigration(t *testing.T) {
 			t.Fatal("migration leaked connection settings", afterMode, afterCharset, afterCollation)
 		}
 	})
+	t.Run("equivalent_explicit_charset_preserves_identity_but_real_drift_fails", func(t *testing.T) {
+		reset(t)
+		apply(t)
+		if err := db.Exec("ALTER TABLE file MODIFY filename VARCHAR(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL").Error; err != nil {
+			t.Fatal(err)
+		}
+		var name, definition string
+		if err := db.Raw("SHOW CREATE TABLE file").Row().Scan(&name, &definition); err != nil {
+			t.Fatal(err)
+		}
+		for _, line := range strings.Split(definition, "\n") {
+			if strings.HasPrefix(strings.TrimSpace(line), "`filename`") {
+				t.Logf("restored equivalent definition: %s", strings.TrimSpace(line))
+			}
+		}
+		if err := store.CheckModelMigrationReady(db); err != nil {
+			t.Fatal("equivalent explicit defaults changed model identity", err)
+		}
+		current, err := store.PlanModelMigration(t.Context(), db)
+		if err != nil || current.Mode != "current" {
+			t.Fatal("equivalent defaults forced re-adoption", err)
+		}
+		if err := db.Exec("ALTER TABLE file MODIFY filename VARCHAR(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL").Error; err != nil {
+			t.Fatal(err)
+		}
+		if err := store.CheckModelMigrationReady(db); err == nil {
+			t.Fatal("actual comparison change bypassed the recorded schema fingerprint")
+		}
+	})
+	t.Run("adopt_existing_binary_filename_without_changing_comparison", func(t *testing.T) {
+		reset(t)
+		loadLegacy(t, "20261114_00_legacy_models.json")
+		if err := db.Exec("ALTER TABLE file MODIFY filename VARCHAR(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL").Error; err != nil {
+			t.Fatal(err)
+		}
+		if err := store.MigrateFileNames(t.Context(), db); err != nil {
+			t.Fatal(err)
+		}
+		if err := db.Exec("INSERT INTO file(user_id,filename,is_folder) VALUES(801,'Case-sensitive',1),(801,'CASE-SENSITIVE',1)").Error; err != nil {
+			t.Fatal(err)
+		}
+		plan := apply(t)
+		for _, action := range plan.Actions {
+			if action.Table == "file" && action.Name == "filename" {
+				t.Fatal("plan attempted to convert existing filename comparison")
+			}
+		}
+		var count int64
+		if err := db.Raw("SELECT COUNT(*) FROM file WHERE user_id=801 AND filename='Case-sensitive'").Scan(&count).Error; err != nil || count != 1 {
+			t.Fatal("binary comparison changed", err)
+		}
+		if err := db.Raw("SELECT COUNT(*) FROM file WHERE user_id=801").Scan(&count).Error; err != nil || count != 2 {
+			t.Fatal("case-distinct history was rewritten", err)
+		}
+	})
 	t.Run("ddl_commit_before_checkpoint_resumes", func(t *testing.T) {
 		reset(t)
 		plan, err := store.PlanModelMigration(t.Context(), db)

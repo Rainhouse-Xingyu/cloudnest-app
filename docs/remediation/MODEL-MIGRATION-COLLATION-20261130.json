@@ -1,0 +1,289 @@
+{
+  "date_utc": "2026-11-30",
+  "status": "local_pass_new_commit_ci_pending",
+  "parent_ci": {
+    "sha": "cb37ac6d5c1aa38d5571f82be0105d4714ebad75",
+    "allGreen": false,
+    "backendRun": 46368702500,
+    "nativeRun": 46368702527,
+    "mainJob": 141680284347,
+    "integrationSeconds": 508.24,
+    "failedTests": 9,
+    "networkAIAndFinalStepsSkipped": true,
+    "modelJob": {
+      "id": 141680284618,
+      "cases": 21,
+      "caseSeconds": 20.89,
+      "packageSeconds": 21.91,
+      "exportSeconds": 0.53,
+      "replaySeconds": 1.77
+    },
+    "upgradeJob": {
+      "id": 141680284710,
+      "workspaceSeconds": 25.67,
+      "workspacePackageSeconds": 26.7,
+      "frpSeconds": 12.47,
+      "frpPackageSeconds": 13.499
+    },
+    "native": [
+      {
+        "id": 141680284626,
+        "fullSeconds": 202.654,
+        "nonUTCSeconds": 8.842
+      },
+      {
+        "id": 141680285029,
+        "fullSeconds": 165.72,
+        "nonUTCSeconds": 11.436
+      }
+    ],
+    "allNineJobLogsRead": true
+  },
+  "parent_raw_jobs_read": [
+    141680284347,
+    141680284585,
+    141680284618,
+    141680284652,
+    141680284657,
+    141680284710,
+    141680284784,
+    141680284626,
+    141680285029
+  ],
+  "tested_source_commit": "6a11395c3cb20733e7278714c1f2a758c3ee1873",
+  "engine": {
+    "cases": 23,
+    "seconds": 26.32,
+    "package_seconds": 28.089,
+    "subcases": [
+      {
+        "name": "fresh_roundtrip_idempotency_and_drift",
+        "duration": "1.01s"
+      },
+      {
+        "name": "connection_settings_restored_and_fk_disable_refused",
+        "duration": "0.55s"
+      },
+      {
+        "name": "equivalent_explicit_charset_preserves_identity_but_real_drift_fails",
+        "duration": "0.81s"
+      },
+      {
+        "name": "adopt_existing_binary_filename_without_changing_comparison",
+        "duration": "0.71s"
+      },
+      {
+        "name": "ddl_commit_before_checkpoint_resumes",
+        "duration": "0.78s"
+      },
+      {
+        "name": "forged_stale_and_cross_target_plans_write_nothing",
+        "duration": "0.85s"
+      },
+      {
+        "name": "independent_connection_lock_blocks_second_executor",
+        "duration": "0.55s"
+      },
+      {
+        "name": "sigkill_after_ddl_is_recoverable",
+        "duration": "0.84s"
+      },
+      {
+        "name": "history_dml_marker_and_checkpoint_roll_back_together",
+        "duration": "1.06s"
+      },
+      {
+        "name": "preflight_live_photo_preserves_rows_and_schema",
+        "duration": "0.25s"
+      },
+      {
+        "name": "preflight_frp_domain_preserves_rows_and_schema",
+        "duration": "0.23s"
+      },
+      {
+        "name": "preflight_workspace_root_preserves_rows_and_schema",
+        "duration": "0.22s"
+      },
+      {
+        "name": "preflight_missing_required_column_preserves_rows_and_schema",
+        "duration": "0.23s"
+      },
+      {
+        "name": "legacy_20261021_00_legacy_models.json",
+        "duration": "0.86s"
+      },
+      {
+        "name": "legacy_20261114_00_legacy_models.json",
+        "duration": "0.68s"
+      },
+      {
+        "name": "independent_extension_ddl_before_ledger_remains_recoverable",
+        "duration": "0.84s"
+      },
+      {
+        "name": "invalid_journal_a08b5143",
+        "duration": "0.59s"
+      },
+      {
+        "name": "invalid_journal_dba4e195",
+        "duration": "0.61s"
+      },
+      {
+        "name": "invalid_journal_208e65b0",
+        "duration": "0.59s"
+      },
+      {
+        "name": "invalid_journal_240fb693",
+        "duration": "0.62s"
+      },
+      {
+        "name": "invalid_journal_8b3114fa",
+        "duration": "0.63s"
+      },
+      {
+        "name": "invalid_journal_66280760",
+        "duration": "0.59s"
+      },
+      {
+        "name": "production_cli_and_actual_file_api",
+        "duration": "12.22s"
+      }
+    ]
+  },
+  "affected_regressions": {
+    "cases": 12,
+    "package_seconds": 48.302,
+    "skipped": 0
+  },
+  "actual_original": {
+    "commit": "cbad48baded392fd214150545c5ef861cecc030d",
+    "original_binary_sha256": "4480145c5791e77acac7d7a0bb8cd9dab4702682de7558b8c6a3079278e69e46",
+    "seconds": 13.86,
+    "package_seconds": 15.592,
+    "new_binary_sha256": "e726a2e598f5b8815310d29a92ec9f991747b1ce5aff9713914a358c86af3ade",
+    "scope": "Actual unchanged initializer; explicit SQL/file fixture data; current production CLI and real router. No original-main HTTP claims."
+  },
+  "actual_frp": {
+    "before_commit": "50ac977d416823487ee8ba2bdb63462610ad930c",
+    "after_commit": "6a11395c3cb20733e7278714c1f2a758c3ee1873",
+    "before_binary_sha256": "8bd645463bc1f54e9238e293c954518adfeae1c05f4fa5cea74dfd06f8140e82",
+    "after_binary_sha256": "e726a2e598f5b8815310d29a92ec9f991747b1ce5aff9713914a358c86af3ade",
+    "go_version": "go version go1.26.11 darwin/arm64",
+    "seconds": 13.03,
+    "package_seconds": 15.783
+  },
+  "actual_workspace": {
+    "after_binary_sha256": "e726a2e598f5b8815310d29a92ec9f991747b1ce5aff9713914a358c86af3ade",
+    "before_binary_sha256": "fc18a13a17a479c1bf10ef7c221bc26a286bedd2b3b1068dc16b265f3bcac428",
+    "build_after_commit": "6a11395c3cb20733e7278714c1f2a758c3ee1873",
+    "build_before_archive_sha256": "d993c09d17f7b9a4325578f5dddbd76cd675d23bdea774d32c5c312aff023953",
+    "build_before_commit": "6e2c8792b343f41348bc728f6eb2accab51a010b",
+    "build_go_version": "go version go1.26.11 darwin/arm64",
+    "business_snapshot_sha256": "a68a16174d89ee9cd4ae314514f6eedc4deb7ec0bff391d8f49c39ef8ea6d536",
+    "checks": [
+      "old binary created pre-root schema",
+      "actual legacy API users/workspace/membership/upload/version/grant",
+      "owner versions1/2 and explicit-reader version1 byte equality in four server phases",
+      "ungranted legacy member denied private file in all four phases",
+      "checked legacy business records unchanged after migration twice",
+      "old workspace root remains NULL",
+      "new workspace gets isolated root",
+      "unmigrated and restored schema rejected by actual new startup without implicit migration",
+      "corrupt SQL rejected without changing current database",
+      "SQL plus staged physical manifest restored",
+      "old binary serves restored backup",
+      "restored backup re-upgraded and served by new binary"
+    ],
+    "completed": true,
+    "corrupt_sql_rejected_before_execution": true,
+    "finished_utc": "2026-11-30T07:14:12.080238Z",
+    "go_version": "go1.26.11",
+    "harness_sha256": "44681a0802d4ed12f3854ab3b5d8a35b10bd2a31a347ee6df089eb5917aa2be6",
+    "limitations": [
+      "Synthetic private database, not a production-data migration",
+      "Offline same absolute DATA_DIR, not portable path relocation or online backup",
+      "64MiB/1024-file fixture copy limits, not large-backup throughput",
+      "No real power-loss, multi-volume or concurrent malicious filesystem guarantee",
+      "Plain SHA256 detects corruption but is not a signed/authenticated backup"
+    ],
+    "mysql_server_version": "8.4.13",
+    "mysqldump_version": "mysqldump  Ver 8.4.13 for macos27.2 on arm64 (Homebrew)",
+    "original_schema_sha256": "89cb908840e8e10b0d1e7c0e56165a98c53abea2a882fc217eba270d20de412f",
+    "passed": true,
+    "physical_files": {
+      "storage/.managed-v1/202611/blob-1df84fed27d48f14c2441c427a82c64cbedb0106b7896b61997710915fad82f2": "7029404fdfaf0b46654275e828d9bd66e8319725f93cbe587f34a4b28062cea8",
+      "storage/.managed-v1/202611/blob-a6a592588a61e40e15f57d86c9c4312109aaa40d763cc41c6656469abb6b61f6": "58db2e63f5215079060d208f579ff26d1d67f81dea2d4ed97fd4feb5904ccb42",
+      "storage/.managed-v1/202611/blob-af1ef0f4bc145d4ed9c4f13c2008ba4544c05a177ad3cec8de751402d11c4c54": "3691d17d902d92b4d43067b569d8b8f9ffc4794a6c2210dabcac58854f355fb6",
+      "storage/.transfer-admission-v1": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "storage/.transfer-volume-v1": "6353c808c8b4b192d6ede758d3285b4689968e49fee48e8e7a84d9266f323203"
+    },
+    "platform": "darwin/arm64",
+    "restored_schema_sha256": "89cb908840e8e10b0d1e7c0e56165a98c53abea2a882fc217eba270d20de412f",
+    "schema": "cloudnest-legacy-workspace-upgrade-v1",
+    "seconds": 23.105517292,
+    "sql_bytes": 62405,
+    "sql_sha256": "eee8491431c52ff1bbd059d5be5ef59bf7012342e5313e2d781c69183e18cc20",
+    "started_utc": "2026-11-30T07:13:48.974729Z",
+    "unmigrated_startup_gates": [
+      "model_migration_ledger",
+      "model_migration_ledger"
+    ],
+    "case_seconds": 23.12,
+    "package_seconds": 24.838
+  },
+  "source_pins": {
+    "count": 596,
+    "core_before_after_equal": true,
+    "matrix_and_rehearsals_before_after_equal": true,
+    "core_to_matrix_changes": [
+      "scripts/test-macos-backend.py"
+    ],
+    "map_sha256": "f3fc293360791b4824812d8b6c31ed87207c2dee98f92ee5b298098335005bbb"
+  },
+  "changed_source_sha256": {
+    ".github/workflows/backend.yml": "1443435b728bd2f2a001b0e9cf2a1edd9411f28c6ecc99c8a5d1f29d00357a54",
+    "cloudnest_go/integration/model_migration_engine_test.go": "e71d0cb6abce16afa5ec0baa3b4f37a657640c78df96469a2da607c8970fd255",
+    "cloudnest_go/integration/original_model_upgrade_test.go": "b2c4dc0b644d747da42eae4f494342033bbae3478ff39fa79009db7d1093aaed",
+    "cloudnest_go/internal/store/model_migration_plan.go": "d6c48dbc02cd24983249de9fd8c21f797b4984d2634558d05c7af51a17ce3d80",
+    "cloudnest_go/internal/store/model_migration_probe.go": "b502ae32d4fa35060af320ccd4b77fde2b1e8927163de6d4c29e807e8e5558fd",
+    "cloudnest_go/internal/store/model_migration_spec.go": "69f3bf6d63653503e44d8a6591237b2f4c7fb84be343503fa3404582fe821753",
+    "scripts/prepare-original-model-fixture.py": "9a5ae33aec6d7818183d78cbdae73a31b4a00f552f5ec4c5d0ede02499979f8f",
+    "scripts/test-macos-backend.py": "18ada8d263c1b9bf9a6f275fd1ecbb2c7bf15395abb876c25683f9b2a980e16e",
+    "scripts/test-original-model-upgrade.sh": "5b501d4d68323ff92356003d74885f5078df2cd6e36cf3291dd7872a8275df6d"
+  },
+  "retained_failures": {
+    "collation_reproduction_package_seconds": 4.701,
+    "two_new_regressions_before_fix_package_seconds": 2.577,
+    "first_original_case_seconds": 12.1,
+    "first_original_package_seconds": 13.851,
+    "original_failure": "Wrong GET admin route in new fixture (404); replaced with real POST admin route and retained 403 requirement",
+    "first_affected_matrix": "Nine regression cases passed; GC correctly refused missing PROCESS in private Mac operator. Matched disposable Linux roles, then all twelve passed."
+  },
+  "checks": {
+    "go_vet_build": true,
+    "all_go_unit_race": true,
+    "all_relevant_tagged_vet": true,
+    "shell_and_python_syntax": true,
+    "repository_hygiene": true
+  },
+  "limits": [
+    "Synthetic isolated databases only; no production data copied or altered",
+    "Only redundant default annotations and one precisely known binary filename variant accepted; other definitions remain rejected",
+    "Prior cb37 CI main failed; network/AI/final checks skipped. New commit CI pending",
+    "No power-loss, online multi-DDL transaction, production scale or automatic down guarantee",
+    "G10/G11 still active; formal G01/G02 reviews unread; no PR merged"
+  ],
+  "local_log_sha256": {
+    "/tmp/cloudnest-model-collation-reproduction-20261130.log": "016ca0b698b1f8ff76026468210423a897e95a4cbd73c4fd4cec89c0f33c6302",
+    "/tmp/cloudnest-model-collation-new-tests-before-20261130.log": "1e6076f5327e3f9b60a7b752b5a7d9fcf93d678bb5a3da2d60ebeaaaee17230d",
+    "/tmp/cloudnest-model-collation-fixed-20261130.log": "ad70525c1014d97dcca1421d94fda1c2c932efac8dc4f0cb670232ccb4803df4",
+    "/tmp/cloudnest-model-collation-affected-regressions-20261130.log": "f5e7ed9caa4cb1d65719ebe7b5384df4b6ce851988522bb9cb129006df54d89d",
+    "/tmp/cloudnest-model-collation-matrix-20261130.log": "cab399cb83bed1286d1a0ae7de5aba7b2ff8265bcee3ecfdd9d00a994d62d69e",
+    "/tmp/cloudnest-model-original-direct-20261130.log": "f9e2506f4887e6cc043702be2d1fc82b5b8506cafb950d00dda523e6464514ee",
+    "/tmp/cloudnest-model-original-with-collation-fix-20261130.log": "e15c3a5a3cfad1e866e2ca55fb7b4682e00188f96ae30e9c255a8ebca132bd09",
+    "/tmp/cloudnest-model-collation-frp-20261130.log": "8b63e7ba118913ff1d65507d476cfc52093d33aa59b23b080dc700bec77ffe0b",
+    "/tmp/cloudnest-model-collation-workspace-20261130.log": "3f5a26df2dc9ed25331d846c1f861acd9444aacb5d89c353b23a63627a932d29",
+    "/tmp/cloudnest-model-collation-go-check-20261130.log": "e26cc5093c501cf4045601064b48d9cd8e8ce1fe0c1dfab11ee95fcd6e2bf954",
+    "/tmp/cloudnest-model-collation-go-test-20261130.log": "f0faaad35af0a7baccc29ea142194876ffce6f30c3d6cb7b0e68f7488542e02d"
+  }
+}

@@ -120,6 +120,13 @@ def run():
 CREATE DATABASE cloudnest_test;
 CREATE USER 'cloudnest_test'@'127.0.0.1' IDENTIFIED BY 'cloudnest-disposable-test';
 GRANT ALL PRIVILEGES ON cloudnest_test.* TO 'cloudnest_test'@'127.0.0.1';
+-- Match the disposable Linux operator's global FK inventory visibility for GC.
+-- These accounts exist only in the new private mysqld spawned above.
+GRANT PROCESS ON *.* TO 'cloudnest_test'@'127.0.0.1';
+CREATE USER 'cloudnest_gc_limited'@'127.0.0.1' IDENTIFIED BY 'cloudnest-disposable-test';
+GRANT SELECT ON cloudnest_test.* TO 'cloudnest_gc_limited'@'127.0.0.1';
+CREATE USER 'cloudnest_agent_runtime'@'127.0.0.1' IDENTIFIED BY 'cloudnest-disposable-test';
+GRANT SELECT,INSERT,UPDATE,DELETE,EXECUTE ON cloudnest_test.* TO 'cloudnest_agent_runtime'@'127.0.0.1';
 CREATE USER 'cloudnest_schema_reader'@'127.0.0.1' IDENTIFIED BY 'cloudnest-disposable-test';
 GRANT SELECT,EXECUTE,SHOW VIEW ON cloudnest_test.* TO 'cloudnest_schema_reader'@'127.0.0.1';
 """, text=True, check=True)
