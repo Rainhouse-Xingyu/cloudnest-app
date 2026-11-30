@@ -1,6 +1,6 @@
 # 只读模型迁移审查计划
 
-`cloudnest plan-model-schema` 在冻结SQL基线上生成审查材料。计划版本1始终 `review_only=true`，没有对应apply命令，也不改变原 `migrate`。这一步用于明确目标和当前结构，不把已有库自动采用为某个版本。
+`cloudnest plan-model-schema` 在冻结SQL基线上生成审查材料。计划版本1始终 `review_only=true`，没有对应apply命令。正式写入另用[版本 2 计划协议](MODEL-MIGRATIONS.md)，不接受版本 1 材料；新版 `migrate` 为版本 2 apply 别名。这一步用于明确目标和当前结构，不把已有库自动采用为某个版本。
 
 ## 目标绑定
 

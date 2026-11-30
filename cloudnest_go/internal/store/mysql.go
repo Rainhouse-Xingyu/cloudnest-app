@@ -14,7 +14,6 @@ import (
 	"golang.org/x/crypto/bcrypt"
 	"gorm.io/driver/mysql"
 	"gorm.io/gorm"
-	"gorm.io/gorm/clause"
 	"gorm.io/gorm/logger"
 )
 
@@ -34,70 +33,6 @@ func NewMySQL(cfg config.Config) (*gorm.DB, error) {
 		return nil, fmt.Errorf("connect mysql failed: %w", err)
 	}
 	return db, nil
-}
-
-// Migrate applies the legacy model schema only when explicitly requested.
-// File-name and storage-reference constraints use separate explicit versioned migrations. Other
-// model migrations and real-data upgrade/rollback rehearsal remain later work.
-func Migrate(db *gorm.DB) error {
-	if err := db.AutoMigrate(
-		&model.User{},
-		&model.Role{},
-		&model.UserRole{},
-		&model.UserPathPermission{},
-		&model.Storage{},
-		&model.StorageReadLease{},
-		&model.StorageGarbage{},
-		&model.Workspace{},
-		&model.WorkspaceUser{},
-		&model.File{},
-		&model.FileNamespace{},
-		&model.FileVersion{},
-		&model.FilePermission{},
-		&model.UploadTask{},
-		&model.TransferVolume{},
-		&model.TransferArtifact{},
-		&model.StorageQuotaPolicy{},
-		&model.UserStorageLedger{},
-		&model.UploadChunk{},
-		&model.Share{},
-		&model.OperationLog{},
-		&model.SystemSetting{},
-		&model.LivePhoto{},
-		&model.Device{},
-		&model.AgentBinding{},
-		&model.AgentCommand{},
-		&model.FrpMappingPool{},
-		&model.FrpReservation{},
-		&model.FrpReservationSchema{},
-		&model.FrpConfig{},
-		&model.FrpServer{},
-		&model.FrpServerRevision{},
-		&model.AiMetadata{},
-		&model.AiTask{},
-		&model.AIIndexJob{},
-		&model.AIIndexDocument{},
-		&model.AIIndexChunk{},
-	); err != nil {
-		return fmt.Errorf("migrate schema failed: %w", err)
-	}
-
-	if err := migrateLivePhotoSchema(db); err != nil {
-		return err
-	}
-	if err := prepareMappingSchema(db); err != nil {
-		return err
-	}
-	if err := installReservationSchema(db); err != nil {
-		return err
-	}
-	if err := upgradeScopedMappingSchema(db); err != nil {
-		return err
-	}
-	if err := installAgentTriggers(db); err != nil {
-		return fmt.Errorf("agent identity migration: %w", err)
-	}
-	return db.Clauses(clause.OnConflict{DoNothing: true}).Create(&model.StorageQuotaPolicy{ID: 1}).Error
 }
 
 // BootstrapAdminUser only initializes an empty user table. It never upgrades an

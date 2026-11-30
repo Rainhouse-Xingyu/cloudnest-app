@@ -32,7 +32,10 @@
 仅在备份、停旧写实例、确认真实库结构及副本演练后，由操作者执行：
 
 ```sh
-./cloudnest migrate
+umask 077
+./cloudnest plan-model-migrations > model-plan.json
+# 审核目标与动作后：
+./cloudnest apply-model-migrations < model-plan.json
 ./cloudnest audit-file-names
 ./cloudnest migrate-file-names
 ./cloudnest audit-storage-references

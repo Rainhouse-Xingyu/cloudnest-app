@@ -1,0 +1,38 @@
+{
+  "format_version": 1,
+  "version": "20261130_01_model_schema",
+  "baseline_version": "20261129_01_model_baseline",
+  "baseline_checksum": "f8688bc481665ae4c37d958f202aff421c6c241950b0dc7b1e85017c73cc9a85",
+  "legacy_sources": [
+    {
+      "path": "20261021_00_legacy_models.json",
+      "source_commit": "cbad48baded392fd214150545c5ef861cecc030d",
+      "checksum": "d4e4f27a2ec5fa57ad5d5d39ac0b28f87f3dca210728c645e8120f2f1b8081d5"
+    },
+    {
+      "path": "20261114_00_legacy_models.json",
+      "source_commit": "6e2c8792b343f41348bc728f6eb2accab51a010b",
+      "checksum": "c3a70bb789b74d3063785596dfe5c029b123e9a3bb998cb47ac0876384e34baa"
+    }
+  ],
+  "frp_history_sql": [
+    "INSERT INTO frp_reservation (owner_id,device_id,credential_id,reference,config_id,server_id,kind,resource) SELECT COALESCE(d.user_id,0),COALESCE(c.device_id,0),'',CONCAT('legacy-config:',c.id),c.id,0,'unknown','' FROM frp_config c LEFT JOIN device d ON d.id=c.device_id",
+    "UPDATE agent_command SET status='cancelled',result_code='upgrade_requeue',completed_at=UTC_TIMESTAMP(6) WHERE status IN ('pending','leased') AND action IN ('deploy_config','start','reload')",
+    "INSERT INTO frp_reservation_schema(id,version) VALUES(1,1)"
+  ],
+  "legacy_frp_indexes": [
+    {
+      "name": "uni_frp_mapping_remote_port",
+      "definition": "UNIQUE KEY `uni_frp_mapping_remote_port` (`remote_port`)"
+    },
+    {
+      "name": "uq_frp_domain_v1",
+      "definition": "UNIQUE KEY `uq_frp_domain_v1` (`cn_domain_key_v1`)"
+    }
+  ],
+  "notes": [
+    "Only fixed model DDL, additive recognized legacy changes, metadata comment update and named FRP index replacement.",
+    "No account/password/default administrator reset, file deletion or inferred server association.",
+    "FRP history remains opaque until explicit operator reconciliation."
+  ]
+}

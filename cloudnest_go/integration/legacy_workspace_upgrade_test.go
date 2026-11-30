@@ -129,6 +129,19 @@ func TestLegacyWorkspaceUpgradePreservesFilesAndAuthorization(t *testing.T) {
 		cmd := exec.CommandContext(ctx, binary, args...)
 		cmd.Dir = work
 		cmd.Env = append(legacyUpgradeEnvironment(cfg), "CLOUDNEST_BOOTSTRAP_PASSWORD="+password)
+		if binary == after && len(args) == 1 && args[0] == "migrate" {
+			planner := exec.CommandContext(ctx, binary, "plan-model-migrations")
+			planner.Dir, planner.Env = work, cmd.Env
+			var plan, diagnostics bytes.Buffer
+			planner.Stdout, planner.Stderr = &plan, &diagnostics
+			if err := planner.Run(); err != nil {
+				t.Fatalf("versioned upgrade plan failed: %v %s", err, diagnostics.String())
+			}
+			if _, err := store.DecodeModelMigrationPlan(bytes.NewReader(plan.Bytes())); err != nil {
+				t.Fatal(err)
+			}
+			cmd.Stdin = bytes.NewReader(plan.Bytes())
+		}
 		if output, err := cmd.CombinedOutput(); err != nil {
 			t.Fatalf("isolated %s failed: %v\n%s", args[0], err, output)
 		}
@@ -351,7 +364,7 @@ func legacyUpgradeRejectsUnmigratedStartup(t *testing.T, cfg config.Config, bina
 	command.Env = append(legacyUpgradeEnvironment(cfg), "APP_PORT="+port)
 	output, err := command.CombinedOutput()
 	gate := ""
-	for message, code := range map[string]string{"version upload binding schema missing or changed; review explicit migrate before starting": "version_upload_binding", "workspace root schema missing or invalid; run explicit migrate": "workspace_root"} {
+	for message, code := range map[string]string{"model version ledger missing; review and apply an explicit model migration plan": "model_migration_ledger", "version upload binding schema missing or changed; review explicit migrate before starting": "version_upload_binding", "workspace root schema missing or invalid; run explicit migrate": "workspace_root"} {
 		if bytes.Contains(output, []byte(message)) {
 			gate = code
 		}

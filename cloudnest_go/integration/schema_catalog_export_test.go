@@ -71,7 +71,41 @@ func TestModelSchemaCatalogExport(t *testing.T) {
 	if err := db.Raw("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=DATABASE()").Scan(&count).Error; err != nil || count != 0 {
 		t.Fatal("catalog export requires a new empty disposable database", err)
 	}
-	if err := store.Migrate(db); err != nil {
+	catalogVersion := "20261129_01_model_baseline"
+	initializer := map[string]any{"kind": "current_models"}
+	if binary := os.Getenv("CLOUDNEST_TEST_SCHEMA_CATALOG_LEGACY_BINARY"); binary != "" {
+		if !filepath.IsAbs(binary) {
+			t.Fatal("legacy initializer must be an absolute prepared binary")
+		}
+		manifestBytes, err := os.ReadFile(filepath.Join(filepath.Dir(binary), "manifest.json"))
+		if err != nil {
+			t.Fatal(err)
+		}
+		var manifest struct {
+			BeforeCommit string `json:"before_commit"`
+			ArchiveSHA   string `json:"before_archive_sha256"`
+			BinarySHA    string `json:"before_binary_sha256"`
+		}
+		allowedArchives := map[string]string{
+			"6e2c8792b343f41348bc728f6eb2accab51a010b": "d993c09d17f7b9a4325578f5dddbd76cd675d23bdea774d32c5c312aff023953",
+			"cbad48baded392fd214150545c5ef861cecc030d": "a0873005501b35c63ecc77cc9fc5228eb7cc2c24917d9e77dc23fcaf77f0a5a2",
+		}
+		if json.Unmarshal(manifestBytes, &manifest) != nil || allowedArchives[manifest.BeforeCommit] == "" || manifest.ArchiveSHA != allowedArchives[manifest.BeforeCommit] {
+			t.Fatal("legacy initializer lacks the pinned source archive provenance")
+		}
+		binaryBytes, err := os.ReadFile(binary)
+		if err != nil || fmt.Sprintf("%x", sha256.Sum256(binaryBytes)) != manifest.BinarySHA {
+			t.Fatal("legacy binary differs from prepared artifact", err)
+		}
+		command := exec.CommandContext(t.Context(), binary, "migrate")
+		command.Dir = t.TempDir()
+		command.Env = []string{"CLOUDNEST_TEST_DISPOSABLE=1", "MYSQL_DSN=" + cfg.MySQLDSN, "REDIS_ADDR=" + cfg.RedisAddr, "JWT_SECRET=" + cfg.JWTSecret, "JWT_EXPIRE_HOURS=1", "DATA_DIR=" + cfg.DataDir}
+		if output, err := command.CombinedOutput(); err != nil {
+			t.Fatalf("legacy fixture initialization failed: %v %s", err, output)
+		}
+		catalogVersion = "legacy_" + manifest.BeforeCommit[:7] + "_model_schema"
+		initializer = map[string]any{"kind": "pinned_legacy_binary", "source_commit": manifest.BeforeCommit, "source_archive_sha256": manifest.ArchiveSHA, "binary_sha256": manifest.BinarySHA}
+	} else if err := store.MigrateReferenceModels(db); err != nil {
 		t.Fatal(err)
 	}
 	type statement struct {
@@ -233,10 +267,14 @@ func TestModelSchemaCatalogExport(t *testing.T) {
 		item.SQL = strings.Replace(item.SQL, hexDatabase, "{{DATABASE_HEX}}", 1)
 		statements = append(statements, item)
 	}
-	statements = append(statements,
+	for _, seed := range []statement{
 		statement{Kind: "seed", Name: "frp_mapping_pool", SQL: "INSERT INTO frp_mapping_pool(id) VALUES(1)"},
 		statement{Kind: "seed", Name: "frp_reservation_schema", SQL: "INSERT INTO frp_reservation_schema(id,version) VALUES(1,1)"},
-		statement{Kind: "seed", Name: "storage_quota_policy", SQL: "INSERT INTO storage_quota_policy(id) VALUES(1)"})
+		statement{Kind: "seed", Name: "storage_quota_policy", SQL: "INSERT INTO storage_quota_policy(id) VALUES(1)"}} {
+		if tableSet[seed.Name] {
+			statements = append(statements, seed)
+		}
+	}
 	audit, err := store.AuditSchema(t.Context(), db)
 	if err != nil || !audit.Stable {
 		t.Fatal("catalog schema audit failed", err)
@@ -249,7 +287,7 @@ func TestModelSchemaCatalogExport(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	report := map[string]any{"version": "20261129_01_model_baseline", "generated_at": time.Now().UTC(), "source_commit": strings.TrimSpace(string(commit)),
+	report := map[string]any{"version": catalogVersion, "initializer": initializer, "generated_at": time.Now().UTC(), "source_commit": strings.TrimSpace(string(commit)),
 		"go_version": runtime.Version(), "mysql_version": audit.ServerVersion, "statements": statements, "statements_sha256": fmt.Sprintf("%x", sha256.Sum256(encoded)),
 		"source_sha256": sources,
 		"audit":         audit, "limitations": []string{"Fresh synthetic database only; no historical schema was adopted.", "Independent file-name and storage-reference migrations are excluded.", "Catalog export is not a reviewed migration engine or upgrade acceptance."}}

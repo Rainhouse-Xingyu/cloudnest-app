@@ -57,7 +57,8 @@ func main() {
 	if err := applyCLIOverrides(&cfg, args); err != nil {
 		log.Fatalf("启动参数错误: %v", err)
 	}
-	databaseOnly := maintenance.kind == "plan-model-schema" || maintenance.kind == "audit-schema" || maintenance.kind == "plan-mysql-time" || maintenance.kind == "audit-mysql-time" || maintenance.kind == "reconcile-frp-reservation" || maintenance.kind == "audit-frp-configs" || maintenance.kind == "encrypt-frp-configs" || maintenance.kind == "audit-file-names" || maintenance.kind == "migrate-file-names" || maintenance.kind == "audit-storage-references" || maintenance.kind == "migrate-storage-references" || maintenance.kind == "gc-storage" || maintenance.kind == "prune-read-leases" || maintenance.kind == "audit-transfers" || maintenance.kind == "reconcile-transfers" || maintenance.kind == "set-transfer-limit"
+	modelPlanCommand := maintenance.kind == "plan-model-migrations" || maintenance.kind == "apply-model-migrations" || maintenance.kind == "migrate"
+	databaseOnly := modelPlanCommand || maintenance.kind == "plan-model-schema" || maintenance.kind == "audit-schema" || maintenance.kind == "plan-mysql-time" || maintenance.kind == "audit-mysql-time" || maintenance.kind == "reconcile-frp-reservation" || maintenance.kind == "audit-frp-configs" || maintenance.kind == "encrypt-frp-configs" || maintenance.kind == "audit-file-names" || maintenance.kind == "migrate-file-names" || maintenance.kind == "audit-storage-references" || maintenance.kind == "migrate-storage-references" || maintenance.kind == "gc-storage" || maintenance.kind == "prune-read-leases" || maintenance.kind == "audit-transfers" || maintenance.kind == "reconcile-transfers" || maintenance.kind == "set-transfer-limit"
 	if databaseOnly {
 		err = cfg.ValidateDatabase()
 	} else {
@@ -66,7 +67,7 @@ func main() {
 	if err != nil {
 		log.Fatalf("配置错误: %v", err)
 	}
-	if cfg.FRPKeyFile != "" && maintenance.kind != "audit-schema" && maintenance.kind != "plan-model-schema" {
+	if cfg.FRPKeyFile != "" && !modelPlanCommand && maintenance.kind != "audit-schema" && maintenance.kind != "plan-model-schema" {
 		cfg.FRPKeys, err = frpconfig.LoadFile(cfg.FRPKeyFile)
 		if err != nil {
 			log.Fatal(err)
@@ -105,6 +106,18 @@ func main() {
 		}
 	}
 
+	var modelPlan store.ModelMigrationPlan
+	if maintenance.kind == "apply-model-migrations" || maintenance.kind == "migrate" {
+		info, statErr := os.Stdin.Stat()
+		if statErr != nil || info.Mode()&os.ModeCharDevice != 0 {
+			log.Fatal("apply-model-migrations (and migrate alias) requires a reviewed version-two JSON plan on private stdin; first run plan-model-migrations")
+		}
+		modelPlan, err = store.DecodeModelMigrationPlan(os.Stdin)
+		if err != nil {
+			log.Fatal(err)
+		}
+	}
+
 	db, err := store.NewMySQL(cfg)
 	if err != nil {
 		log.Fatalf("初始化 MySQL 失败: %s", explainStartupError(err))
@@ -115,8 +128,30 @@ func main() {
 			log.Fatal(err)
 		}
 	}
+	// Inventory/planning stays available on incomplete legacy databases. All
+	// ordinary startup and mutating maintenance require a completed model ledger.
+	modelReadOnly := modelPlanCommand || maintenance.kind == "audit-schema" || maintenance.kind == "plan-model-schema" || maintenance.kind == "plan-mysql-time" || maintenance.kind == "audit-mysql-time" || strings.HasPrefix(maintenance.kind, "audit-")
+	if !modelReadOnly {
+		if err := store.CheckModelMigrationReady(db); err != nil {
+			log.Fatal(err)
+		}
+	}
 	if maintenance.kind != "" {
 		switch maintenance.kind {
+		case "plan-model-migrations":
+			ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
+			defer cancel()
+			plan, planErr := store.PlanModelMigration(ctx, db)
+			err = planErr
+			if err == nil {
+				encoder := json.NewEncoder(os.Stdout)
+				encoder.SetIndent("", "  ")
+				err = encoder.Encode(plan)
+			}
+		case "apply-model-migrations", "migrate":
+			ctx, cancel := context.WithTimeout(context.Background(), 10*time.Minute)
+			defer cancel()
+			err = store.ApplyModelMigration(ctx, db, modelPlan)
 		case "plan-model-schema":
 			ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
 			defer cancel()
@@ -253,8 +288,6 @@ func main() {
 			ctx, cancel := context.WithTimeout(context.Background(), 10*time.Minute)
 			defer cancel()
 			err = store.MigrateFileNames(ctx, db)
-		case "migrate":
-			err = store.Migrate(db)
 		case "bootstrap-admin":
 			err = store.BootstrapAdminUser(db, os.Getenv("CLOUDNEST_BOOTSTRAP_PASSWORD"))
 		case "reset-password":
@@ -462,7 +495,9 @@ func printUsage() {
 	fmt.Println("  cloudnest reconcile-frp-reservation <id> [--confirm-decommissioned <evidence>]  核对历史占用，或凭停用证据解除阻挡")
 	fmt.Println("  cloudnest audit-frp-configs     校验配置密文并统计明文/旧密钥记录（只读）")
 	fmt.Println("  cloudnest encrypt-frp-configs   显式加密历史配置或重加密旧密钥版本（先备份并停旧实例）")
-	fmt.Println("  cloudnest migrate              显式应用模型结构（先备份数据库）")
+	fmt.Println("  cloudnest plan-model-migrations 只读生成绑定目标/结构的版本 2 模型计划（先停写并备份）")
+	fmt.Println("  cloudnest apply-model-migrations 从私有 stdin 应用已审查的版本 2 计划，支持核对后恢复断点")
+	fmt.Println("  cloudnest migrate              apply-model-migrations 别名，必须从 stdin 提供版本 2 计划")
 	fmt.Println("  cloudnest bootstrap-admin      仅初始化空用户表，密码从 CLOUDNEST_BOOTSTRAP_PASSWORD 读取")
 	fmt.Println("")
 	fmt.Println("示例:")

@@ -24,6 +24,8 @@ jobs:
           cache-dependency-path: cloudnest_go/go.sum
       - name: Review an empty database without initializing it
         run: ./scripts/test-integration.sh -tags=integration,schemacatalog -run '^TestModelSchemaPlanEmptyDatabaseBindsTargetAndStaysEmpty$' -timeout=3m
+      - name: Verify versioned model upgrades, rejected plans, SIGKILL and resume
+        run: ./scripts/test-integration.sh -tags=integration,modelmigration -run '^TestVersionedModelMigration$' -timeout=3m
       - name: Export current model schema from an empty disposable database
         env:
           CLOUDNEST_TEST_SCHEMA_CATALOG_EXPORT: ${{ runner.temp }}/cloudnest-model-schema.json
@@ -53,6 +55,8 @@ jobs:
         env:
           CLOUDNEST_TEST_UPGRADE_REPORT: ${{ runner.temp }}/cloudnest-workspace-upgrade.json
         run: ./scripts/test-workspace-upgrade.sh
+      - name: Rehearse pre-reservation FRP credentials, encrypted history and queue upgrade
+        run: ./scripts/test-frp-upgrade.sh
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
