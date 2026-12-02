@@ -1,0 +1,40 @@
+{
+  "verified_utc": "2026-12-02",
+  "source_base": "ad85b7feb0d8ccffee6e872b6282e6f0d32fda83",
+  "status": "structural Linux launch hardening; original CI failure causality not established",
+  "go_version": "go1.26.11",
+  "poppler_version": "26.11.0",
+  "source_hashes": {
+    "cloudnest_go/internal/pdfextract/process.go": "1c882e2c88a8ff6b92401f9a3cade4ec8ff611bf84a8488b84e5c351ac6db5de",
+    "cloudnest_go/internal/pdfextract/limits_linux.go": "a6a4337aa64af75eecf156155ac4ac49915e871efaf807853efb6d4232d5db5c",
+    "cloudnest_go/internal/pdfextract/limits_darwin.go": "242a94d82cec9612efcda1cc5e8aa767abe32eaea653b4639c8d72a82a17ae0e",
+    "cloudnest_go/internal/pdfextract/native_limits_linux_test.go": "fa2114894ee5e4421ebbbfe581c2075785e67a9ab4e0e56646cc6a1737da21d4"
+  },
+  "source_pin_count": 603,
+  "source_pins_equal": true,
+  "pin_before_sha256": "e1da1b72213ebd7ee13ca7ae3f32018a893fffd17b66bd12725f8ce450c44aa2",
+  "pin_after_sha256": "e1da1b72213ebd7ee13ca7ae3f32018a893fffd17b66bd12725f8ce450c44aa2",
+  "local": {
+    "platform": "darwin/arm64",
+    "race": true,
+    "pdf_render_repeat": 50,
+    "repeat_package_seconds": 9.066,
+    "full_pdf_package_seconds": 3.165,
+    "full_unit_pdf_package_seconds": 3.158,
+    "all_unit_race_vet_build": "passed",
+    "log_sha256": "de0501131b618d2fca522e56ba4332afcec74ad8c87ee0acdf628df969fcdd94",
+    "linux_amd64_compile_only_binary_sha256": "d83efe6271e9013e55172c5784e7d41392fb58b7ff36c10ed9116019faa8d8c3"
+  },
+  "source_evidence": {
+    "go_exec_unix_sha256": "026985e8e1e9be3bf272bad3f708ba600292e09275c0071a31b67f6c7907a312",
+    "xsys_exec_unix_sha256": "d851dcf05549674486f35d58b0357bb5c1ea9378bd234b1646534a35dc4a6da5",
+    "observation": "x/sys/unix.Exec delegates to syscall.Exec; it constructs C strings and pointer slices after the old helper applied RLIMIT_AS."
+  },
+  "linux_actual": "Pending exact-commit CI. Local machine has no Linux execution environment.",
+  "limits": [
+    "No assertion that this is the sole historical PDF failure cause",
+    "Linux now requires /usr/bin/prlimit from util-linux; absence fails closed, no uncapped fallback",
+    "Python3 is used by the Linux kernel-limit test only, not production parsing",
+    "mmap probe reserves private anonymous virtual address space without writing pages; must fail above the hard AS cap"
+  ]
+}

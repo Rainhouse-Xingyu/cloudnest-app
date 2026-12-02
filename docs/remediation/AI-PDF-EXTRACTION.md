@@ -15,14 +15,14 @@ OCR 请求关闭 stream/think，temperature=0，num_predict=4096，num_ctx=8192�
 - PDF 源最多 32 MiB、64 页、其中最多 8 个需要 OCR 的页；总提取文本含页标记最多 256 KiB，拒绝静默截断。
 - 每进程同时最多两份 PDF 提取，满额立即 `extraction_busy/retry`；整份提取（含 OCR）两分钟上限。既有 worker 总预算三分钟，超时/退出仍取消并等待。
 - 每次原生工具独立进程组：20 秒墙钟、15 秒 CPU、64 个 FD、禁 core dump/普通文件增长；stdout 按信息/文本/PNG 分别限制为 64 KiB/256 KiB/8 MiB，stderr 16 KiB，超量取消并等待退出。没有 shell 拼接用户文件名，也不传数据库/JWT 环境变量。
-- Linux 在原生 exec 前设置 768 MiB `RLIMIT_AS`。macOS 当前内核实测拒绝所需地址空间限制，因此用每 100 ms 的 RSS 监测（单次监测最多 1 秒），超过 768 MiB 终止；**这是监测阈值，存在采样间超调，不是硬 RSS 上限**。并发预算也不等于整台机器/服务总 RSS。
+- Linux 由固定 `/usr/bin/prlimit` 原生进程设置768MiB `RLIMIT_AS`及其他限额后exec Poppler，避免给Go运行时降低AS后继续分配；见[原生启动说明](PDF-NATIVE-LAUNCH.md)。macOS 当前内核实测拒绝所需地址空间限制，因此用每 100 ms 的 RSS 监测（单次监测最多 1 秒），超过 768 MiB 终止；**这是监测阈值，存在采样间超调，不是硬 RSS 上限**。并发预算也不等于整台机器/服务总 RSS。
 - 这是解析故障和资源隔离，**不是文件系统/网络安全沙箱**。原生工具仍以服务身份执行，需要受限服务账户和持续更新的系统 Poppler；完整部署沙箱及恶意样本内存峰值评估仍待后续。
 - 缺工具/无效工具配置：`extraction_unavailable/retry`；OCR 或 embedding 不可用/无效 OCR 响应：`model_unavailable/retry`；模型变更：`model_changed/retry`；已知边界超限：`extraction_limit/failed`；加密、坏 PDF 和不支持结构：`extraction_failed/failed`。部分原生工具内部分配失败只返回非零退出，无法可靠区分损坏文件与其内部资源错误，不伪造精确诊断。
 - 手动摘要对应提取缺失/繁忙 503、内容超限 413、无效文档 422、OCR provider 错误 502，失败不写成功任务。
 
 ## 部署与回归
 
-配置 `AI_PDF_BIN_DIR` 为包含 **原生** `pdfinfo`、`pdftotext`、`pdftoppm` 的绝对目录。Linux 安装 `poppler-utils` 后通常为 `/usr/bin`；macOS 可使用 Homebrew Poppler 的 `bin` 目录。此配置默认空：其他格式继续工作，PDF 明确进入有限重试，不猜测运行时 PATH。不提交本机 Codex runtime 路径。缺依赖后的失败文件通过既有显式重建 API 重试，不自动全库扫描。主进程入口的私有 `--internal-pdf-tool` 只为子进程设置限额并 exec，不初始化数据库。
+配置 `AI_PDF_BIN_DIR` 为包含 **原生** `pdfinfo`、`pdftotext`、`pdftoppm` 的绝对目录。Linux 安装 `poppler-utils` 和 `util-linux` 后通常为 `/usr/bin`；macOS 可使用 Homebrew Poppler 的 `bin` 目录。此配置默认空：其他格式继续工作，PDF 明确进入有限重试，不猜测运行时 PATH。不提交本机 Codex runtime 路径。缺依赖后的失败文件通过既有显式重建 API 重试，不自动全库扫描。主进程入口的私有 `--internal-pdf-tool` 只为子进程设置限额并 exec，不初始化数据库。
 
 测试使用 `scripts/generate-pdf-fixtures.py` 生成的公开合成 PDF：双页迁移/权限文档、无文字层票据、加密页、65 页超限文档。生成两次 SHA-256 一致，文字页和扫描票据已渲染检查。真实模型测试不使用预制向量或伪造 OCR；HTTP 合成响应测试只验证拒绝协议错误。
 

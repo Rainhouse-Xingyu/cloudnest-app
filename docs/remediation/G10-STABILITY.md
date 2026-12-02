@@ -4,6 +4,8 @@
 
 ## 最新核对
 
+ad85b7f十项CI已全部核实，完整后端387.605s、网络97.594s、AI50项零跳过90.323s及末尾检查完成；新状态探测、PDF50轮/完整包和双平台全部原生流程通过，见[CI收据](PDF-DIAGNOSTIC-CI-20261202.json)。这不是历史PDF根因证明。后续[Linux原生限制启动](PDF-NATIVE-LAUNCH.md)消除已确认的限额后Go内存分配窗口，保持原生限额并新增内核AS/FD验证；本地603项指纹与回归通过，Linux实际按新CI核实。
+
 6dadcd9的AI取消单元包通过，但[PDF原生渲染在OCR前失败](PDF-NATIVE-DIAGNOSTICS.md)，后端后续步骤未执行。新增不含正文的阶段/退出诊断和独立Linux50轮实际渲染任务；Mac50轮与九项完整PDF通过，不据此宣称Linux根因已修复。6dad其余八项CI已完成且通过（含双平台Release/签名/harness/打包），九项原始日志核对见[收据](AI-CANCEL-CI-20261202.json)。
 
 7315783完整后端在Go单元阶段因[AI响应EOF取消交接](AI-RESPONSE-CANCELLATION.md)失败，后续集成/网络/AI与末尾检查未执行。已用三个确定性用例复现，并在公共请求层保留取消结果；新旧两项各150轮与全单元race通过，新提交CI独立核实。不改写原失败。Xcode27已通过完整/非UTC联调和Release，独立harness遇15分钟任务总时限取消；原生任务总预算改为20分钟，个别套件预算不变。七项其他任务通过，详见[本批CI收据](OPERATIONS-CI-20261202.json)。

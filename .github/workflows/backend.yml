@@ -24,7 +24,7 @@ jobs:
         with:
           go-version-file: cloudnest_go/go.mod
           cache-dependency-path: cloudnest_go/go.sum
-      - run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils util-linux python3
       - name: Repeat actual scanned PDF render with bounded safe failure diagnostics
         run: go test -race -count=50 -timeout=3m -v ./internal/pdfextract -run '^TestPDFRealRenderPropagatesOCRFailure$'
         working-directory: cloudnest_go
@@ -139,7 +139,7 @@ jobs:
         with:
           go-version-file: cloudnest_go/go.mod
           cache-dependency-path: cloudnest_go/go.sum
-      - run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils util-linux python3
       - run: python3 scripts/check-repository.py
       - run: go mod verify && make check && make test
         working-directory: cloudnest_go
