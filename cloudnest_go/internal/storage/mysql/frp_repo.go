@@ -13,7 +13,6 @@ import (
 	"cloudenest_go/model"
 
 	"gorm.io/gorm"
-	"gorm.io/gorm/clause"
 )
 
 const (
@@ -137,10 +136,6 @@ func (r *FrpRepo) ResolveConfigID(ctx context.Context, deviceID int64, requested
 	return cfg.ID, nil
 }
 
-func (r *FrpRepo) CreateOperationLog(ctx context.Context, row model.OperationLog) error {
-	return r.db.WithContext(ctx).Create(&row).Error
-}
-
 func (r *FrpRepo) GetAgentHeartbeat(ctx context.Context, uid int64, admin bool, id int64) (*contract.AgentHeartbeatState, error) {
 	var snapshot struct {
 		OwnerID       int64
@@ -185,28 +180,4 @@ func (r *FrpRepo) GetAgentHeartbeat(ctx context.Context, uid int64, admin bool, 
 		}
 	}
 	return state, nil
-}
-
-// Serialize legacy Redis-side execution with the first enrollment transaction.
-// Even after revocation the binding row persists, preventing a downgrade to JWT.
-func (r *FrpRepo) WithLegacyDevice(ctx context.Context, uid int64, admin bool, id int64, run func(context.Context) error) error {
-	op, cancel := context.WithTimeout(ctx, 5*time.Second)
-	defer cancel()
-	return r.db.WithContext(op).Transaction(func(tx *gorm.DB) error {
-		var d model.Device
-		if err := tx.Clauses(clause.Locking{Strength: "UPDATE"}).First(&d, "id=?", id).Error; err != nil {
-			return err
-		}
-		if d.Status != 1 || (!admin && d.UserID != uid) {
-			return contract.ErrForbidden
-		}
-		var count int64
-		if err := tx.Model(&model.AgentBinding{}).Where("device_id=?", id).Count(&count).Error; err != nil {
-			return err
-		}
-		if count != 0 {
-			return contract.ErrForbidden
-		}
-		return run(op)
-	})
 }

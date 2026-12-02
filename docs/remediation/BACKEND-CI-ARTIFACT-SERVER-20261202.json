@@ -1,0 +1,57 @@
+{
+  "after_binary_sha256": "01e1ee87f20b04c032c55c9e58e2b020f302df455dfecbf99f2682c520deca3d",
+  "before_binary_sha256": "fc18a13a17a479c1bf10ef7c221bc26a286bedd2b3b1068dc16b265f3bcac428",
+  "build_after_commit": "5c0091c71e86ea291f8f89cee20ee1570387a661",
+  "build_before_archive_sha256": "d993c09d17f7b9a4325578f5dddbd76cd675d23bdea774d32c5c312aff023953",
+  "build_before_commit": "6e2c8792b343f41348bc728f6eb2accab51a010b",
+  "build_go_version": "go version go1.26.11 darwin/arm64",
+  "business_snapshot_sha256": "6b4a4841639169f10bec08fa83fff1cb4830ac7b0f2b002d61ff91edde349209",
+  "checks": [
+    "old binary created pre-root schema",
+    "actual legacy API users/workspace/membership/upload/version/grant",
+    "owner versions1/2 and explicit-reader version1 byte equality in four server phases",
+    "ungranted legacy member denied private file in all four phases",
+    "checked legacy business records unchanged after migration twice",
+    "old workspace root remains NULL",
+    "new workspace gets isolated root",
+    "unmigrated and restored schema rejected by actual new startup without implicit migration",
+    "corrupt SQL rejected without changing current database",
+    "SQL plus staged physical manifest restored",
+    "old binary serves restored backup",
+    "restored backup re-upgraded and served by new binary"
+  ],
+  "completed": true,
+  "corrupt_sql_rejected_before_execution": true,
+  "finished_utc": "2026-12-02T16:52:22.099624Z",
+  "go_version": "go1.26.11",
+  "harness_sha256": "44681a0802d4ed12f3854ab3b5d8a35b10bd2a31a347ee6df089eb5917aa2be6",
+  "limitations": [
+    "Synthetic private database, not a production-data migration",
+    "Offline same absolute DATA_DIR, not portable path relocation or online backup",
+    "64MiB/1024-file fixture copy limits, not large-backup throughput",
+    "No real power-loss, multi-volume or concurrent malicious filesystem guarantee",
+    "Plain SHA256 detects corruption but is not a signed/authenticated backup"
+  ],
+  "mysql_server_version": "8.4.13",
+  "mysqldump_version": "mysqldump  Ver 8.4.13 for macos27.2 on arm64 (Homebrew)",
+  "original_schema_sha256": "89cb908840e8e10b0d1e7c0e56165a98c53abea2a882fc217eba270d20de412f",
+  "passed": true,
+  "physical_files": {
+    "storage/.managed-v1/202612/blob-448e72dfee60f8290102e4540a7a7752fd4a414ff51015f6d9c71115253f9b87": "7029404fdfaf0b46654275e828d9bd66e8319725f93cbe587f34a4b28062cea8",
+    "storage/.managed-v1/202612/blob-548d28eddf302721026d5b7f40f2d2fb0dbe6e442113729c3fca20c0d915a8e8": "58db2e63f5215079060d208f579ff26d1d67f81dea2d4ed97fd4feb5904ccb42",
+    "storage/.managed-v1/202612/blob-d19841f621e3e67c384edfc6b006c83d4e4cf25758dfeeac5479e8d08be7d9a7": "3691d17d902d92b4d43067b569d8b8f9ffc4794a6c2210dabcac58854f355fb6",
+    "storage/.transfer-admission-v1": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "storage/.transfer-volume-v1": "6bb7a52b52478f3d0ed7971d14df79c49a88b3d0c151bf87f3d56353bc04b405"
+  },
+  "platform": "darwin/arm64",
+  "restored_schema_sha256": "89cb908840e8e10b0d1e7c0e56165a98c53abea2a882fc217eba270d20de412f",
+  "schema": "cloudnest-legacy-workspace-upgrade-v1",
+  "seconds": 12.842853166,
+  "sql_bytes": 62405,
+  "sql_sha256": "4d05607ae6e2829196d0be08acfab6a3c26e3b674194d359e9ac70bb5f12291d",
+  "started_utc": "2026-12-02T16:52:09.256774Z",
+  "unmigrated_startup_gates": [
+    "model_migration_ledger",
+    "model_migration_ledger"
+  ]
+}

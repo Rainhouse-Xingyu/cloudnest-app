@@ -18,4 +18,6 @@ Agent增加`version`/`--version`，在打开状态目录、Keychain或连接前�
 
 [机器账本/四目标摘要](BACKEND-RELEASE-20261202.json)、[真实升级恢复原始收据](BACKEND-RELEASE-SERVER-20261202.json)。本地包明确记录90011dd加dirty状态和源码输入摘要，不假称未提交源码已属于该commit。
 
-CI新增Linux/Mac独立发布矩阵，每边构建两个目标、核对真实归档并实际执行各自本机CLI，结果按新提交另核对。当前先前90011dd十项CI已全通过，含双平台原生App真实归档/七类拒绝，不能借此宣称新Go发布矩阵通过。发布包不含外部MySQL/Redis/Ollama/frpc/Poppler/helper；安装、生产数据和凭据、长时运行监控等范围继续按G10/G11处理。本批没有模型推理、下载、删除或生产服务变更；私有MySQL现有errmsg.sys警告未伪称消失。
+892e3b5的12项CI和原始日志已全部核实通过，见[收据](BACKEND-RELEASE-CI-20261202.json)。新增Linux/Mac发布矩阵每边两个目标均核对实际归档，并实际执行Linux amd64、Darwin arm64原生CLI；其余两个目标仅交叉构建。双平台原生App归档/七类拒绝仍通过。
+
+还下载该CI的实际Mac制品，核对GitHub制品大小/摘要、包内清单及409项编译输入，直接使用其中后端与固定6e2旧程序完成同一四阶段TLS升级/恢复：12.85s/包15.621s、SQL62405字节和五项物理清单，全部断言通过。CI构建的是GitHub合并检查提交5c0091c，关联PR head892e3b5，clean来源收据原样保留，不将它标成后续修复的程序。见[CI制品实测账本](BACKEND-CI-ARTIFACT-20261202.json)与[原始恢复收据](BACKEND-CI-ARTIFACT-SERVER-20261202.json)。发布包不含外部MySQL/Redis/Ollama/frpc/Poppler/helper；安装、生产数据和凭据、长时运行监控等范围继续按G10/G11处理。本批没有模型推理、下载、删除或生产服务变更；私有MySQL现有errmsg.sys警告未伪称消失。

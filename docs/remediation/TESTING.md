@@ -1,5 +1,7 @@
 # 测试执行
 
+2026-12-02 G10：[旧FRP执行身份收口](FRP-LEGACY-RETIREMENT.md)新增真实TLS用户JWT三接口拒绝及历史保留复现；先失败后修复，专项11.391s、52项Agent/FRP扩展45.349s、全单元race/vet/build通过。完整普通回归379项通过/三项opt-in跳过（512.457s），605项指纹一致；新CI见[本批账本](FRP-LEGACY-RETIREMENT-20261202.json)。另已核实892e3b5的12项CI及[直接运行CI发布包的旧版升级恢复](BACKEND-CI-ARTIFACT-20261202.json)。
+
 从仓库根目录运行：
 
 ```sh

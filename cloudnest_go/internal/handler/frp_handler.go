@@ -82,24 +82,6 @@ type DeployConfigRequest struct {
 	ConfigID *int64 `json:"config_id"`
 }
 
-// ReportDeviceStatusRequest 设备状态上报请求。
-type ReportDeviceStatusRequest struct {
-	Online          bool   `json:"online"`
-	LastHeartbeat   string `json:"last_heartbeat"`
-	LastError       string `json:"last_error"`
-	FailureReason   string `json:"failure_reason"`
-	ClientVersion   string `json:"client_version"`
-	CurrentConfigID *int64 `json:"current_config_id"`
-}
-
-// CommandResultRequest 命令执行结果上报请求。
-type CommandResultRequest struct {
-	Success       bool   `json:"success"`
-	ResultMessage string `json:"result_message"`
-	FailureReason string `json:"failure_reason"`
-	ExecutedAt    string `json:"executed_at"`
-}
-
 // CreateDevice 创建设备并绑定当前用户。
 func (h *FrpHandler) CreateDevice(c *gin.Context) {
 	uid := c.GetInt64(middleware.ContextUserIDKey)
@@ -484,48 +466,11 @@ func (h *FrpHandler) RollbackConfig(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"item": publicFRPConfig(newCfg)})
 }
 
-// ReportDeviceStatus 设备上报在线状态、心跳和失败原因。
-func (h *FrpHandler) ReportDeviceStatus(c *gin.Context) {
-	uid := c.GetInt64(middleware.ContextUserIDKey)
-	deviceID, err := strconv.ParseInt(c.Param("id"), 10, 64)
-	if err != nil || deviceID <= 0 {
-		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid device id"})
-		return
-	}
-
-	var req ReportDeviceStatusRequest
-	if err := c.ShouldBindJSON(&req); err != nil {
-		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid request"})
-		return
-	}
-
-	err = h.Svc.ReportDeviceStatus(c.Request.Context(), uid, h.isAdmin(c), deviceID, service.ReportDeviceStatusInput{
-		Online:          req.Online,
-		LastHeartbeat:   req.LastHeartbeat,
-		LastError:       req.LastError,
-		FailureReason:   req.FailureReason,
-		ClientVersion:   req.ClientVersion,
-		CurrentConfigID: req.CurrentConfigID,
-	})
-	if err != nil {
-		if errors.Is(err, service.ErrFrpInvalidHeartbeat) {
-			c.JSON(http.StatusBadRequest, gin.H{"error": "last_heartbeat must be RFC3339"})
-			return
-		}
-		if errors.Is(err, gorm.ErrRecordNotFound) {
-			c.JSON(http.StatusNotFound, gin.H{"error": "device not found"})
-			return
-		}
-		if errors.Is(err, service.ErrFrpForbidden) {
-			c.JSON(http.StatusForbidden, gin.H{"error": "permission denied"})
-			return
-		}
-		c.JSON(http.StatusInternalServerError, gin.H{"error": "redis error"})
-		return
-	}
-
-	_ = h.Svc.LogOperation(c.Request.Context(), uid, "frp_status_report", fmt.Sprintf("device_id=%d online=%v", deviceID, req.Online), c.ClientIP())
-	c.JSON(http.StatusOK, gin.H{"message": "status updated"})
+// LegacyDeviceExecution rejects the retired user-JWT execution protocol.
+// Device heartbeats, claims and results require the independent /api/agent APIs.
+func LegacyDeviceExecution(c *gin.Context) {
+	c.Header("Cache-Control", "no-store")
+	c.JSON(http.StatusForbidden, gin.H{"error": "independent Agent credentials required", "code": "agent_credentials_required"})
 }
 
 // GetDeviceStatus 查询设备最近状态（在线、最近心跳、失败原因）。
@@ -567,105 +512,6 @@ func (h *FrpHandler) GetDeviceStatus(c *gin.Context) {
 		}
 	}
 	c.JSON(http.StatusOK, gin.H{"item": payload})
-}
-
-// PullNextCommand 客户端拉取下一条待执行命令。
-func (h *FrpHandler) PullNextCommand(c *gin.Context) {
-	uid := c.GetInt64(middleware.ContextUserIDKey)
-	deviceID, err := strconv.ParseInt(c.Param("id"), 10, 64)
-	if err != nil || deviceID <= 0 {
-		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid device id"})
-		return
-	}
-
-	item, err := h.Svc.PullNextCommand(c.Request.Context(), uid, h.isAdmin(c), deviceID)
-	if err != nil {
-		if errors.Is(err, service.ErrFrpInvalidQueuedCommand) {
-			c.JSON(http.StatusInternalServerError, gin.H{"error": "invalid queued command"})
-			return
-		}
-		if errors.Is(err, service.ErrFrpCommandDataNotFound) {
-			c.JSON(http.StatusNotFound, gin.H{"error": "command data not found"})
-			return
-		}
-		if errors.Is(err, gorm.ErrRecordNotFound) {
-			c.JSON(http.StatusNotFound, gin.H{"error": "device not found"})
-			return
-		}
-		if errors.Is(err, service.ErrFrpForbidden) {
-			c.JSON(http.StatusForbidden, gin.H{"error": "permission denied"})
-			return
-		}
-		c.JSON(http.StatusInternalServerError, gin.H{"error": "redis error"})
-		return
-	}
-	if item == nil {
-		c.JSON(http.StatusOK, gin.H{"item": nil})
-		return
-	}
-
-	_ = h.Svc.LogOperation(c.Request.Context(), uid, "frp_command_pull", fmt.Sprintf("device_id=%d command_id=%s", deviceID, item.CommandID), c.ClientIP())
-	c.JSON(http.StatusOK, gin.H{
-		"item": gin.H{
-			"command_id":   item.CommandID,
-			"action":       item.Action,
-			"config_id":    item.ConfigID,
-			"status":       item.Status,
-			"created_at":   item.CreatedAt,
-			"delivered_at": item.DeliveredAt,
-			"payload":      item.Payload,
-		},
-	})
-}
-
-// ReportCommandResult 客户端回传命令执行结果。
-func (h *FrpHandler) ReportCommandResult(c *gin.Context) {
-	uid := c.GetInt64(middleware.ContextUserIDKey)
-	commandID := strings.TrimSpace(c.Param("command_id"))
-	if commandID == "" {
-		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid command id"})
-		return
-	}
-
-	var req CommandResultRequest
-	if err := c.ShouldBindJSON(&req); err != nil {
-		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid request"})
-		return
-	}
-
-	deviceID, status, err := h.Svc.ReportCommandResult(c.Request.Context(), uid, h.isAdmin(c), commandID, service.CommandResultInput{
-		Success:       req.Success,
-		ResultMessage: req.ResultMessage,
-		FailureReason: req.FailureReason,
-		ExecutedAt:    req.ExecutedAt,
-	})
-	if err != nil {
-		if errors.Is(err, service.ErrFrpCommandNotFound) {
-			c.JSON(http.StatusNotFound, gin.H{"error": "command not found"})
-			return
-		}
-		if errors.Is(err, service.ErrFrpInvalidCommandData) {
-			c.JSON(http.StatusInternalServerError, gin.H{"error": "invalid command data"})
-			return
-		}
-		if errors.Is(err, service.ErrFrpInvalidExecutedAt) {
-			c.JSON(http.StatusBadRequest, gin.H{"error": "executed_at must be RFC3339"})
-			return
-		}
-		if errors.Is(err, gorm.ErrRecordNotFound) {
-			c.JSON(http.StatusNotFound, gin.H{"error": "device not found"})
-			return
-		}
-		if errors.Is(err, service.ErrFrpForbidden) {
-			c.JSON(http.StatusForbidden, gin.H{"error": "permission denied"})
-			return
-		}
-		c.JSON(http.StatusInternalServerError, gin.H{"error": "redis error"})
-		return
-	}
-
-	_ = h.Svc.LogOperation(c.Request.Context(), uid, "frp_command_result", fmt.Sprintf("command_id=%s device_id=%d status=%s", commandID, deviceID, status), c.ClientIP())
-	c.JSON(http.StatusOK, gin.H{"message": "command result updated"})
 }
 
 func (h *FrpHandler) isAdmin(c *gin.Context) bool {

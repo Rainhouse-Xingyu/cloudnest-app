@@ -1,0 +1,102 @@
+{
+  "date_utc": "2026-12-02",
+  "source_base": "892e3b51928e19956822d6056819a6aed920526f",
+  "source_dirty": true,
+  "platform": "darwin/arm64",
+  "hardware": "Apple M2 / 8 GiB",
+  "os": "macOS 27.2.1 (26B131)",
+  "go": "go1.26.11",
+  "mysql": "8.4.13",
+  "race": true,
+  "source_pin_count": 605,
+  "pins_equal_during_focused_and_broad_regression": true,
+  "reproduction_test_v2_sha256": "90772b52e846afe47a5f4e0ea4f76a4db84b40522b3b47d6c7915cb7bf4a1471",
+  "same_reproduction_v2_test_after_fix": true,
+  "reproductions": [
+    {
+      "log_sha256": "2e7949428188873aad6d0dfdfeef2279f71f5bfc6935b9e1474d2a19ba2e96d8",
+      "package_seconds": 8.836,
+      "passed_top_level": 0,
+      "failed_top_level": 1,
+      "case_seconds": 6.87,
+      "expected": "403 for owner user JWT on status/claim/result",
+      "actual": "All three returned 200; status/result mutated, claim returned synthetic payload and popped queue",
+      "pins_unchanged": true,
+      "exit_code": 1
+    },
+    {
+      "log_sha256": "9c194d4027cfd5007757b51649e7fc202d53b9fc62ba8c57da63ee8b1f97692c",
+      "package_seconds": 8.55,
+      "passed_top_level": 0,
+      "failed_top_level": 1,
+      "case_seconds": 6.82,
+      "additional_assertion": "Fresh unverified Redis status cannot assert online",
+      "actual": "Same three 200/mutations and false online status",
+      "pins_unchanged": true,
+      "exit_code": 1
+    }
+  ],
+  "fixed_focused": {
+    "log_sha256": "f633d739671b618d46b9462f66c0bf38026f5980d643e34888bc088f1327a1d6",
+    "package_seconds": 11.391,
+    "passed_top_level": 3,
+    "failed_top_level": 0,
+    "reproduction_case_seconds": 6.25,
+    "coverage": [
+      "Actual TLS owner JWT denied on all three unenrolled execution routes",
+      "Status/queue/command Redis maps/list preserved byte values",
+      "No synthetic configuration payload returned",
+      "No Agent binding created implicitly",
+      "Owner retains read metadata; unverified fresh/stale/future/invalid cache never online",
+      "Normal Agent heartbeat, enrollment rotation/revocation and stale/future receipt boundaries"
+    ]
+  },
+  "broad_frp_agent": {
+    "log_sha256": "825f56b69ad87113e5aa9d974ab5d2b39f46555878f59e18626ef43b3c8f2e73",
+    "package_seconds": 45.349,
+    "passed_top_level": 52,
+    "failed_top_level": 0,
+    "filter": "^TestAgent|^TestFRP|^TestLegacyFRPStatus",
+    "coverage": [
+      "Concurrent claims and expiry",
+      "Lease/receipt/enrollment audit rollback",
+      "Credential generations and lifecycle",
+      "Device/mapping/server mutations and CAS",
+      "Encrypted configuration",
+      "Reservations, unknown history and selected release"
+    ]
+  },
+  "go_unit_race_vet_build": {
+    "passed": true,
+    "log_sha256": "859e261b5ebcc6c0af1e63329efed63b4bb2a1c94fd5662cda3a31ab524b4494",
+    "actual_poppler_configured": true
+  },
+  "retained_compile_failure": {
+    "log_sha256": "c06ed19e562f3d1c9f33f29751043df6af685c0943edcc83f7dd77a412efabee",
+    "cause": "After removal, unused gorm import caused compilation failure; import removed, all units/vet/build rerun passed"
+  },
+  "full_local_regression": {
+    "status": "passed",
+    "exit_code": 0,
+    "package_seconds": 512.457,
+    "passed_top_level": 379,
+    "skipped_top_level": 3,
+    "skipped_cases": [
+      "TestMacOSClientLiveAISearch",
+      "TestMacOSNativeLargeFile",
+      "TestMacOSNativeUIFixture"
+    ],
+    "log_sha256": "c1cba901a1ff8ee49b43f5c7d0196d7404a0586e411867d2a35db191d64d30b5",
+    "fingerprints_unchanged": true,
+    "scope": "All ordinary integration-tag tests plus real Swift API fixtures; opt-in model/large-file/manual-GUI cases skipped explicitly; AI protocol/performance tags excluded"
+  },
+  "ci": "Pending this security commit; parent 892 all 12 green recorded separately",
+  "limits": [
+    "No production schema/data/services modified",
+    "No real public FRPS rerun, no model inference/download/deletion",
+    "No implicit old client enrollment, session revocation or process stopping",
+    "Historical Redis/SQL/configuration/unknown reservations retained; no automatic replay",
+    "Historical plaintext/backup cleanup remains SEC-010",
+    "No formal G01/G02 review read"
+  ]
+}

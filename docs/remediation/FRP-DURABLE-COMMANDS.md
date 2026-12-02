@@ -44,7 +44,7 @@ request_id 和 Idempotency-Key 都是 32 位小写十六进制随机 ID，客户
 
 命令绑定发放时的 credential_id。注册轮换、撤销、设备/所有者停用或转移使旧身份立即不能继续使用命令；新注册不会继承旧命令。过期或凭据失效的活动记录在后续入队/领取时持久标记 timed_out/cancelled，管理列表也会按当前绑定和时间计算这些状态。状态可为 pending、leased、succeeded、failed、timed_out、cancelled。
 
-部署需先停止旧写实例并执行显式 migrate，新增 agent_command 表及请求唯一索引、领取索引。普通启动检查必需列和索引，缺失时拒绝启动。本批没有修改四个凭据撤销触发器的动作。用户 JWT 的旧 status/report、commands/next、旧 result 仍仅为未登记设备保留兼容入口，对已登记设备继续拒绝。
+部署需先停止旧写实例并执行显式 migrate，新增 agent_command 表及请求唯一索引、领取索引。普通启动检查必需列和索引，缺失时拒绝启动。本批没有修改四个凭据撤销触发器的动作。2026-12-02已停用用户JWT的旧status/report、commands/next及旧result：未登记设备也统一403，旧队列保留且不自动重放，见[停用与升级说明](FRP-LEGACY-RETIREMENT.md)。
 
 ## Agent 执行义务及验收边界
 

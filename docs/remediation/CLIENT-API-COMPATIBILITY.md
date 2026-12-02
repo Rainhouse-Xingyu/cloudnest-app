@@ -123,3 +123,7 @@ G03 ZIP 保持普通/批量内嵌/公开分享结构和下载路由，但损坏�
 ## 2026-11-28 视觉失败诊断
 
 索引状态的字段、HTTP状态和代次协议保持不变，error_code增加两个固定值：vision_output_limit表示提供方明确以length结束的未完成输出，任务终止为failed，调整模型/配置后由所有者按既有generation CAS显式重建；invalid_vision_response表示无效视觉结果，按既有次数上限退避重试。真正服务不可达仍为model_unavailable。原生将两者映射为具体说明，error_code仍为字符串；没有将推理或部分内容作为成功索引返回。手动OCR失败历史可记录vision_output_limit，其HTTP错误仍兼容原ErrVisionResponse路径。无schema变化，不改写历史任务或自动重建成功文件；详细证据与模型差异见[独立照片评估](AI-NATURAL-PHOTOS.md)。
+
+## 2026-12-02 旧FRP执行身份收口
+
+G10复现并停用未登记设备的用户JWT执行兼容路径：旧上报、领取、回执统一403，旧缓存不再证明在线。当前控制端管理与独立Agent租约协议保留，历史队列/配置/占用不删除或自动重放。旧客户端需要停用并注册独立身份，具体行为、真实失败/修复和升级步骤见[旧协议停用](FRP-LEGACY-RETIREMENT.md)。这不是已完成生产设备迁移或历史备份治理的声明，指定正式Review仍未读取。
