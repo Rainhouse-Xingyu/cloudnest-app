@@ -1,0 +1,98 @@
+{
+  "verified_utc": "2026-12-02T15:51:52Z",
+  "commit": "5fa1a483929778addc918f4146729d066cd801c0",
+  "all_green": true,
+  "raw_logs_verified": 10,
+  "backend_run": 46916449658,
+  "native_run": 46916449747,
+  "jobs": [
+    {
+      "id": 143585641743,
+      "name": "workspace-upgrade",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143585642143,
+      "name": "model-schema-baseline",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143585642144,
+      "name": "agent-keychain",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143585642300,
+      "name": "heif-native",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143585642311,
+      "name": "pdf-native",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143585642330,
+      "name": "agent-native",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143585642392,
+      "name": "build-test",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143585643016,
+      "name": "vulnerabilities",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143585641717,
+      "name": "macOS client (macos-26)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143585642025,
+      "name": "macOS client (xcode-27)",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "backend": {
+    "full_seconds": 525.507,
+    "network_seconds": 98.574,
+    "ai_protocol_seconds": 125.031,
+    "ai_top_level_cases": 50,
+    "ai_skipped": 0,
+    "performance_compile_seconds": 0.008,
+    "evaluation_pagination_seconds": 0.008,
+    "model_load_compile_seconds": 0.008
+  },
+  "native": {
+    "macos26": {
+      "full_seconds": 160.795,
+      "non_utc_seconds": 12.896
+    },
+    "xcode27": {
+      "full_seconds": 223.363,
+      "non_utc_seconds": 11.442
+    },
+    "both": "Universal Release, strict signing, native UI harness build and ZIP packaging completed"
+  },
+  "pdf": {
+    "render_repeat": 50,
+    "repeat_package_seconds": 7.905,
+    "full_package_seconds": 1.446,
+    "kernel_as_and_fd_seconds": 0.02
+  },
+  "limits": "CI builds the shipping inspector fix; the actual AX/keyboard observation is local. This commit does not yet include the subsequent archive round-trip verifier and guard tests. Actual Ollama mixed-load inference is local only."
+}

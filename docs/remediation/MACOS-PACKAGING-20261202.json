@@ -1,0 +1,86 @@
+{
+  "positive_round_trip": true,
+  "negative_cases": [
+    {
+      "case": "existing-output",
+      "exit_code": 1,
+      "existing_files_unchanged": true
+    },
+    {
+      "case": "output-inside-bundle",
+      "exit_code": 1,
+      "output_created": false
+    },
+    {
+      "case": "app-symlink",
+      "exit_code": 1,
+      "output_created": false
+    },
+    {
+      "case": "tampered-signature",
+      "exit_code": 1,
+      "output_created": false
+    },
+    {
+      "case": "non-executable",
+      "exit_code": 1,
+      "output_created": false
+    },
+    {
+      "case": "wrong-bundle-id",
+      "exit_code": 1,
+      "output_created": false
+    },
+    {
+      "case": "single-architecture",
+      "exit_code": 1,
+      "output_created": false
+    }
+  ],
+  "original_executable_unchanged": true,
+  "verified_utc": "2026-12-02",
+  "source_base": "5fa1a483929778addc918f4146729d066cd801c0",
+  "product_source_pin_count": 604,
+  "product_pins_match_final_ui_build": true,
+  "package_script_sha256": "977251919e8049707c8743002237dfa4a3f02954a79573e5630071424dfde672",
+  "test_driver_sha256": "0b1fcfc7edd946a11e984c1a4106975fc3493ed6839b474193384485dea71f9d",
+  "receipt": {
+    "schema": 1,
+    "verified_utc": "2026-12-02T15:45:57.826782+00:00",
+    "packaging_checkout_commit": "5fa1a483929778addc918f4146729d066cd801c0",
+    "packaging_checkout_dirty": true,
+    "build_provenance": "not inferred from packaging checkout; associate with the build run",
+    "bundle_identifier": "org.cloudnest.macos",
+    "version": "0.1.0",
+    "build": "1",
+    "minimum_macos": "26.0",
+    "architectures": [
+      "arm64",
+      "x86_64"
+    ],
+    "bundle_manifest_sha256": "d703c46ac0de81011bc1c35a1622c0511ee6fc0a9d0f2d3be0d95ba0afd3f01c",
+    "bundle_entries": 8,
+    "executable_sha256": "10bf54f09b788495b989ddf670d266aa3dc5e31cdddeb372fb552387ca1e3cf0",
+    "archive": "CloudNest.zip",
+    "archive_bytes": 5089712,
+    "archive_sha256": "4428d63b758181438995cec16261c7b1e478b27e541f5d94058cad0a83fb18b8",
+    "original_and_extracted_signature": "codesign --verify --deep --strict passed",
+    "notarization": "not assessed"
+  },
+  "log_sha256": "f09a1be0b88c1342e8d214aa4667145109e7b74c29327f89721b04fbd4cab186",
+  "permission_regression": {
+    "before_script_sha256": "50d56088d30f78090cca5f7cfb9e1bbf63bf1ec6176ffe7cd4efd7935673d46c",
+    "driver_exit_code_before": 1,
+    "packager_accepted_non_executable_before": true,
+    "original_signature_checks_still_passed": true,
+    "failure_log_sha256": "d08a65ef74d570ea81597335872fdd18947c7e8507a959eb6da52382990334fb",
+    "after": "Explicit executable-access check; same actual chmod 0644 copy rejected; all seven cases pass"
+  },
+  "limits": [
+    "No production app launch/install or Gatekeeper test",
+    "Ad-hoc signing; notarization not assessed",
+    "Checkout context is not independent binary source provenance",
+    "Not general all-xattr preservation or power-loss durability proof"
+  ],
+  "workflow_sha256": "7e80d5934f1c334bd9cfdf3a497d2f9ad0883b010f0fd79a64f871244d50ff52"
+}

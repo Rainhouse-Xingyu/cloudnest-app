@@ -38,3 +38,5 @@
 基线夹具442.02s（包445.007s），修复复验夹具706.09s（包709.050s），均正常通过。更早夹具在续跑间隔中达到20分钟时限、以及一次清单生成前启动构建的FileNotFoundError均保留，不算产品失败或成功。普通Swift注册113项，实际85项、28项opt-in跳过，0.139s；它覆盖未改变的Core，不含App辅助功能断言。最终同源码Universal Release（x86_64/arm64）及严格签名校验通过；签名仍为ad-hoc，不是公证分发。新提交CI另核对。
 
 604项运行源码/工具链指纹在每次构建和观察期间固定；各变体相对基线仅`App/FileBrowserView.swift`变化。具体SHA、原观察和边界见[机器账本](MACOS-KEYBOARD-ACCESSIBILITY-20261202.json)。本轮不代表完整VoiceOver/Switch Control人工操作、多显示器、安装或公证发布验收；G10/G11继续。
+
+5fa1a48十项CI及原始日志全部通过，含两平台Release/严格签名/harness/打包和完整后端；[精确收据](MACOS-KEYBOARD-CI-20261202.json)。CI编译检查器修复，实际AX观察仍来自上述本地验收，不宣称CI执行了VoiceOver或桌面操作。

@@ -1,5 +1,7 @@
 # CloudNest 整改工作台
 
+2026-12-02 检查器后续：5fa1a48十项CI与原始日志全通过，见[收据](MACOS-KEYBOARD-CI-20261202.json)。后续归档解包复核与七类拒绝已在本地实际产物通过，新CI独立核对；G10/G11继续。
+
 2026-12-02 后续核对：dec1e80全部十项CI与原始日志通过，含AI50项零跳过及新增模型标签编译；实际模型推理在本地完成，见[精确CI收据](MODEL-TRANSFER-LOAD-CI-20261202.json)。G10原生辅助功能及发布验收继续，整个Goal保持进行中。
 
 2026-12-02 最新G10核对：[模型迁移排序规则兼容](MODEL-MIGRATION-COLLATION.md)已复现并修复cb37ac6完整后端九个CLI/服务误拒绝。23项迁移、12项受影响回归及三代实际初始化/升级演练通过；2d9bc93的全部九项CI和原始日志已核实通过，见[CI收据](MODEL-MIGRATION-CI-20261202.json)。新增[灾后凭据恢复](DISASTER-RECOVERY.md)在1279595的九项CI全部通过（[收据](RECOVERY-CI-20261202.json)）。后续钥匙串状态副本和运维探测已完成本地验证，新提交CI单独核对；cb37其他任务/双平台原生通过不抵消其后端失败。原机器记录保留，整个Goal仍继续，指定Review未读取、PR未合并。
@@ -50,6 +52,7 @@
 - [真实模型与HTTP/2并发下载负载](MODEL-TRANSFER-LOAD.md)
 - [G10稳定性与剩余验收](G10-STABILITY.md)
 - [原生键盘与检查器辅助功能实测](MACOS-KEYBOARD-ACCESSIBILITY.md)
+- [macOS发布归档与解包签名/内容复核](MACOS-PACKAGING.md)
 - [历史空间实际升级与离线恢复](WORKSPACE-UPGRADE-RECOVERY.md)
 - [数据库只读结构审计与漂移比较](SCHEMA-AUDIT.md)
 - [冻结模型结构SQL基线与新库重放](MODEL-SCHEMA-BASELINE.md)

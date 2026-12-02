@@ -14,6 +14,10 @@ xcodebuild -project cloudnest_macos/CloudNest.xcodeproj -scheme CloudNest \
 
 设置 `CLOUDNEST_TEST_KEYCHAIN=1` 会用随机服务名对登录 Keychain 做一轮写入、更新、读取和删除。GitHub Actions 分别在 macOS 26 和 Xcode 27 runner 构建并执行测试。工程使用临时签名，供本机和 CI 验证。
 
+## 打包复核
+
+Universal Release构建后，在仓库根目录运行`python3 scripts/package-macos-app.py /path/to/CloudNest.app /path/to/new-output-directory`。脚本先验证发布版ID/双架构/签名，再归档、解包并核对内容，输出ZIP及摘要清单。CI还执行七类真实损坏/错误产物拒绝检查，方法和来源边界见[macOS发布包复核](../docs/remediation/MACOS-PACKAGING.md)。工程目前仍用ad-hoc签名，打包成功不表示已完成Apple公证或最终安装验收。
+
 ## 连接后端
 
 普通下载采用连续 Range 响应，在有背压的磁盘块边界记录恢复检查点，重新打开应用后仍核对前缀和强 ETag。独立 opt-in GiB 测试、实际窗口恢复和内存测量方法见 [原生大文件验收](../docs/remediation/MACOS-LARGE-FILES.md)。
