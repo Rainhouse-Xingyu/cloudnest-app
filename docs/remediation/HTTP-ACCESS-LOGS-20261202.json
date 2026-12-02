@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-02",
+  "source_base": "4794da8bde0a536a7b5a89a1c1f3a13062fb68ee",
+  "source_dirty": true,
+  "platform": "darwin/arm64",
+  "go": "go1.26.11",
+  "race": true,
+  "reproductions": [
+    {
+      "kind": "fixture route error, not a product privacy reproduction",
+      "package_seconds": 1.822,
+      "exit_code": 1,
+      "log_sha256": "526970fbd1accf109a62e3e15d627b4ff770db890d72423b75ab47f7993f7077"
+    },
+    {
+      "kind": "actual original raw-path/method leak",
+      "package_seconds": 0.71,
+      "exit_code": 1,
+      "log_sha256": "92d63e9d11ef5c9147e1835d908d15d46e102a9addd1a7bbf3ae874a7e060cbb"
+    },
+    {
+      "kind": "structured logger initially misses default 404 body: log=0, client=18",
+      "package_seconds": 1.653,
+      "exit_code": 1,
+      "log_sha256": "3f7174bed4abe995c9ddf290386403ae86146c4bedd206658771be4182327d35"
+    }
+  ],
+  "original_privacy_repro_pins_unchanged": true,
+  "source_pin_count": 607,
+  "final_unit": {
+    "all_packages_passed": true,
+    "app_package_seconds": 1.621,
+    "vet_all": "passed",
+    "build_all": "passed",
+    "real_poppler_configured": true,
+    "log_sha256": "f17ec1870343274e3b00f9fb45fef948e3b750ee1dcd1c12cf15ac28137a5dfe"
+  },
+  "actual_http": "Six real TLS requests using the production router: liveness/query, unknown path, unknown public-share suffix, protected command/result, protected file download, arbitrary method; no injected database implementation or fake business response",
+  "checks": [
+    "No synthetic secret in raw path/method, request headers or body reaches access log",
+    "Exactly one single-line JSON record per tested request",
+    "Template/status/standard-or-OTHER method/current UTC preserved",
+    "All six received response body byte counts equal logged application write counts",
+    "Default 404 remains 18 bytes and text/plain"
+  ],
+  "integration": {
+    "status": "passed",
+    "exit_code": 0,
+    "filter": "^Test(Agent|FRP|LegacyFRPStatus|Operational|ShareAudit|MacOS)",
+    "package_seconds": 217.511,
+    "passed_top_level": 66,
+    "skipped_cases": [
+      "TestMacOSClientLiveAISearch",
+      "TestMacOSNativeLargeFile",
+      "TestMacOSNativeUIFixture"
+    ],
+    "log_sha256": "a78fbb34b9c5888d96e4d247825f8f8a22b17fb846b6fbb30a47c4e49c9df462",
+    "fingerprints_unchanged": true
+  },
+  "limits": [
+    "Only HTTP access records use this JSON schema; SQL/worker/maintenance formats separate",
+    "Application write count is not wire bytes or proof of delivery; HEAD body may be suppressed",
+    "Interrupted stream logging, production collector/retention/alerts and cross-instance monitoring still need acceptance",
+    "No production change, model inference/download/deletion, or formal G01/G02 review read"
+  ],
+  "ci": "Pending this log source; parent security 4794da8 all 12 jobs and raw logs verified, see FRP-LEGACY-CI-20261202.json"
+}

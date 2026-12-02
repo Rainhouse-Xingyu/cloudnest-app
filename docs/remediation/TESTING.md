@@ -1,5 +1,7 @@
 # 测试执行
 
+2026-12-02 G10日志：[真实TLS泄漏与404字节误计](HTTP-ACCESS-LOGS.md)先复现后修复；六请求状态/模板/UTC/字节、Go全单元race/vet/build通过，实际Agent/FRP/运维/分享审计/Swift回归66项通过、三项opt-in跳过（217.511s），607项指纹一致。本批新CI另核对；前批旧JWT执行停用4794da8的[12项CI原始日志](FRP-LEGACY-CI-20261202.json)全通过。
+
 2026-12-02 G10：[旧FRP执行身份收口](FRP-LEGACY-RETIREMENT.md)新增真实TLS用户JWT三接口拒绝及历史保留复现；先失败后修复，专项11.391s、52项Agent/FRP扩展45.349s、全单元race/vet/build通过。完整普通回归379项通过/三项opt-in跳过（512.457s），605项指纹一致；新CI见[本批账本](FRP-LEGACY-RETIREMENT-20261202.json)。另已核实892e3b5的12项CI及[直接运行CI发布包的旧版升级恢复](BACKEND-CI-ARTIFACT-20261202.json)。
 
 从仓库根目录运行：

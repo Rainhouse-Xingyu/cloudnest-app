@@ -90,7 +90,15 @@
     "fingerprints_unchanged": true,
     "scope": "All ordinary integration-tag tests plus real Swift API fixtures; opt-in model/large-file/manual-GUI cases skipped explicitly; AI protocol/performance tags excluded"
   },
-  "ci": "Pending this security commit; parent 892 all 12 green recorded separately",
+  "ci": {
+    "commit": "4794da8bde0a536a7b5a89a1c1f3a13062fb68ee",
+    "all_12_green": true,
+    "raw_logs_read": 12,
+    "backend_run": 46992640731,
+    "native_run": 46992640779,
+    "receipt": "FRP-LEGACY-CI-20261202.json",
+    "scope": "Retirement source only; subsequent access-log JSON changes independently tested"
+  },
   "limits": [
     "No production schema/data/services modified",
     "No real public FRPS rerun, no model inference/download/deletion",
