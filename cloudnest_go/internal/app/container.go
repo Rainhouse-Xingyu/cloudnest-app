@@ -155,6 +155,9 @@ func (c *Container) NewRouter() *gin.Engine {
 	r.Use(middleware.ProtectBlobReads(c.Blobs))
 	// Forwarding headers are untrusted until an explicit ingress policy exists.
 	_ = r.SetTrustedProxies(nil)
+	r.GET("/healthz", liveness)
+	ready := &readiness{container: c}
+	r.GET("/readyz", ready.serve)
 
 	r.POST("/api/auth/login", middleware.LoginRateLimit(c.RDB), c.AuthHandler.Login)
 	r.GET("/api/public/shares/:code", middleware.PublicShareRateLimit(c.RDB, false), c.FileHandler.PublicShareInfo)

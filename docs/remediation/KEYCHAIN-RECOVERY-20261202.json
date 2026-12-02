@@ -1,0 +1,46 @@
+{
+  "verified_utc": "2026-12-02",
+  "source_base": "1279595da4efe8bf3fb0fc8cd6a66a37a1514d1e",
+  "test_sha256": "5ee172e0c3aa2cbf017175d7d88ba03e26c55b60e3bf0ad32d9bdd8a8839893d",
+  "go_version": "go1.26.11",
+  "platform": "darwin/arm64",
+  "race": true,
+  "source_pin_count": 598,
+  "source_pins_equal": true,
+  "source_pin_before_sha256": "7057fddff682f349126e366ed6311e0b189ef5b2d37a2d0b738d7e74e3c7d4cf",
+  "source_pin_after_sha256": "7057fddff682f349126e366ed6311e0b189ef5b2d37a2d0b738d7e74e3c7d4cf",
+  "rounds": [
+    {
+      "filter": "^TestDarwinKeychainBackupRestore$",
+      "case_seconds": 7.36,
+      "package_seconds": 10.79,
+      "passed": true,
+      "log_path": "/tmp/cloudnest-keychain-recovery-final-20261202.log",
+      "log_sha256": "355ccd5520e323e060e40ccfaa96865282381ef69a3500f93e48502d0fcf7a08"
+    },
+    {
+      "filter": "^TestDarwinKeychain",
+      "cases": 3,
+      "skipped": 0,
+      "package_seconds": 13.77,
+      "passed": true,
+      "log_path": "/tmp/cloudnest-keychain-recovery-suite-20261202.log",
+      "log_sha256": "3d9bf825a919e3345bfda2361f4ec8c5fe3aba7dbfa78957846527255787f736"
+    }
+  ],
+  "checks": [
+    "Copied encrypted identity, journal and vault metadata read by a fresh subprocess with original temporary Keychain",
+    "Locked Keychain rejected in fresh subprocess; explicit unlock restores access",
+    "Restored metadata referring to a real unrelated Keychain with no matching account rejected",
+    "Same account with wrong key cannot authenticate encrypted identity",
+    "Missing metadata does not mint a new vault during protect-state",
+    "Original metadata restoration reads both secrets; original ciphertext and metadata unchanged"
+  ],
+  "ci": "Pending exact-commit native Keychain CI; parent 1279595 does not contain this new test.",
+  "limits": [
+    "Private disposable Keychains only; no login Keychain, default or search-list changes",
+    "Original Keychain remains available; no backup/export/import or cross-device/cross-user migration claimed",
+    "Synthetic secrets, no backend SQL restore or live FRPS rotation in this test",
+    "Local decryption does not make server-revoked Agent credentials valid"
+  ]
+}

@@ -113,6 +113,8 @@ systemctl --user status cloudnest-agent.service
 
 ## 验证与剩余验收
 
+2026-12-02：[原生钥匙串与状态副本恢复](KEYCHAIN-RECOVERY.md)增加新进程取钥匙、锁定/缺失/错误密钥拒绝、元数据缺失不生成替代密钥及原密文保留验证。三项race包13.770s通过，新CI独立核实；不是钥匙串导出/跨设备导入或签名身份升级的证明。服务端SQL回退及独立凭据隔离见[灾后恢复](DISASTER-RECOVERY.md)。
+
 `scripts/test-agent-native.sh` 下载并校验本平台官方归档，运行 race Agent 单元/原生进程测试，再通过现有隔离脚本创建一次性 MySQL/Redis，启动实际 TLS 后端和实际编译 Agent CLI。测试执行注册、三种真实隧道访问、reload、stop/start、正常 Agent 重启、frps 断线重连、恶意配置拒绝及日志秘密检查。测试只使用临时配置、临时证书和回环端口。Linux CI 新增独立 agent-native 作业，结果需核对具体提交。
 
 普通测试还覆盖 TLS 信任/重定向/响应边界、回执网络丢失后从磁盘恢复、同命令新租约不再执行、未完成租约失效关闭意图、状态配置重新验证、文件访问边界和假冒二进制。原生进程测试用实际官方 frpc 验证关闭父进程描述符后锁仍保留，子进程退出后释放。

@@ -1,0 +1,99 @@
+{
+  "verified_utc": "2026-12-02",
+  "source_base": "1279595da4efe8bf3fb0fc8cd6a66a37a1514d1e",
+  "race": true,
+  "go_version": "go1.26.11",
+  "source_pin_count": 600,
+  "source_pins_equal": true,
+  "source_hashes": {
+    "cloudnest_go/internal/app/health.go": "5d859b749a08b3b6aa6aaa307d881ae6b29092bd5f9d2f221e375db58db1a292",
+    "cloudnest_go/internal/app/container.go": "31d3c9d396d24dc27c2ab0900b451a5a8abb21536cb1fb107bc5a3cbc10501b2",
+    "cloudnest_go/internal/store/redis.go": "a8a6482729339e4284b50fddf9f44b68cc41d0a431b267440b00c008befa5716",
+    "cloudnest_go/integration/health_test.go": "236ed37152a50afff2522ddd47c93c5a9b3bf38f6a0c9f1ce0320967424ad11c"
+  },
+  "source_pin_before_sha256": "30cf8625c780eba9e6272bd85b58fecafcbbdb1b14e459381dca23975fdcab23",
+  "source_pin_after_sha256": "30cf8625c780eba9e6272bd85b58fecafcbbdb1b14e459381dca23975fdcab23",
+  "runs": [
+    {
+      "name": "SQL pool saturation and recovery",
+      "case_seconds": 3.48,
+      "package_seconds": 6.255,
+      "log_sha256": "f3484256ccc9354b503f1127de3507129e85292cd7ee02b3e05d81cdd4a56867"
+    },
+    {
+      "name": "SQL pool and Redis blackhole",
+      "case_seconds": [
+        3.47,
+        0.8
+      ],
+      "package_seconds": 5.973,
+      "log_sha256": "3eb99eada50b0b3926a6ca9478eb6453c6f51ca7303136d3227d624e096147b6"
+    },
+    {
+      "name": "health and existing auth/Redis regression",
+      "cases": [
+        {
+          "name": "TestOperationalHealthReadinessAndPoolExhaustion",
+          "seconds": 3.49
+        },
+        {
+          "name": "TestOperationalReadinessRedisBlackholeIsBounded",
+          "seconds": 0.77
+        },
+        {
+          "name": "TestUploadBodyRedisScriptDenialFailsClosed",
+          "seconds": 0.3
+        },
+        {
+          "name": "TestLoginRateLimitSharedAndUnspoofable",
+          "seconds": 0.28
+        },
+        {
+          "name": "TestLoginRateLimitUnavailable",
+          "seconds": 0.26
+        },
+        {
+          "name": "TestLoginRateLimitWindowRecovery",
+          "seconds": 0.71
+        },
+        {
+          "name": "TestAccountChangesTakeEffectForExistingSessions",
+          "seconds": 0.29
+        },
+        {
+          "name": "TestCustomPermissionsKeepSelfSessionAccess",
+          "seconds": 0.27
+        },
+        {
+          "name": "TestLoginSessionsAreIndependent",
+          "seconds": 0.31
+        },
+        {
+          "name": "TestLogoutAllRevokesLegacyAndConcurrentSessions",
+          "seconds": 0.29
+        },
+        {
+          "name": "TestSessionChangesRollbackWithAuditFailure",
+          "seconds": 0.86
+        }
+      ],
+      "skipped": 0,
+      "package_seconds": 9.503,
+      "log_sha256": "31fad8d449904fd4fe9de6ed2d987ec718fdb6d2d62d9171aec7bbd295a6e723"
+    }
+  ],
+  "checks": {
+    "modules": "verified",
+    "vet_build": "passed",
+    "all_unit_race": "passed",
+    "integration_recovery_vet": "passed",
+    "native_keychain_vet": "passed",
+    "log_sha256": "105a67ba086efb603d0148b93d60afc1ab8c974cb08361a86bac151cebe7bdef"
+  },
+  "ci": "Pending exact new commit; parent 1279595 does not include these operational endpoints.",
+  "limits": [
+    "Real isolated MySQL/Redis and a nonresponding loopback TCP failure fixture; not a production outage",
+    "500 ms probe deadline, 1-second result cache, one active probe per router; not a global multi-replica admission guarantee",
+    "Readiness checks only runtime MySQL and Redis connectivity; not AI model quality, FRPS, disk write/space, schema drift or end-to-end correctness"
+  ]
+}
