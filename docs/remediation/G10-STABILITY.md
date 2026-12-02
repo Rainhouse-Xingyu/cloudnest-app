@@ -4,6 +4,8 @@
 
 ## 最新核对
 
+6dadcd9的AI取消单元包通过，但[PDF原生渲染在OCR前失败](PDF-NATIVE-DIAGNOSTICS.md)，后端后续步骤未执行。新增不含正文的阶段/退出诊断和独立Linux50轮实际渲染任务；Mac50轮与九项完整PDF通过，不据此宣称Linux根因已修复。6dad其余八项CI已完成且通过（含双平台Release/签名/harness/打包），九项原始日志核对见[收据](AI-CANCEL-CI-20261202.json)。
+
 7315783完整后端在Go单元阶段因[AI响应EOF取消交接](AI-RESPONSE-CANCELLATION.md)失败，后续集成/网络/AI与末尾检查未执行。已用三个确定性用例复现，并在公共请求层保留取消结果；新旧两项各150轮与全单元race通过，新提交CI独立核实。不改写原失败。Xcode27已通过完整/非UTC联调和Release，独立harness遇15分钟任务总时限取消；原生任务总预算改为20分钟，个别套件预算不变。七项其他任务通过，详见[本批CI收据](OPERATIONS-CI-20261202.json)。
 
 1279595全部九项CI及原始日志已核实，Linux独立凭据恢复2.39s/包3.408s，完整后端501.225s、网络98.504s、AI50项零跳过123.752s、末尾检查完成；两平台原生及Agent/Keychain/HEIF/漏洞通过。见[恢复CI收据](RECOVERY-CI-20261202.json)。后续钥匙串副本和状态探测本地通过，仍按新提交单独验CI。

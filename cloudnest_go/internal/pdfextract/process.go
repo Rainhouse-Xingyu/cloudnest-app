@@ -172,10 +172,17 @@ func run(ctx context.Context, dir string, in *os.File, mode string, page, maxOut
 	}
 	if err != nil {
 		var exit *exec.ExitError
+		failure := &toolFailure{cause: ErrInvalid, Stage: mode + "_process", ExitCode: -1, StdoutBytes: out.buffer.Len(), StderrBytes: diagnostic.buffer.Len(), RuntimeMemoryMarker: allocationMarker(diagnostic.buffer.Bytes())}
 		if errors.As(err, &exit) && exit.ExitCode() == 126 {
-			return nil, ErrUnavailable
+			failure.cause = ErrUnavailable
 		}
-		return nil, ErrInvalid
+		if exit != nil {
+			failure.ExitCode = exit.ExitCode()
+			if status, ok := exit.Sys().(syscall.WaitStatus); ok && status.Signaled() {
+				failure.Signal = int(status.Signal())
+			}
+		}
+		return nil, failure
 	}
 	return out.buffer.Bytes(), nil
 }

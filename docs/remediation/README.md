@@ -43,6 +43,7 @@
 - [视觉默认模型选择、真实矩阵与升级兼容](AI-MODEL-SELECTION.md)
 - [摘要/助手统一生成与源授权提交边界](AI-GENERATION.md)
 - [AI响应EOF与取消结果交接](AI-RESPONSE-CANCELLATION.md)
+- [PDF原生失败诊断与Linux重复验证](PDF-NATIVE-DIAGNOSTICS.md)
 - [G10稳定性与剩余验收](G10-STABILITY.md)
 - [历史空间实际升级与离线恢复](WORKSPACE-UPGRADE-RECOVERY.md)
 - [数据库只读结构审计与漂移比较](SCHEMA-AUDIT.md)

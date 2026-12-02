@@ -3,6 +3,7 @@ package pdfextract
 import (
 	"context"
 	"errors"
+	"fmt"
 	"os"
 	"path/filepath"
 	"runtime"
@@ -96,7 +97,20 @@ func TestPDFRealRenderPropagatesOCRFailure(t *testing.T) {
 		return "", down
 	})
 	if !errors.Is(err, down) || text != "" || calls != 1 {
-		t.Fatalf("text=%q err=%v calls=%d", text, err, calls)
+		t.Fatalf("text=%q err=%v calls=%d diagnostic=%#v", text, err, calls, diagnostic(err))
+	}
+}
+
+func TestPDFNativeFailureDiagnosticsDoNotExposeStderr(t *testing.T) {
+	const canary = "private-pdf-diagnostic-canary"
+	dir := toolScript(t, "printf '"+canary+"' >&2\nexit 7\n")
+	_, err := run(t.Context(), dir, fixture(t, "migration.pdf"), "info", 0, 1024)
+	info := diagnostic(err)
+	if !errors.Is(err, ErrInvalid) || err.Error() != ErrInvalid.Error() || info == nil || info.Stage != "info_process" || info.ExitCode != 7 || info.StderrBytes != len(canary) {
+		t.Fatalf("missing safe process diagnostic: %v %#v", err, info)
+	}
+	if strings.Contains(fmt.Sprintf("%v %#v", err, info), canary) {
+		t.Fatal("diagnostic exposed native stderr")
 	}
 }
 func TestPDFLimitsMissingToolsAndCancellation(t *testing.T) {

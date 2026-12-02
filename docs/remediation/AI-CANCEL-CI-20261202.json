@@ -1,0 +1,88 @@
+{
+  "verified_utc": "2026-12-02",
+  "commit": "6dadcd924770411c2ae8bf340b4eef6f7e88e019",
+  "all_green": false,
+  "raw_logs_verified": 9,
+  "backend_run": 46866404842,
+  "native_run": 46866404708,
+  "jobs": [
+    {
+      "id": 143408840573,
+      "name": "workspace-upgrade",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143408840931,
+      "name": "vulnerabilities",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143408841075,
+      "name": "model-schema-baseline",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143408841109,
+      "name": "agent-native",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143408841136,
+      "name": "heif-native",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143408841149,
+      "name": "build-test",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 143408841220,
+      "name": "agent-keychain",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143408839742,
+      "name": "macOS client (macos-26)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143408840320,
+      "name": "macOS client (xcode-27)",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "ai_cancellation": {
+    "linux_package_seconds": 3.648,
+    "passed": true
+  },
+  "pdf_failure": {
+    "test": "TestPDFRealRenderPropagatesOCRFailure",
+    "seconds": 0.05,
+    "message": "pdf_test.go:99: text=\"\" err=invalid or unsupported PDF calls=0",
+    "raw_native_stderr": "not recorded by old code; root cause unknown"
+  },
+  "backend_following_steps": "Complete integration, transfer network, AI integration and final checks skipped after unit failure.",
+  "native": {
+    "macos26": {
+      "full_seconds": 165.91,
+      "non_utc_seconds": 12.894
+    },
+    "xcode27": {
+      "full_seconds": 239.121,
+      "non_utc_seconds": 14.563
+    },
+    "both": "Swift 113 registered tests, actual Go integration/non-UTC, Universal Release/strict signing, native UI harness and packaging all succeeded"
+  },
+  "other_backend_jobs": "All six passed; Keychain new backup case 7.70s, recovery 3.95s, actual legacy upgrades retained",
+  "limits": "Successful native/other tasks do not clear the PDF backend failure. New diagnostic commit adds a Linux 50-repeat job; no root-cause fix claimed."
+}

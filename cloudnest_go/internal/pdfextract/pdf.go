@@ -38,14 +38,14 @@ func (r Reader) Read(ctx context.Context, in *os.File, ocr OCR) (string, error) 
 	defer end()
 	st, err := in.Stat()
 	if err != nil || !st.Mode().IsRegular() {
-		return "", ErrInvalid
+		return "", invalidStage("source_stat")
 	}
 	if st.Size() > MaxSourceBytes {
 		return "", ErrLimit
 	}
 	var header [5]byte
 	if _, err := in.ReadAt(header[:], 0); err != nil || string(header[:]) != "%PDF-" {
-		return "", ErrInvalid
+		return "", invalidStage("source_header")
 	}
 	info, err := run(ctx, r.BinDir, in, "info", 0, 64<<10)
 	if err != nil {
@@ -53,18 +53,18 @@ func (r Reader) Read(ctx context.Context, in *os.File, ocr OCR) (string, error) 
 	}
 	count, err := pageCount(string(info))
 	if err != nil {
-		return "", err
+		return "", &toolFailure{cause: err, Stage: "info_metadata", StdoutBytes: len(info)}
 	}
 	text, err := run(ctx, r.BinDir, in, "text", 0, MaxTextBytes)
 	if err != nil {
 		return "", err
 	}
 	if !utf8.Valid(text) || bytes.IndexByte(text, 0) >= 0 {
-		return "", ErrInvalid
+		return "", invalidStage("text_encoding")
 	}
 	pages := strings.Split(string(text), "\f")
 	if len(pages) != count+1 || strings.TrimSpace(pages[count]) != "" {
-		return "", ErrInvalid
+		return "", invalidStage("text_page_markers")
 	}
 	var result strings.Builder
 	scanned := 0
@@ -88,7 +88,7 @@ func (r Reader) Read(ctx context.Context, in *os.File, ocr OCR) (string, error) 
 			}
 			cfg, err := png.DecodeConfig(bytes.NewReader(data))
 			if err != nil || cfg.Width < 1 || cfg.Height < 1 || cfg.Width > 1600 || cfg.Height > 1600 {
-				return "", ErrInvalid
+				return "", invalidStage("render_png")
 			}
 			page, err = ocr(ctx, data)
 			if err != nil {
@@ -96,7 +96,7 @@ func (r Reader) Read(ctx context.Context, in *os.File, ocr OCR) (string, error) 
 			}
 			page = strings.TrimSpace(page)
 			if !utf8.ValidString(page) || strings.IndexByte(page, 0) >= 0 || page == "" {
-				return "", ErrInvalid
+				return "", invalidStage("ocr_text")
 			}
 		}
 		marker := fmt.Sprintf("[Page %d]\n", i+1)
