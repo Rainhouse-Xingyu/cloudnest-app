@@ -456,15 +456,15 @@ private struct FileInspector: View {
     var body: some View {
         Form {
             if items.count == 1, let item = items.first {
-                LabeledContent("名称", value: item.filename)
-                LabeledContent("类型", value: item.isDirectory ? "文件夹" : item.fileType)
+                field("名称", value: item.filename)
+                field("类型", value: item.isDirectory ? "文件夹" : item.fileType)
                 if !item.isDirectory {
-                    LabeledContent("大小", value: item.size.formatted(.byteCount(style: .file)))
-                    LabeledContent("版本", value: String(item.currentVersion))
+                    field("大小", value: item.size.formatted(.byteCount(style: .file)))
+                    field("版本", value: String(item.currentVersion))
                     Button("版本历史…") { versions(item) }
                 }
                 if let modified = item.modified {
-                    LabeledContent("修改时间", value: modified.formatted(date: .abbreviated, time: .shortened))
+                    field("修改时间", value: modified.formatted(date: .abbreviated, time: .shortened))
                 }
             } else {
                 Text(items.isEmpty ? "选择项目以查看详细信息" : "已选择 \(items.count) 个项目")
@@ -472,5 +472,21 @@ private struct FileInspector: View {
             }
         }
         .formStyle(.grouped)
+        .accessibilityElement(children: .contain)
+    }
+
+    private func field(_ label: LocalizedStringKey, value: String) -> some View {
+        // Keep adjacent static fields in separate accessibility containers;
+        // grouped Forms otherwise coalesce their values under the first label.
+        VStack {
+            LabeledContent(label, value: value)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(Text(label))
+                .accessibilityValue(Text(value))
+                .accessibilityAddTraits(.isStaticText)
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(Text(label))
+        .accessibilityValue(Text(value))
     }
 }

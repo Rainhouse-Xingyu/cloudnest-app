@@ -1,0 +1,136 @@
+{
+  "verified_utc": "2026-12-02",
+  "source_base": "dec1e8000f663fc2340d19ff7041dbb04d26cabd",
+  "hardware": {
+    "cpu": "Apple M2",
+    "physical_bytes": 8589934592,
+    "macos": "27.2.1",
+    "build": "26B131"
+  },
+  "source_pin_count": 604,
+  "only_changed_runtime_source": [
+    "cloudnest_macos/App/FileBrowserView.swift"
+  ],
+  "final_pins_equal": true,
+  "variants": [
+    {
+      "variant": "fresh",
+      "view_sha256": "8c0393460e24a46fbb0d7d53794ad7ff928813cee508b68d6870f0e9eab70ea7",
+      "observation": "Merged static fields lost labels"
+    },
+    {
+      "variant": "fixed",
+      "view_sha256": "7201a2beebd72e4d7408671635d296a914e102bec192674b014c54f9f7f14810",
+      "observation": "Independent labels/values, but AX unknown role"
+    },
+    {
+      "variant": "final",
+      "view_sha256": "58a807c26c6301237daf4e0114ecc09bbfe812247826f08de4d2c7b07f0947be",
+      "observation": "Static-text trait reintroduced merging"
+    },
+    {
+      "variant": "contained",
+      "view_sha256": "966c51abe2b10f5ebdd2a5de7c8cdca42a0e69e2d87d21656e937fa3209e832c",
+      "observation": "Unlabelled containers still merged fields"
+    },
+    {
+      "variant": "labeled",
+      "view_sha256": "3feda6e2d072e8bfe43542fd6eef8b873cb656b400fbcef994f0687b8ef32a4a",
+      "observation": "Named containers exposed names without values"
+    },
+    {
+      "variant": "values",
+      "view_sha256": "dfe00d102dc53dc4fe599c88d61eac3b69e68d727360d82973b8db087f584b21",
+      "observation": "Separate named containers expose matching values; file/folder/version switch, history action, Space Quick Look and multiselect verified"
+    }
+  ],
+  "observed_before": "text 名称, Value: Preview.txt txt 78 bytes 1",
+  "observed_after": {
+    "name": {
+      "role": "container",
+      "label": "名称",
+      "value": "Preview.txt"
+    },
+    "type": {
+      "role": "container",
+      "label": "类型",
+      "value": "txt"
+    },
+    "size": {
+      "role": "container",
+      "label": "大小",
+      "value": "78 bytes"
+    },
+    "version": {
+      "role": "container",
+      "label": "版本",
+      "value": "1"
+    },
+    "modified": {
+      "role": "container",
+      "label": "修改时间",
+      "value": "Dec 2, 2026 at 8:20 AM"
+    }
+  },
+  "final_other_observations": [
+    "Fixture folder exposes 名称/类型/修改时间 without file-only size/version/history",
+    "Version history.txt exposes version 2; history action opens current 2 and original 1; Escape returns",
+    "Space opens system Quick Look with actual backend fixture bytes; Escape returns",
+    "Down then Shift-Down selects two rows; inspector shows 已选择 2 个项目; reselection restores matching metadata",
+    "Tab through three login fields and Return signs into private TLS backend",
+    "Application quit verified absent in enabled app inventory"
+  ],
+  "baseline_keyboard_observations": [
+    "Cmd-Shift-N opens focused naming sheet; Return creates Keyboard acceptance; real POST folders 200 and refreshed list show it",
+    "Cmd-Y Quick Look and Escape; Cmd-R list request 200",
+    "Down/Shift-Down native table multiselection",
+    "Search filters Keyboard acceptance; clearing restores list",
+    "Sidebar Down changes files/photos/recycle/transfers/AI",
+    "Cmd-Delete opens confirmation; Escape cancels and disposable folder remains"
+  ],
+  "isolation": {
+    "real_private_mysql_redis_tls_router": true,
+    "memory_session_vault": true,
+    "personal_keychain_prompts": false,
+    "ai_inference_run": false,
+    "production_modified": false,
+    "models_downloaded_or_deleted": false
+  },
+  "ordinary_swift": {
+    "registered": 113,
+    "executed": 85,
+    "skipped_opt_in": 28,
+    "seconds": 0.139,
+    "exit_code": 0,
+    "log_sha256": "3be2031faf2d3cff6ce4d192ef89b9fc405337f52b9a34bb281865c7ba13aba8",
+    "scope": "Core source unchanged across UI variants; no App AX assertion in Swift Package suite"
+  },
+  "fixture": {
+    "baseline_case_seconds": 442.02,
+    "baseline_package_seconds": 445.007,
+    "baseline_exit_code": 0,
+    "final_exit_code": 0,
+    "final_case_seconds": 706.09,
+    "log_sha256": "9d6733ca78e5d0a63475177788667a1dc86bb67f04dfa688cdce18c2d67263ca"
+  },
+  "setup_failures": [
+    "Earlier 20-minute fixture expired during continuation gap before UI build; retained terminal failure, not a product failure",
+    "First corrected build attempted before fixture.json existed; FileNotFoundError; retained log, rebuilt after readiness"
+  ],
+  "limits": [
+    "AX tree semantics and targeted keyboard/visual observations, not full VoiceOver/Switch Control manual validation",
+    "Isolated harness reuses shipping App/Core views; memory vault and pinned fixture transport differ from shipping entry",
+    "No notarization, installer, cross-device Keychain or multi-display acceptance in this batch"
+  ],
+  "final_release": {
+    "universal_architectures": [
+      "x86_64",
+      "arm64"
+    ],
+    "build_exit_code": 0,
+    "strict_signing_exit_code": 0,
+    "log_sha256": "dedde38130d6d07e93e20cc323eba35e0c82d09f9871ab8e333852b9683c2608",
+    "source_pins_equal": true,
+    "distribution_signing": "ad-hoc; no notarization"
+  }
+}
