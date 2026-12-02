@@ -1,0 +1,98 @@
+{
+  "verified_utc": "2026-12-02",
+  "commit": "50774c5fffd90f05b979a3944cd115ccd034bfbe",
+  "all_green": true,
+  "raw_logs_verified": 10,
+  "backend_run": 46872388497,
+  "native_run": 46872388424,
+  "jobs": [
+    {
+      "id": 143429669755,
+      "name": "pdf-native",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143429670058,
+      "name": "workspace-upgrade",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143429670108,
+      "name": "heif-native",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143429670115,
+      "name": "build-test",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143429670144,
+      "name": "model-schema-baseline",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143429670149,
+      "name": "agent-keychain",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143429670163,
+      "name": "agent-native",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143429670211,
+      "name": "vulnerabilities",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143429670589,
+      "name": "macOS client (macos-26)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143429671169,
+      "name": "macOS client (xcode-27)",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "backend": {
+    "full_seconds": 548.942,
+    "network_seconds": 98.855,
+    "ai_seconds": 129.007,
+    "ai_top_level_cases": 50,
+    "ai_skipped": 0,
+    "performance_compile_seconds": 0.009,
+    "evaluation_pagination_seconds": 0.009
+  },
+  "native_pdf": {
+    "render_repeat": 50,
+    "repeat_package_seconds": 6.681,
+    "full_package_seconds": 1.402,
+    "kernel_as_and_fd_test_seconds": 0.01,
+    "environment_and_privacy": "passed"
+  },
+  "native": {
+    "xcode27": {
+      "full_seconds": 176.695,
+      "non_utc_seconds": 9.954
+    },
+    "macos26": {
+      "full_seconds": 199.665,
+      "non_utc_seconds": 16.649
+    },
+    "both": "Universal Release, strict signing, UI harness and packaging completed"
+  },
+  "limits": "Confirms native-launch implementation and current CI. Does not establish the exact historical pre-diagnostic PDF failure cause or include subsequent opt-in mixed model/transfer test."
+}

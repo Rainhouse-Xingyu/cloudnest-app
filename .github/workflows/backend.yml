@@ -154,6 +154,9 @@ jobs:
       # Actual execution is an explicit local make ai-model acceptance step.
       - run: go test -tags=integration,aimodel,aieval,heifmodel -run '^TestAIEvaluationResponsePagination$' ./integration
         working-directory: cloudnest_go
+      # Compile the opt-in actual-model mixed-load case; CI has no Ollama.
+      - run: go test -tags=integration,aimodel,modelload -run '^$' ./integration
+        working-directory: cloudnest_go
   vulnerabilities:
     runs-on: ubuntu-latest
     timeout-minutes: 15

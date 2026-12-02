@@ -45,6 +45,7 @@
 - [AI响应EOF与取消结果交接](AI-RESPONSE-CANCELLATION.md)
 - [PDF原生失败诊断与Linux重复验证](PDF-NATIVE-DIAGNOSTICS.md)
 - [Linux PDF原生限制与Go分配窗口](PDF-NATIVE-LAUNCH.md)
+- [真实模型与HTTP/2并发下载负载](MODEL-TRANSFER-LOAD.md)
 - [G10稳定性与剩余验收](G10-STABILITY.md)
 - [历史空间实际升级与离线恢复](WORKSPACE-UPGRADE-RECOVERY.md)
 - [数据库只读结构审计与漂移比较](SCHEMA-AUDIT.md)
