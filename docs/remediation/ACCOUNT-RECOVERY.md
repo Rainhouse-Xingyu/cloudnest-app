@@ -57,4 +57,6 @@ unset cloudnest_reset_status
 
 后续账号自助改密、逐会话列表/撤销、认证异常告警及设备凭据撤销需要独立实现。本轮不把账号会话撤销视为已完成 G05 设备身份管理。
 
-G02 版本另需审计后显式执行 `migrate-file-names`，启动会验证活动名称约束与迁移记录；这是首个独立版本化迁移，基础 `migrate` 仍为 AutoMigrate。见 [升级边界](FILE-NAME-MIGRATION.md)。
+G02 版本另需审计后显式执行 `migrate-file-names`，启动会验证活动名称约束与迁移记录，见 [升级边界](FILE-NAME-MIGRATION.md)。当前基础 `migrate` 也必须使用[版本2审查计划](MODEL-MIGRATIONS.md)，生产入口已移除 AutoMigrate。
+
+灾后恢复旧 SQL 可能恢复旧 `auth_version` 和已撤销身份；正常版本升级的兼容结论不能用于证明灾后会话安全。完整隔离、有效签名密钥轮换、Agent 与匿名分享分别撤销的顺序和实测边界见[灾后凭据恢复](DISASTER-RECOVERY.md)。

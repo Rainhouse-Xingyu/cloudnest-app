@@ -61,11 +61,17 @@ jobs:
         run: ./scripts/test-workspace-upgrade.sh
       - name: Rehearse pre-reservation FRP credentials, encrypted history and queue upgrade
         run: ./scripts/test-frp-upgrade.sh
+      - name: Rehearse SQL rollback credential fencing and Agent reenrollment
+        env:
+          CLOUDNEST_TEST_RECOVERY_REPORT: ${{ runner.temp }}/cloudnest-recovery-drill.json
+        run: ./scripts/test-recovery-drill.sh
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
           name: workspace-upgrade-report
-          path: ${{ runner.temp }}/cloudnest-workspace-upgrade.json
+          path: |
+            ${{ runner.temp }}/cloudnest-workspace-upgrade.json
+            ${{ runner.temp }}/cloudnest-recovery-drill.json
           if-no-files-found: warn
   agent-keychain:
     runs-on: macos-latest

@@ -1,6 +1,6 @@
 # CloudNest 整改工作台
 
-2026-11-30 最新G10核对：[模型迁移排序规则兼容](MODEL-MIGRATION-COLLATION.md)已复现并修复cb37ac6完整后端九个CLI/服务误拒绝。当前本地23项迁移、12项受影响回归及三代实际初始化/升级演练通过，新提交CI独立核实；cb37其他任务/双平台原生通过不抵消其后端失败。原机器记录保留，整个Goal仍继续，指定Review未读取、PR未合并。
+2026-12-02 最新G10核对：[模型迁移排序规则兼容](MODEL-MIGRATION-COLLATION.md)已复现并修复cb37ac6完整后端九个CLI/服务误拒绝。23项迁移、12项受影响回归及三代实际初始化/升级演练通过；2d9bc93的全部九项CI和原始日志已核实通过，见[CI收据](MODEL-MIGRATION-CI-20261202.json)。新增[灾后凭据恢复](DISASTER-RECOVERY.md)已完成本地真实SQL/TLS演练，新提交CI单独核对；cb37其他任务/双平台原生通过不抵消其后端失败。原机器记录保留，整个Goal仍继续，指定Review未读取、PR未合并。
 
 基线：`cloudnest` / `cbad48baded392fd214150545c5ef861cecc030d`，审查日期 2026-10-21（Asia/Shanghai）。
 
@@ -14,6 +14,7 @@
 - [现有客户端 API 权限兼容性](CLIENT-API-COMPATIBILITY.md)
 - [设备身份边界设计](DEVICE-IDENTITY-DESIGN.md)
 - [受控账号恢复与会话撤销](ACCOUNT-RECOVERY.md)
+- [灾后隔离、密钥与独立凭据恢复](DISASTER-RECOVERY.md)
 - [G02 文件一致性与递归安全](G02-FILE-CONSISTENCY.md)
 - [只读文件名称约束预检](FILE-NAME-AUDIT.md)
 - [版本化活动文件名唯一约束](FILE-NAME-MIGRATION.md)
