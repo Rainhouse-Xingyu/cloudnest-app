@@ -1,0 +1,98 @@
+{
+  "verified_utc": "2026-12-02",
+  "commit": "90011dd278e0fd892cd4927c0511e83496f8661e",
+  "all_green": true,
+  "raw_logs_verified": 10,
+  "backend_run": 46920128999,
+  "native_run": 46920128749,
+  "jobs": [
+    {
+      "id": 143598953676,
+      "name": "pdf-native",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143598954219,
+      "name": "workspace-upgrade",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143598954245,
+      "name": "vulnerabilities",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143598954389,
+      "name": "agent-keychain",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143598954464,
+      "name": "model-schema-baseline",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143598954478,
+      "name": "build-test",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143598954499,
+      "name": "agent-native",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143598954909,
+      "name": "heif-native",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143598953328,
+      "name": "macOS client (xcode-27)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143598953956,
+      "name": "macOS client (macos-26)",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "backend": {
+    "full_seconds": 464.9,
+    "network_seconds": 98.424,
+    "ai_protocol_seconds": 108.748,
+    "ai_top_level_cases": 50,
+    "ai_skipped": 0,
+    "performance_compile_seconds": 0.006,
+    "evaluation_pagination_seconds": 0.006,
+    "model_load_compile_seconds": 0.006
+  },
+  "native": {
+    "xcode27": {
+      "full_seconds": 248.972,
+      "non_utc_seconds": 16.542
+    },
+    "macos26": {
+      "full_seconds": 182.237,
+      "non_utc_seconds": 17.093
+    },
+    "both": "Universal Release, strict signing, UI harness build, actual archive round trip, seven rejection cases, ZIP/receipts uploaded"
+  },
+  "native_pdf": {
+    "render_repeat": 50,
+    "repeat_package_seconds": 6.804,
+    "full_package_seconds": 1.402,
+    "kernel_as_and_fd_seconds": 0.01
+  },
+  "limits": "No shipping app installation/Gatekeeper/notarization acceptance. Actual model inference remains local. Does not include subsequent Go server/Agent release changes."
+}

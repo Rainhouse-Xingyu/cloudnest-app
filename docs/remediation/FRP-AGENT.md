@@ -6,6 +6,8 @@
 
 先按 [命令协议](FRP-DURABLE-COMMANDS.md) 迁移后端，配置 HTTPS 和 FRP 配置密钥。管理员配置 frps 证书、token 和允许的映射端口；用设备所有者账号申请一次性注册码。Agent 不保存用户 JWT 或密码。
 
+设备端支持无需状态目录、钥匙串或连接的`cloudnest-agent version`（或`--version`），显示独立构建版本、完整commit和UTC构建时间。发布包包含该Agent与后端、运行指南及摘要，方法见[后端发布说明](../../cloudnest_go/docs/部署打包与命令行启动.md)。
+
 执行 `make -C cloudnest_go build` 会生成服务端和 `dist/cloudnest-agent`。`build-macos`、`build-linux` 分别构建 amd64/arm64。只支持这四个平台的官方 frpc 0.71.1；自行重编译、其他版本或冒充相同版本号的二进制不会通过摘要检查。
 
 下面的域名、目录和端口仅为操作示例，需替换为部署实际值。注册码通过 stdin 从秘密管理器或受保护文件输入，不放在参数、环境变量或 shell 历史中。

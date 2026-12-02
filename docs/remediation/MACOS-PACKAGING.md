@@ -31,3 +31,5 @@ CI现在在macOS26和Xcode27上使用`scripts/test-macos-package.py`，对实际
 新增0644用例在修复前实际失败：签名仍有效，初版生成了不可执行App的ZIP。现显式检查执行权限，同一用例和其余六类检查通过，原失败日志摘要保留。最终产品测试驱动退出0；原App字节不变，604项产品源码/工具链指纹与实际构建记录一致，脚本SHA单独记录。见[本地机器账本](MACOS-PACKAGING-20261202.json)。新CI结果按对应提交单独核实。首次本地包清单曾将checkout字段叫source_commit；在发布前修正命名与来源边界，并用最终脚本重新执行全部检查。
 
 本批没有启动解包后的正式入口、安装到Applications或验证Gatekeeper。当前工程仍是ad-hoc本地/CI构建；[Apple公证流程](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution)需要分发签名和公证步骤，不能由codesign完整性检查替代。未上传Apple公证服务、改系统安全设置或访问个人钥匙串；安装/分发及其余G10/G11工作继续。
+
+90011dd十项CI与原始日志现已全部核实通过，包含macOS26与Xcode27的实际归档解包和七类拒绝、清单上传；[精确收据](MACOS-PACKAGING-CI-20261202.json)。后续Go服务端/Agent发布变更单独验证，不混用本批结果。

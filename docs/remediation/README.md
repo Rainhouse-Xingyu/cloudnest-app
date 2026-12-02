@@ -1,5 +1,7 @@
 # CloudNest 整改工作台
 
+2026-12-02 发布包后续：90011dd十项CI及原始日志全通过，两平台实际执行新归档解包/七类拒绝并上传清单，见[收据](MACOS-PACKAGING-CI-20261202.json)。Go后端与Agent的独立发布材料及其他G10/G11工作继续。
+
 2026-12-02 检查器后续：5fa1a48十项CI与原始日志全通过，见[收据](MACOS-KEYBOARD-CI-20261202.json)。后续归档解包复核与七类拒绝已在本地实际产物通过，新CI独立核对；G10/G11继续。
 
 2026-12-02 后续核对：dec1e80全部十项CI与原始日志通过，含AI50项零跳过及新增模型标签编译；实际模型推理在本地完成，见[精确CI收据](MODEL-TRANSFER-LOAD-CI-20261202.json)。G10原生辅助功能及发布验收继续，整个Goal保持进行中。
@@ -53,6 +55,7 @@
 - [G10稳定性与剩余验收](G10-STABILITY.md)
 - [原生键盘与检查器辅助功能实测](MACOS-KEYBOARD-ACCESSIBILITY.md)
 - [macOS发布归档与解包签名/内容复核](MACOS-PACKAGING.md)
+- [Go后端/Agent独立发布与真实包内进程验收](BACKEND-RELEASE.md)
 - [历史空间实际升级与离线恢复](WORKSPACE-UPGRADE-RECOVERY.md)
 - [数据库只读结构审计与漂移比较](SCHEMA-AUDIT.md)
 - [冻结模型结构SQL基线与新库重放](MODEL-SCHEMA-BASELINE.md)

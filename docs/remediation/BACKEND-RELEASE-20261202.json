@@ -1,0 +1,102 @@
+{
+  "verified_utc": "2026-12-02",
+  "source_base": "90011dd278e0fd892cd4927c0511e83496f8661e",
+  "source_dirty": true,
+  "release_index": {
+    "version": "g10-20261202-final",
+    "commit": "90011dd278e0fd892cd4927c0511e83496f8661e",
+    "source_dirty": true,
+    "build_utc": "2026-12-02T16:17:11Z",
+    "toolchain": "go version go1.26.11 darwin/arm64",
+    "source_snapshot_sha256": "1884a6cce9dad416d3084c22f305d66db5ea8719704765263eb6c10984b5b6c8",
+    "archives": [
+      {
+        "file": "cloudnest_g10-20261202-final_darwin_amd64.tar.gz",
+        "bytes": 15510378,
+        "sha256": "6e0a959f7b6a17717ecbce1c18b867ed7d8f009aebcf9cdf903f1935691fb0f5",
+        "target": "darwin/amd64",
+        "archive_verified": true,
+        "native_cli_smoke": false
+      },
+      {
+        "file": "cloudnest_g10-20261202-final_darwin_arm64.tar.gz",
+        "bytes": 14205257,
+        "sha256": "21d52531f9e69f31cd36b6e38e31f2bcce68ea75b63ff94a80659d44550a775f",
+        "target": "darwin/arm64",
+        "archive_verified": true,
+        "native_cli_smoke": true
+      },
+      {
+        "file": "cloudnest_g10-20261202-final_linux_amd64.tar.gz",
+        "bytes": 15322953,
+        "sha256": "7ca1996289752b6b43bd5254a3a0d07843f00fe82508307abdd73ed1f0a348f8",
+        "target": "linux/amd64",
+        "archive_verified": true,
+        "native_cli_smoke": false
+      },
+      {
+        "file": "cloudnest_g10-20261202-final_linux_arm64.tar.gz",
+        "bytes": 13729612,
+        "sha256": "66152487941b74c847a8c76c9221154ae6059445c429fc301d46bf13d8fef408",
+        "target": "linux/arm64",
+        "archive_verified": true,
+        "native_cli_smoke": false
+      }
+    ]
+  },
+  "release_index_sha256": "574cb1b2b65b7d3f70e4f2ccbf232078be178efbdcafe4e51fcc204f7fa972df",
+  "scripts": {
+    "cloudnest_go/scripts/release.py": "c70a496b95cf68712b9a1494fa9526a1abb2db774e2ee72755bcd5dc242a5c76",
+    "cloudnest_go/scripts/release.sh": "f616d13d445424de38ea1da3e87a569078d920802247ade14419f8e7b3a392a4",
+    "cloudnest_go/scripts/test_release.py": "236437db08ad172eb67afff440705b698695ac235021ff1a32eb37e9f50275c7"
+  },
+  "source_pin_count": 604,
+  "pins_equal_during_build_and_actual_process_acceptance": true,
+  "matching_compiled_input_files_in_source_receipt": 409,
+  "agent_version_before": {
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "usage: cloudnest-agent enroll|run|protect-state|launch-agent|systemd-unit --state /absolute/private/directory (see docs/remediation/FRP-AGENT.md)\n"
+  },
+  "checks": {
+    "archive_guard_unit_methods": 7,
+    "guard_seconds": 0.529,
+    "guard_log_sha256": "0c196c9e6758f2e7af3f01dc067e8cfe6c2c13c2f0b45180e1a363627242a5f9",
+    "agent_race_package_seconds": 2.525,
+    "agent_race_log_sha256": "f1fcd5fccdf0c55a74af114fde0107aa9670ce14bbb3093ad06db9ac876e1751",
+    "agent_vet": "passed",
+    "release_log_sha256": "0461059adc451a0491a80ae22279ee0b4b2c2fffc16848097b574cd2955d530f",
+    "shell_syntax": "passed",
+    "python_syntax": "passed"
+  },
+  "actual_published_server": {
+    "binary_sha256": "a90a295d3916ac98304da281e5069e6b1c708d1f218cc6c68d4a68e38ec2dc47",
+    "go_test_driver_race": true,
+    "server_race": false,
+    "server_cgo": false,
+    "case_seconds": 12.27,
+    "package_seconds": 14.838,
+    "receipt_sha256": "ec3d2e7d181f27e9bbf56cfcdd4d03782f9c3a447b6ca70c9edaa3bc51a5a4a0",
+    "log_sha256": "c8d7e0e8f028a8f196323519be4403e7f9445a24185312262937b16caab31f4f",
+    "manifest_sha256": "7226c61ae79f029f5cf4fe23e5f3b12cf13337f6ee8bab02d140f710465c3e4f",
+    "before_binary_sha256": "fc18a13a17a479c1bf10ef7c221bc26a286bedd2b3b1068dc16b265f3bcac428",
+    "mysql_server_version": "8.4.13",
+    "mysqldump_version": "mysqldump  Ver 8.4.13 for macos27.2 on arm64 (Homebrew)",
+    "scope": "Actual final tar binary used in existing four-phase legacy TLS workspace upgrade, SQL/files backup/restore, permission and version acceptance"
+  },
+  "retained_failure": {
+    "passed": false,
+    "case_seconds": 11.02,
+    "package_seconds": 12.735,
+    "same_after_binary": true,
+    "cause": "CLOUDNEST_TEST_MYSQL_CLIENT_PREFIX was absent; test selected mysqldump under the server-only prefix and received no such file. Only client prefix corrected; no product/test assertion change.",
+    "log_sha256": "8cde5d721e6c5ae5d46196a2f6d665b5fbf31dcd9b35a3b39b9cb594572af047",
+    "report_sha256": "44d521653aa232fe47cd76814ff81422654ea19e0f74213e858611df5ad001bc"
+  },
+  "limits": [
+    "Only Darwin arm64 CLI/process execution locally; other targets cross-built and archive/build-info verified",
+    "Linux native CLI/release matrix configured but pending this new commit CI",
+    "No service installation, production database, public FRPS change, model inference or model downloads/deletion",
+    "Temporary MySQL server logs retain its pre-existing missing errmsg.sys warning"
+  ]
+}
