@@ -57,11 +57,12 @@
   },
   "frozen_files": 604,
   "fingerprints_unchanged": true,
-  "scope": "Actual downloaded CI artifact, no local rebuild of after binary; private TLS/MySQL/Redis and fixed legacy binary. CI checkout merge differs from PR head; 409 compiled input hashes matched.",
+  "scope": "Actual downloaded CI artifact, no local rebuild of after binary; private TLS/MySQL/Redis and fixed legacy binary. CI checkout merge differs from PR head; 409 Go/module/embedded-migration source-selection hashes matched.",
   "limits": [
     "No production or public FRPS change",
     "No model inference or model modification",
     "Does not validate later security retirement source",
     "Same DATA_DIR offline backup, not portable relocation or power-loss proof"
-  ]
+  ],
+  "source_input_scope": "Release-source selection, not the actual compiler dependency graph: 409 Go/module/embedded-migration entries include 182 _test.go files; whole SOURCE receipt contains 644 entries. Legacy compiled field names do not mean every entry enters the server binary."
 }

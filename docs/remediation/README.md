@@ -1,5 +1,7 @@
 # CloudNest 整改工作台
 
+2026-12-02 树查询：[273节点真实TLS移动](BATCHED-TREE-READS.md)子项SELECT由546降为6，七项专项及完整普通integration标签回归381项顶层通过、三项模型/GiB/人工GUI opt-in跳过，包495.894s，608项指纹相同。上一访问日志提交77f9d4f的12项CI/原始日志全部通过（[收据](HTTP-ACCESS-LOGS-CI-20261202.json)）。新树源码CI独立核对，FILE-009普通列表分页/搜索规模及G10/G11继续。
+
 2026-12-02 身份收口：[旧FRP用户JWT执行路径](FRP-LEGACY-RETIREMENT.md)在未登记设备上真实复现三接口200/队列和状态改变，已停用并保留旧数据；专项与扩展回归通过，完整普通回归379项通过/三项opt-in跳过（512.457s）；4794da8全部12项CI与原始日志也通过（[收据](FRP-LEGACY-CI-20261202.json)）。892e3b5的12项CI原始日志全绿（[收据](BACKEND-RELEASE-CI-20261202.json)），其实际CI发布包后端也完成旧版TLS升级和SQL/文件恢复（[实测](BACKEND-CI-ARTIFACT-20261202.json)）。G10/G11与延后Review约束保持不变。
 
 2026-12-02 发布包后续：90011dd十项CI及原始日志全通过，两平台实际执行新归档解包/七类拒绝并上传清单，见[收据](MACOS-PACKAGING-CI-20261202.json)。Go后端与Agent的独立发布材料及其他G10/G11工作继续。
@@ -27,6 +29,7 @@
 - [服务存活与依赖就绪探测](OPERATIONAL-HEALTH.md)
 - [结构化HTTP访问日志、隐私与运维消费](HTTP-ACCESS-LOGS.md)
 - [G02 文件一致性与递归安全](G02-FILE-CONSISTENCY.md)
+- [目录树按层批量读取与查询数复现](BATCHED-TREE-READS.md)
 - [只读文件名称约束预检](FILE-NAME-AUDIT.md)
 - [版本化活动文件名唯一约束](FILE-NAME-MIGRATION.md)
 - [文件对象发布与版本引用](BLOB-VERSION-CONSISTENCY.md)

@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-02",
+  "source_base": "77f9d4fa39aa09e4b6ad6785bb56219a650ce049",
+  "source_dirty": true,
+  "platform": "darwin/arm64",
+  "hardware": "Apple M2 / 8 GiB",
+  "go": "go1.26.11",
+  "mysql": "8.4.13",
+  "race": true,
+  "source_pin_count": 608,
+  "guard_pins_equal": true,
+  "invalid_first_observer": {
+    "log_sha256": "f1a81f930a656840ff151180186ee24d03bb4d6822b6c7d7eb5bb1201f94f6f9",
+    "package_seconds": 6.336,
+    "passed_top_level": 1,
+    "failed_top_level": 0,
+    "observed_queries": 0,
+    "validation": "invalid; observer in parent did not see separately compiled server SQL; not performance evidence"
+  },
+  "real_reproduction": {
+    "log_sha256": "a4a27fd4afc55854923071d4f854bb11e1723689ff4efa8357c3475b6e4d8b79",
+    "package_seconds": 3.488,
+    "passed_top_level": 0,
+    "failed_top_level": 1,
+    "exit_code": 1,
+    "case_seconds": 1.69,
+    "nodes": 273,
+    "tree_child_selects": 546,
+    "move_milliseconds": 187.16875,
+    "route": "POST /api/files/move",
+    "transport": "Real TLS production router in same process as actual MySQL/GORM observer",
+    "metadata_retained": true,
+    "pins_unchanged": true
+  },
+  "fixed_focused": {
+    "log_sha256": "315b4d6df3fa0ab8d3575d6937e4d86ce43e02aaeb5ec860c5d5b99098a3194a",
+    "package_seconds": 4.438,
+    "passed_top_level": 1,
+    "failed_top_level": 0,
+    "exit_code": 0,
+    "case_seconds": 1.58,
+    "tree_child_selects": 6,
+    "move_milliseconds": 90.900583,
+    "all_273_id_owner_name_and_parent_checks": true,
+    "pins_unchanged": true
+  },
+  "guard_regression": {
+    "log_sha256": "f32cad1e307c1e964568a017922f9672039b73a36b5baa078d1f2f06786b6109",
+    "package_seconds": 7.595,
+    "passed_top_level": 7,
+    "failed_top_level": 0,
+    "exit_code": 0,
+    "extra_subcases": [
+      "missing-root returns404; no partial root move",
+      "non-folder with child returns409; history preserved",
+      "10001-node synthetic graph returns409; descendants retained"
+    ],
+    "existing_coverage": [
+      "Cross-owner descendant read/write permissions",
+      "Cycles, 256-depth and overlapping roots",
+      "Concurrent opposing moves remain acyclic"
+    ]
+  },
+  "unit_race_vet_build": {
+    "status": "passed",
+    "log_sha256": "0bb475b9c3cf9cfcfe5090f43a94efef6d801e6276e6faf8a1b9899809fd28ac",
+    "actual_poppler_configured": true
+  },
+  "full_integration": {
+    "status": "passed",
+    "exit_code": 0,
+    "filter": "^Test",
+    "package_seconds": 495.894,
+    "passed_top_level": 381,
+    "skipped_cases": [
+      "TestMacOSClientLiveAISearch",
+      "TestMacOSNativeLargeFile",
+      "TestMacOSNativeUIFixture"
+    ],
+    "log_sha256": "cbf62de7038aacfce303b8011f5cf7b08896b5175258cc7ccecd5bbca3f364eb",
+    "source_fingerprints_unchanged": true
+  },
+  "ci": "Pending this tree source; parent access-log source77f9d4f verified independently",
+  "limits": [
+    "Count is planner child SELECTs, not total SQL statements",
+    "273 actual API-created folders; no file-byte throughput claim",
+    "Oversized fixture is synthetic directory metadata, not10000 uploads",
+    "Single local TLS timings are observations, not SLA/cold-disk/concurrency evidence",
+    "Ordinary listing remains unpaged; searchOFFSET and copy executor per-item work remain FILE-009",
+    "No production data/models changed; no deferred reviews read"
+  ]
+}

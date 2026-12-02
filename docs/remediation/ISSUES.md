@@ -21,7 +21,7 @@
 | SEC-015 P1 | 登录入口未限流，Gin 默认相信任意代理转发头 | 同一实际 IP 在两实例并发 40 次、变更转发头；Redis 不可用仍进入认证 | 登录前 Redis 原子窗口、规范化实际 IP、429/Retry-After、Redis 故障 503、关闭任意可信代理 | 修复前已复现；修复后完整 12 项集成回归通过；分布式撞库仍不在本限流覆盖范围 |
 | SEC-016 P1 | 无密码恢复命令及用户全部会话撤销入口，无法安全处理历史账号或丢失设备登录 | 历史明文恢复、当前/旧/延迟签发 Token、多用户隔离、审计故障、旧结构迁移 | G01 auth_version + 受控密码恢复命令 + 精确 logout-all；密码/版本/审计同事务 | 代码已实现，详见 [账号恢复](ACCOUNT-RECOVERY.md)，真实账号未操作 |
 | SEC-017 P1 | config.Load 的 JWT_EXPIRE_HOURS 非数字输入静默回退为 168 小时 | 设置 one-hour，Validate 原先通过 | G01 错误文本/溢出转为无效值，由 Validate 在连接前拒绝 | 修复前测试失败，修复后通过；未设置仍为 168 小时 |
-| CLIENT-001 P2 | 旧 SettingsViewModel 对普通用户也请求需显式授权的权限汇总，并展示管理员操作入口 | 57 路由契约核对；真实 GET settings/permissions 对普通用户 403 | G07/G09 按服务端能力展示；不放宽后端管理员/跨用户边界，冻结 iOS 功能开发 | 已记录兼容性边界，待新客户端实现 |
+| CLIENT-001 P2 | 旧 SettingsViewModel 对普通用户也请求需显式授权的权限汇总，并展示管理员操作入口 | 57 路由契约核对；真实 GET settings/permissions 对普通用户 403 | G07/G09 按服务端能力展示；不放宽后端管理员/跨用户边界，冻结 iOS 功能开发 | 新macOS已按实际管理员能力提供[系统设置](MACOS-SETTINGS.md)，普通账号只读、越权拒绝和双账户GUI有证据；冻结iOS保持原兼容边界 |
 | CLIENT-002 P2 | 旧 SettingsViewModel.logout 忽略服务端撤销错误，直接清本地会话 | 静态调用链证据；后端错误已正确返回 503 | G07 保留可重试的远端注销并展示失败状态 | 新 macOS 已实现远端注销失败重试；旧 iOS 冻结 |
 | DEP-001 P1 | 初次 govulncheck 报告 x/net、x/text、quic-go 可达漏洞；旧 Go 标准库另查 | `make vuln`；见 BASELINE | G01 按公告最小升级依赖和工具链，重新构建/扫描 | 已升级；可达/导入包告警 0，另 1 项未调用 OpenPGP 模块告警 |
 | DATA-001 P1 | `internal/store/mysql.go:NewMySQL` 每次启动 AutoMigrate，无版本/审核开关 | 审查启动调用链；仅在测试库观察建表 | G01 关闭隐式生产迁移；G06/G10 版本化迁移、备份/回滚演练 | 普通启动不再迁移；G02文件名/存储引用有版本化。G10固定旧版/私有DB恢复通过，037f55b Linux8.0与全部CI已核实；[只读结构审计](SCHEMA-AUDIT.md)新增有界目录/漂移、隐藏定义和并发DDL拒绝并接入恢复比较。基础模型已新增[版本2计划/执行/断点](MODEL-MIGRATIONS.md)及21项真实MySQL专项，生产入口移除AutoMigrate；实际旧二进制复核、新CI、生产副本/凭据恢复和完整演练仍继续 |
@@ -38,8 +38,8 @@
 | FILE-015 P1 | 批量下载跳过不可访问/缺失对象，ZIP 写入错误被忽略，名称后缀可能重复 | 两用户文件混选；磁盘文件缺失；report.zip 与 report 目录混选 | 先验证完整清单，任何失败中止临时包，预留完整最终 ZIP 名称 | 修复前越权选择仍 200；修复后 403，缺失 404，ZIP 名称/字节与空目录回归通过 |
 | FILE-016 P1 | ResolveValidShare 不检查创建者当前状态和权限 | 读授权用户创建链接后撤销其权限或禁用其账号 | 分享详情/下载检查当前创建者；目录子项逐项按创建者检查 | 修复前撤权后仍 200；修复后详情/下载 404；不能以所有者权限代替分享者 |
 | FILE-017 P1 | 永久删除删除 operation_log，元数据删除与审计不原子 | 历史审计保留、审计写入失败、混合所有者及仍活动子项 | 保留历史，完整树只允许本人已删除记录，新审计同事务提交 | 其他所有者 403、活动子项 409；错误注入完整回滚，保留历史与客户端 IP 回归通过；显式托管对象 GC 已追加，旧对象不自动清理 |
-| FILE-009 P2 | 文件搜索多列 LIKE、ListFiles/目录递归无分页/批量规划 | 数据规模测试、EXPLAIN、查询计数 | G02/G10 索引/游标分页/批量目录查询 | 结构已确认，性能未测 |
-| FILE-010 P2 | Go `sendFileWithRateLimit` 已 ServeContent/io.Copy/固定缓冲；客户端 NetworkClient 使用 data(for:) | 大文件峰值内存测试 | G03/G08 新客户端 URLSession 文件下载任务；不重写已流式 Go 普通下载 | 后端整文件内存假设未成立；性能未测 |
+| FILE-009 P2 | 文件搜索多列 LIKE、ListFiles/目录递归无分页/批量规划 | 数据规模测试、EXPLAIN、查询计数 | G02/G10 索引/游标分页/批量目录查询 | 273节点真实TLS移动已复现树规划546次子项SELECT，改为[按层批量读取](BATCHED-TREE-READS.md)后6次，拒绝/权限/并发专项通过。普通列表仍不分页，搜索OFFSET、客户端分段和更大规模/EXPLAIN继续 |
+| FILE-010 P2 | Go `sendFileWithRateLimit` 已 ServeContent/io.Copy/固定缓冲；客户端 NetworkClient 使用 data(for:) | 大文件峰值内存测试 | G03/G08 新客户端 URLSession 文件下载任务；不重写已流式 Go 普通下载 | 后端与原生实际GiB/多进程恢复/完整摘要已有[实测](MACOS-LARGE-FILES.md)，不再列为未测；源整文件预校验仍为O(N)，冷盘/更大并发IO与聚合公平性继续 |
 | FILE-011 P1 | Share 模型及 CreateShare 只有 code/expiry，无提取码/访问次数约束 | 查看真实字段/API | G06 提取码哈希/访问计数、限速、撤销/到期测试 | 已接入 HTTPS 提取码、下载次数、按 IP 限流和显式升级检查，见 [G06 公开分享](G06-PUBLIC-SHARES.md) |
 | FILE-012 P1 | 文件版本只创建/列出，没有专用恢复/上传完整协议；客户端可传 size | 版本覆盖/恢复与配额一致性测试 | G01 先保护 storage_id；G02 版本引用/恢复协议 | 初始引用/旧快照/历史下载/追加恢复/审计、配额和 AI 增量已接入；后续目标/基线绑定的版本上传、协作者计入文件所有者、按键取消、原子发布及原生队列已实现，14 项新 race 与真实 Core 联调通过；新上传 GUI/固定下载已验收，历史有界分页及双向 GUI 已通过，新分页 CI/真实库升级等完整验收仍待完成，见 VERSION-UPLOADS |
 | AI-001 P1 | `triggerAsyncAutoAnalyze` 内存 goroutine，AiTask 仅写状态记录 | 上传后杀进程重启；任务无恢复 worker | G04 事务 outbox、持久任务、租约/超时/重试/诊断 | 进行中：原子入队、租约/重领/退避/结果隔离已实现；服务 worker/独立 blob 读取与文本处理已接入；状态/游标历史回填/代次 CAS 批量重建 API 已实现，真实服务重建通过；版本/复制/回收恢复/扩展名增量入队及其事务回滚已接入 |
@@ -52,7 +52,7 @@
 | FRP-003 P1 | 原 YAML 使用用户 serverAddr/token/domain 原文拼接 | 输入换行/冒号/特殊字符串，运行 frpc verify | G05 typed config 序列化+官方验证，拒绝注入 | 生成器引号/模板防护、Agent 严格白名单及规范 JSON、官方 verify 均已实现；正常特殊 token 和危险配置实际链路已测，代码完成待审 |
 | FRP-004 P1 | 端口冲突先查后写，server 作用域/唯一性与心跳离线任务需核对 | 并发相同端口、设备失联、配置回滚 | G05 唯一索引/端口预留/周期判离线/版本关联 | 已接入事务池锁/归属复核、规范域名数据库唯一约束、审计回滚和有界端口扫描；设备退役/历史保留及命令取消已接入；已追加运行配置占用及首次清除回执释放；多服务器映射作用域已接入，历史占用对账和既有孤立映射治理仍待完成，见 [映射预留](FRP-MAPPING-RESERVATIONS.md) |
 | COLLAB-001 P1 | Workspace 成员管理存在；通用文件 ACL 主要用 owner/file_permission，空间角色链路不完整 | 空间 viewer/editor 对文件 CRUD 矩阵；禁止越级授权 | G06 明确空间/文件权限继承和管理员边界 | 新空间角色已接入文件 CRUD，包含撤权、跨空间限制和旧空间兼容，见 [协作权限](G06-COLLABORATION.md) |
-| LIVE-001 P2 | LivePhoto 绑定/解绑/查询存在；并发去重及实际播放未测 | 相同 image/video 并发绑定、跨用户配对与 macOS 播放 | G06/G09 唯一约束/权限与原生预览 | 后端并发、双源权限、审计和迁移已验证，原生预览待 G09，见 [Live Photo](G06-LIVE-PHOTO.md) |
+| LIVE-001 P2 | LivePhoto 绑定/解绑/查询存在；并发去重及实际播放未测 | 相同 image/video 并发绑定、跨用户配对与 macOS 播放 | G06/G09 唯一约束/权限与原生预览 | 后端并发、双源权限、审计和迁移已验证；G09已有[原生关联/实际系统播放/解绑](MACOS-PHOTOS.md)与双源撤权验证，不再列为待实现。更多媒体格式/资源仍按G10范围验收 |
 | LOG-001 P1 | 多处 `_ = logOperation`，写操作可能无审计；SQL 日志策略未配置 | 注入日志写失败/数据库故障；确保无密钥与文件正文泄露 | G06 事务审计或可靠 outbox、结构化脱敏日志 | 账号恢复、永久删除、上传完成/对象修复、版本创建/恢复、FRP 配置/映射/设备写入、创建/撤销分享已事务化；新分享审计及应用访问日志不记录分享码；全局设置、个人时段和 AI 设置写入已事务审计并只记录设置键；旧FRP执行路径及其三个忽略审计失败的调用已[移除](FRP-LEGACY-RETIREMENT.md)；HTTP访问日志新增[模板化JSON](HTTP-ACCESS-LOGS.md)，不保留原始路径/方法中的敏感值。其他路径和可靠 outbox 仍待做 |
 | ENG-001 P1 | 原仓库无 Go 测试，Swift 测试仅模板 | 基线 go test 全部 no test files | G00 加真实测试/CI；后续随修复扩展 | 首批单元/真实 API 回归已通过；全业务覆盖待后续 |
 | ENG-002 P2 | 已跟踪 dist/main/*.o/xcuserdata | `git ls-files`；检查工作树文件仍在 | G00 取消跟踪并 ignore；历史 patch 需独立核对后归档 | 当前产物已取消跟踪 |

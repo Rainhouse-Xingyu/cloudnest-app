@@ -1,5 +1,7 @@
 # 测试执行
 
+2026-12-02 G10目录树：[同一真实273目录场景](BATCHED-TREE-READS.md)子项SELECT由546降为6，首轮跨进程0计数无效已分开保留。七项专项含缺失根/错误父子/10001节点拒绝、权限/循环/深度/并发通过；Go全单元race/vet/build及完整普通integration标签回归381项顶层通过、三项模型/GiB/人工GUI opt-in跳过，包495.894s，608项指纹相同。新CI独立核实，不关闭普通列表分页与搜索规模。
+
 2026-12-02 G10日志：[真实TLS泄漏与404字节误计](HTTP-ACCESS-LOGS.md)先复现后修复；六请求状态/模板/UTC/字节、Go全单元race/vet/build通过，实际Agent/FRP/运维/分享审计/Swift回归66项通过、三项opt-in跳过（217.511s），607项指纹一致。本批新CI另核对；前批旧JWT执行停用4794da8的[12项CI原始日志](FRP-LEGACY-CI-20261202.json)全通过。
 
 2026-12-02 G10：[旧FRP执行身份收口](FRP-LEGACY-RETIREMENT.md)新增真实TLS用户JWT三接口拒绝及历史保留复现；先失败后修复，专项11.391s、52项Agent/FRP扩展45.349s、全单元race/vet/build通过。完整普通回归379项通过/三项opt-in跳过（512.457s），605项指纹一致；新CI见[本批账本](FRP-LEGACY-RETIREMENT-20261202.json)。另已核实892e3b5的12项CI及[直接运行CI发布包的旧版升级恢复](BACKEND-CI-ARTIFACT-20261202.json)。

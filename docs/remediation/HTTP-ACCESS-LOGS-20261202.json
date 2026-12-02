@@ -63,5 +63,13 @@
     "Interrupted stream logging, production collector/retention/alerts and cross-instance monitoring still need acceptance",
     "No production change, model inference/download/deletion, or formal G01/G02 review read"
   ],
-  "ci": "Pending this log source; parent security 4794da8 all 12 jobs and raw logs verified, see FRP-LEGACY-CI-20261202.json"
+  "ci": {
+    "commit": "77f9d4fa39aa09e4b6ad6785bb56219a650ce049",
+    "all_12_green": true,
+    "raw_logs_read": 12,
+    "backend_run": 46995218148,
+    "native_run": 46995218153,
+    "receipt": "HTTP-ACCESS-LOGS-CI-20261202.json",
+    "scope": "Access-log source only; later batched-tree change independently tested"
+  }
 }
