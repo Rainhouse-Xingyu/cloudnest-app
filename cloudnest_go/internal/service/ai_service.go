@@ -142,6 +142,9 @@ func (s *AIService) OCR(ctx context.Context, uid int64, req AIOCRInput) (AIOCRRe
 	}
 	in, verified, err := blob.OpenPinnedStorage(ctx, storage)
 	if err != nil {
+		if errors.Is(err, contract.ErrVerificationBusy) {
+			return AIOCRResult{}, err
+		}
 		if ctx.Err() != nil {
 			return AIOCRResult{}, ctx.Err()
 		}
@@ -294,7 +297,7 @@ func (s *AIService) Summarize(ctx context.Context, uid int64, fileID int64, maxP
 		body, truncated, err = extractDocumentText(ctx, storage, ext, aiReadMaxBytes)
 	}
 	if err != nil {
-		if errors.Is(err, contract.ErrStorageIntegrity) || errors.Is(err, contract.ErrConflict) || errors.Is(err, aiindex.ErrTextLimit) || errors.Is(err, aiindex.ErrDocument) || errors.Is(err, context.DeadlineExceeded) || errors.Is(err, context.Canceled) {
+		if errors.Is(err, contract.ErrVerificationBusy) || errors.Is(err, contract.ErrStorageIntegrity) || errors.Is(err, contract.ErrConflict) || errors.Is(err, aiindex.ErrTextLimit) || errors.Is(err, aiindex.ErrDocument) || errors.Is(err, context.DeadlineExceeded) || errors.Is(err, context.Canceled) {
 			return AISummaryResult{}, err
 		}
 		return AISummaryResult{}, fmt.Errorf("read file failed")

@@ -4,6 +4,7 @@ import "errors"
 
 // 业务层统一错误定义，handler 层可据此映射 HTTP 状态码。
 var (
+	ErrVerificationBusy     = errors.New("content verification busy; retry later")
 	ErrFrpMappingBusy       = errors.New("mapping operation busy")
 	ErrFrpMappingConflict   = errors.New("mapping port or domain already exists")
 	ErrFrpPortExhausted     = errors.New("remote port pool exhausted")

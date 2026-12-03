@@ -1,0 +1,241 @@
+{
+  "schema": 1,
+  "base_head": "c00f291272547a4a32df57c52856cd57a38c4956",
+  "status": "local_validation_passed_new_ci_pending",
+  "scope": "G10 FILE-025 shared process verification admission; not global disk or bandwidth control",
+  "limits": {
+    "active": 2,
+    "waiting": 16,
+    "wait_seconds": 1,
+    "order": "FIFO admission"
+  },
+  "runs": {
+    "initial_baseline_with_cleanup_cancellation": {
+      "log": "/tmp/cloudnest-g10-verification-baseline-20261203.log",
+      "sha256": "8356b8f682159727fd0275452b8c5d607721e66c6520edbe11c4961241fbb237",
+      "top_level_pass": 0,
+      "top_level_fail": 1,
+      "packages": [],
+      "compile_failed": false
+    },
+    "cleanup_order_attempt_with_testing_context_cancellation": {
+      "log": "/tmp/cloudnest-g10-verification-clean-baseline-20261203.log",
+      "sha256": "9789c0f1be587a4cad6424c0252c951d6e68974322b7339f5a8d93faa27fede6",
+      "top_level_pass": 0,
+      "top_level_fail": 1,
+      "packages": [],
+      "compile_failed": false
+    },
+    "clean_baseline": {
+      "log": "/tmp/cloudnest-g10-verification-baseline3-20261203.log",
+      "sha256": "432996672f3e561cbdc6c663d7e9474a1de3145a03d665d3b5909f06b13afcd2",
+      "top_level_pass": 0,
+      "top_level_fail": 1,
+      "packages": [],
+      "compile_failed": false
+    },
+    "first_wired_api": {
+      "log": "/tmp/cloudnest-g10-verification-firstfix-20261203.log",
+      "sha256": "2ca58c166bfcc0b74ab9ba2a71b126fc61a626252e5513fb3910e4fd44268bfd",
+      "top_level_pass": 1,
+      "top_level_fail": 0,
+      "packages": [
+        "ok  \tcloudenest_go/integration\t3.700s"
+      ],
+      "compile_failed": false
+    },
+    "first_gate_units": {
+      "log": "/tmp/cloudnest-g10-verification-firstfix-units-20261203.log",
+      "sha256": "d123c004c08b43ff22f62198dc55b950b92ce2c7c58f51ec57adece4e8e22b80",
+      "top_level_pass": 0,
+      "top_level_fail": 0,
+      "packages": [
+        "ok  \tcloudenest_go/internal/blob\t3.887s",
+        "ok  \tcloudenest_go/internal/handler\t2.197s"
+      ],
+      "compile_failed": false
+    },
+    "expanded_fixture_compile_failure": {
+      "log": "/tmp/cloudnest-g10-verification-expanded-20261203.log",
+      "sha256": "7a4f26159ca4c4d719954ccf6ba561263545ceffd50e77e43dbe468b1256d94a",
+      "top_level_pass": 0,
+      "top_level_fail": 0,
+      "packages": [],
+      "compile_failed": true
+    },
+    "expanded_existing_download_archive_suite": {
+      "log": "/tmp/cloudnest-g10-verification-expanded2-20261203.log",
+      "sha256": "66bd1d6fd78f3772293880f83a8c786339adcd338464b410e24947b2b67ac4b2",
+      "top_level_pass": 27,
+      "top_level_fail": 0,
+      "packages": [
+        "ok  \tcloudenest_go/integration\t39.513s"
+      ],
+      "compile_failed": false
+    },
+    "ai_error_classification_failure": {
+      "log": "/tmp/cloudnest-g10-verification-ai-beforefix-20261203.log",
+      "sha256": "ce74787789fa45c27808ceff06c6dd601b8c2e67c1eab5ea7fee208d01c89549",
+      "top_level_pass": 0,
+      "top_level_fail": 1,
+      "packages": [],
+      "compile_failed": false
+    },
+    "final_focused_api": {
+      "log": "/tmp/cloudnest-g10-verification-finalfocus-20261203.log",
+      "sha256": "ed8445b3c0d7275187eea4f63998c5f98c6eb2672d2b564cfc1ec824ca6f7d3d",
+      "top_level_pass": 4,
+      "top_level_fail": 0,
+      "packages": [
+        "ok  \tcloudenest_go/integration\t13.222s"
+      ],
+      "compile_failed": false
+    },
+    "final_focused_units": {
+      "log": "/tmp/cloudnest-g10-verification-finalfocus-units-20261203.log",
+      "sha256": "b3c9293e4189b84290f5635699a95f4fe73050c0f90b98c201a9855dd43294e3",
+      "top_level_pass": 0,
+      "top_level_fail": 0,
+      "packages": [
+        "ok  \tcloudenest_go/internal/blob\t3.792s",
+        "ok  \tcloudenest_go/internal/handler\t2.160s",
+        "ok  \tcloudenest_go/internal/service\t1.741s",
+        "ok  \tcloudenest_go/internal/aiindex\t2.511s"
+      ],
+      "compile_failed": false
+    },
+    "all_units": {
+      "log": "/tmp/cloudnest-g10-verification-allunits-20261203.log",
+      "sha256": "5b3b4ab631272f1021327651fefed41ce56cfdf5d6c3a4ee9af3167ec4ca92c7",
+      "top_level_pass": 0,
+      "top_level_fail": 0,
+      "packages": [
+        "ok  \tcloudenest_go/cmd/agent\t(cached)",
+        "ok  \tcloudenest_go/cmd/server\t(cached)",
+        "ok  \tcloudenest_go/internal/agentstatus\t(cached)",
+        "ok  \tcloudenest_go/internal/aiindex\t3.396s",
+        "ok  \tcloudenest_go/internal/app\t2.190s",
+        "ok  \tcloudenest_go/internal/auth\t(cached)",
+        "ok  \tcloudenest_go/internal/blob\t3.072s",
+        "ok  \tcloudenest_go/internal/config\t(cached)",
+        "ok  \tcloudenest_go/internal/filepage\t(cached)",
+        "ok  \tcloudenest_go/internal/frpagent\t(cached)",
+        "ok  \tcloudenest_go/internal/frpconfig\t(cached)",
+        "ok  \tcloudenest_go/internal/frpreservation\t(cached)",
+        "ok  \tcloudenest_go/internal/handler\t2.623s",
+        "ok  \tcloudenest_go/internal/imageprep\t(cached)",
+        "ok  \tcloudenest_go/internal/middleware\t(cached)",
+        "ok  \tcloudenest_go/internal/pdfextract\t(cached)",
+        "ok  \tcloudenest_go/internal/retrievaleval\t(cached)",
+        "ok  \tcloudenest_go/internal/service\t2.209s",
+        "ok  \tcloudenest_go/internal/service/contract\t(cached)",
+        "ok  \tcloudenest_go/internal/storage/mysql\t(cached)",
+        "ok  \tcloudenest_go/internal/store\t(cached)",
+        "ok  \tcloudenest_go/internal/transfer\t(cached)"
+      ],
+      "compile_failed": false
+    },
+    "tagged_vet": {
+      "log": "/tmp/cloudnest-g10-verification-vet-20261203.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "top_level_pass": 0,
+      "top_level_fail": 0,
+      "packages": [],
+      "compile_failed": false
+    },
+    "build": {
+      "log": "/tmp/cloudnest-g10-verification-build-20261203.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "top_level_pass": 0,
+      "top_level_fail": 0,
+      "packages": [],
+      "compile_failed": false
+    }
+  },
+  "focused_inputs": {
+    "scope": "rg-visible Go Swift C headers SQL modules and two backend/network runners",
+    "count": 629,
+    "before_after_equal": true,
+    "before": "/tmp/cloudnest-g10-verification-finalfocus-before-20261203.json",
+    "after": "/tmp/cloudnest-g10-verification-finalfocus-after-20261203.json"
+  },
+  "full_regression": {
+    "status": "success",
+    "exit_code": 0,
+    "top_level_pass": 422,
+    "top_level_skip": 3,
+    "skips": [
+      "--- SKIP: TestMacOSClientLiveAISearch (0.00s)",
+      "--- SKIP: TestMacOSNativeLargeFile (0.00s)",
+      "--- SKIP: TestMacOSNativeUIFixture (0.00s)"
+    ],
+    "top_level_fail": 0,
+    "package_seconds": 613.964,
+    "log": "/tmp/cloudnest-g10-verification-full-20261203.log",
+    "sha256": "47635393f45e602d226090dfb2457c075304e90372f619049386b611e462f158",
+    "native_clients": [
+      "--- PASS: TestMacOSClientAudit (10.60s)",
+      "--- PASS: TestMacOSClientSession (72.51s)",
+      "--- PASS: TestMacOSClientFileCollaboration (4.02s)",
+      "--- PASS: TestMacOSClientFRPRead (4.52s)",
+      "--- PASS: TestMacOSNativePeerBudgetsStayIndependent (0.92s)",
+      "--- PASS: TestMacOSClientPhotos (14.66s)",
+      "--- PASS: TestMacOSPublicShareReceiver (38.63s)",
+      "--- PASS: TestMacOSClientSearchPages (22.29s)",
+      "--- PASS: TestMacOSClientSettings (5.82s)",
+      "--- PASS: TestMacOSClientShares (7.28s)",
+      "--- PASS: TestMacOSNativeUIInterruptsActualHTTP (0.00s)",
+      "--- PASS: TestMacOSClientWorkspaceAccess (4.36s)"
+    ]
+  },
+  "release": {
+    "status": "success",
+    "exit_code": 0,
+    "index": {
+      "version": "g10-verification-20261203",
+      "commit": "c00f291272547a4a32df57c52856cd57a38c4956",
+      "source_dirty": true,
+      "build_utc": "2026-12-03T23:23:26Z",
+      "toolchain": "go version go1.26.11 darwin/arm64",
+      "source_snapshot_sha256": "8b7c18f4a3dfbcea211f8f5b1557239105bac8e4d0566b484e146c21d7826fc5",
+      "archives": [
+        {
+          "file": "cloudnest_g10-verification-20261203_darwin_arm64.tar.gz",
+          "bytes": 14373628,
+          "sha256": "2cc9e85e0e26e0ab5f0cd9f05f1a7a96bc4b83cdf02596a5e285e4049237954c",
+          "target": "darwin/arm64",
+          "archive_verified": true,
+          "native_cli_smoke": true
+        }
+      ]
+    },
+    "log": "/tmp/cloudnest-g10-verification-release-20261203.log",
+    "log_sha256": "8b1dfddd79e85ca83de99fefd0cac6ad4f3845e1a5f90db1c50af1f5915bfda9",
+    "all_archive_go_module_sql_selected_inputs_match": true,
+    "go_module_sql_input_count": 443,
+    "all_source_snapshot_count": 721,
+    "scope": "Go selection includes tests/platform files, not actual compilation dependency manifest. Package records base c00f291 plus dirty source hash. Only darwin/arm64 was locally built/executed for this batch. Documentation receipts updated after the verified archive was finalized."
+  },
+  "new_head_ci": "not published",
+  "gui": "No App/Core changes in this batch; full final regression executed real native client/Go tests. Last visible quota GUI belongs to c00f291 source and is not claimed as a new GUI session.",
+  "limitations": [
+    "O(N) full verification retained",
+    "queue wait is not a hard syscall read deadline",
+    "process local, no multi-instance bandwidth control",
+    "other IO paths retain their own budgets",
+    "no model inference in these focused AI busy tests"
+  ],
+  "final_inputs": {
+    "before": "/tmp/cloudnest-g10-verification-finalfocus-before-20261203.json",
+    "after": "/tmp/cloudnest-g10-verification-full-after-20261203.json",
+    "count": 629,
+    "equal": true,
+    "scope": "rg-visible Go Swift C headers SQL modules and two backend/network runners"
+  },
+  "final_go_checks": {
+    "all_unit_race_exit": 0,
+    "tagged_vet_exit": 0,
+    "build_exit": 0,
+    "repository_hygiene_exit": 0
+  }
+}

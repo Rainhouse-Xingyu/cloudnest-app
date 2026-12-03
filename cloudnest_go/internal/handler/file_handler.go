@@ -1535,6 +1535,9 @@ func writeFileMutationError(c *gin.Context, err error, fallback string) {
 	}
 	status, message := http.StatusInternalServerError, fallback
 	switch {
+	case errors.Is(err, contract.ErrVerificationBusy):
+		c.Header("Retry-After", "1")
+		status, message = http.StatusServiceUnavailable, "content verification busy; retry later"
 	case errors.Is(err, contract.ErrRatePolicy):
 		status, message = http.StatusServiceUnavailable, "transfer rate policy unavailable"
 	case errors.Is(err, contract.ErrTransferSpace):

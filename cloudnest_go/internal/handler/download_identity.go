@@ -32,6 +32,21 @@ func (h *FileHandler) sendFileWithRateLimit(c *gin.Context, path, name string, r
 	if rate <= 0 {
 		return contract.ErrRatePolicy
 	}
+	// Generated private files need the same bounded verification IO as pinned
+	// objects. Release after hashing, before the potentially slow network body.
+	var release func()
+	if storage == nil {
+		var err error
+		release, err = blob.AcquireVerificationIO(c.Request.Context())
+		if err != nil {
+			return err
+		}
+		defer func() {
+			if release != nil {
+				release()
+			}
+		}()
+	}
 	var file *os.File
 	var digest string
 	var err error
@@ -83,6 +98,8 @@ func (h *FileHandler) sendFileWithRateLimit(c *gin.Context, path, name string, r
 		if _, err := file.Seek(0, io.SeekStart); err != nil {
 			return err
 		}
+		release()
+		release = nil
 	}
 	return h.serveFileIdentity(c, file, digest, name, rate, admit)
 }
