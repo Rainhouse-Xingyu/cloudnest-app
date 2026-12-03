@@ -150,6 +150,10 @@ func (l *searchSQLObserver) snapshot() []string {
 
 func TestSearchPagesActualTLSScaleAndSQLPlans(t *testing.T) {
 	f := newFixture(t)
+	var priorOwned int64
+	if err := f.db.Model(&model.File{}).Where("user_id=?", f.aliceID).Count(&priorOwned).Error; err != nil {
+		t.Fatal(err)
+	}
 	rows := make([]model.File, 10001)
 	for i := range rows {
 		rows[i] = model.File{UserID: f.aliceID, Filename: fmt.Sprintf("ScaleSearch-%05d", i), IsFolder: 1}
@@ -158,6 +162,28 @@ func TestSearchPagesActualTLSScaleAndSQLPlans(t *testing.T) {
 	if err := f.db.CreateInBatches(rows, 250).Error; err != nil {
 		t.Fatal(err)
 	}
+	// These rows are test-owned metadata, not historical business fixtures.
+	// Keep the full scale case, then remove exactly its IDs so subsequent
+	// authorization scans do not inherit another 10001 irrelevant candidates.
+	ids := make([]int64, len(rows))
+	for i, row := range rows {
+		ids[i] = row.ID
+		if row.ID <= 0 {
+			t.Fatal("scale insert did not return its owned IDs")
+		}
+	}
+	t.Cleanup(func() {
+		deleted := f.db.Where("id IN ? AND user_id=? AND is_folder=1 AND storage_id IS NULL", ids, f.aliceID).Delete(&model.File{})
+		if deleted.Error != nil || deleted.RowsAffected != int64(len(ids)) {
+			t.Errorf("private scale fixture cleanup: deleted %d/%d: %v", deleted.RowsAffected, len(ids), deleted.Error)
+			return
+		}
+		var remaining int64
+		if err := f.db.Model(&model.File{}).Where("user_id=?", f.aliceID).Count(&remaining).Error; err != nil || remaining != priorOwned {
+			t.Errorf("private scale owner count not restored: %d/%d: %v", remaining, priorOwned, err)
+		}
+		t.Logf("removed exactly %d private synthetic folder IDs; prior owner count=%d restored", deleted.RowsAffected, priorOwned)
+	})
 	server := httptest.NewTLSServer(f.router)
 	defer server.Close()
 	observer := &searchSQLObserver{Interface: f.db.Logger}

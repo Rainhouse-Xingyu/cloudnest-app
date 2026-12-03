@@ -49,6 +49,8 @@ export CLOUDNEST_TEST_DISPOSABLE=1
 export CLOUDNEST_TEST_MYSQL_CONTAINER="$mysql_id"
 export CLOUDNEST_TEST_MYSQL_DSN="cloudnest_test:cloudnest-disposable-test@tcp($mysql_addr)/cloudnest_test?charset=utf8mb4&parseTime=True&loc=UTC"
 export CLOUDNEST_TEST_REDIS_ADDR="$redis_addr"
-# The 286-case suite can exceed eight minutes on local Docker/macOS.
-# This is a suite watchdog; individual cancellation and resource deadlines stay strict.
-go test -tags=integration -race -count=1 -timeout=10m -v ./integration "$@"
+# The ordinary suite now contains nearly 400 cases. A 10-minute run reached the
+# final cleanup before expiring; the same source completed in 427s on another
+# runner. Allow cumulative suite variance, retaining all per-request assertions.
+# Explicit specialist -timeout arguments below still override this default.
+go test -tags=integration -race -count=1 -timeout=15m -v ./integration "$@"

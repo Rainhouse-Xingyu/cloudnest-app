@@ -164,7 +164,7 @@ jobs:
       - run: ./scripts/test-heif-linux.sh
   build-test:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     env:
       CLOUDNEST_TEST_POPPLER_BIN: /usr/bin
     steps:

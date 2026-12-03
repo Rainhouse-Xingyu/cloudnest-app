@@ -1,0 +1,163 @@
+{
+  "commit": "b117be883942aef66d5fba13f4ba304b0e7d8343",
+  "tree": "ba25d9f4c4bb6f3b04bd3e75104c77a08513294d",
+  "checkout_merge_commit": "24b675de855de971f27e1ac706912ee6ce3311b5",
+  "all_green": false,
+  "pr_raw_logs_verified": 12,
+  "pr_runs": [
+    47074214003,
+    47074213938
+  ],
+  "push_runs": [
+    47074202516,
+    47074202531
+  ],
+  "push_all_success": true,
+  "pr_success": 11,
+  "pr_failure": {
+    "job": 144141099443,
+    "run": 47074214003,
+    "reason": "panic: test timed out after 10m0s",
+    "package_failed_seconds": 600.046,
+    "running_test": "TestWorkspaceRootMigrationDoesNotGrantLegacyFileAccess",
+    "running_phase": "t.Cleanup -> store.MigrateReferenceModels -> GORM AutoMigrate metadata query; last body TLS assertions had returned",
+    "not_proven": "No individual test assertion failed before watchdog; this is not evidence all cleanup or last test completed. Host-time variance and synthetic data retention must not be assigned a single root cause without measurement."
+  },
+  "stats": {
+    "pr_full_before_watchdog": {
+      "passed": 390,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": []
+    },
+    "push_full": {
+      "passed": 391,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": [
+        427.613
+      ]
+    },
+    "push_network": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": [
+        97.725
+      ]
+    },
+    "push_ai": {
+      "passed": 50,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": [
+        83.478
+      ]
+    }
+  },
+  "jobs": [
+    {
+      "id": 144141098900,
+      "name": "agent-keychain",
+      "conclusion": "success",
+      "raw_log_characters": 21009
+    },
+    {
+      "id": 144141099214,
+      "name": "Server and Agent release (ubuntu-latest)",
+      "conclusion": "success",
+      "raw_log_characters": 25813
+    },
+    {
+      "id": 144141099264,
+      "name": "workspace-upgrade",
+      "conclusion": "success",
+      "raw_log_characters": 40657
+    },
+    {
+      "id": 144141099319,
+      "name": "heif-native",
+      "conclusion": "success",
+      "raw_log_characters": 53464
+    },
+    {
+      "id": 144141099382,
+      "name": "agent-native",
+      "conclusion": "success",
+      "raw_log_characters": 36344
+    },
+    {
+      "id": 144141099404,
+      "name": "model-schema-baseline",
+      "conclusion": "success",
+      "raw_log_characters": 97877
+    },
+    {
+      "id": 144141099417,
+      "name": "Server and Agent release (macos-latest)",
+      "conclusion": "success",
+      "raw_log_characters": 28237
+    },
+    {
+      "id": 144141099443,
+      "name": "build-test",
+      "conclusion": "failure",
+      "raw_log_characters": 1060666
+    },
+    {
+      "id": 144141099462,
+      "name": "pdf-native",
+      "conclusion": "success",
+      "raw_log_characters": 55049
+    },
+    {
+      "id": 144141099501,
+      "name": "vulnerabilities",
+      "conclusion": "success",
+      "raw_log_characters": 20319
+    },
+    {
+      "id": 144141098553,
+      "name": "macOS client (macos-26)",
+      "conclusion": "success",
+      "raw_log_characters": 673840
+    },
+    {
+      "id": 144141098886,
+      "name": "macOS client (xcode-27)",
+      "conclusion": "success",
+      "raw_log_characters": 673143
+    }
+  ],
+  "native": {
+    "macos26_full_seconds": 238.029,
+    "macos26_non_utc_seconds": 27.568,
+    "macos26_search_case_seconds": 35.82,
+    "xcode27_full_seconds": 319.332,
+    "xcode27_non_utc_seconds": 24.828,
+    "xcode27_search_case_seconds": 47.23,
+    "release_harness_archive_seven_refusals": true
+  },
+  "next_change": "Exact-ID/user/kind/storage-null cleanup of new synthetic scale rows; local full suite still passed original 10m. Then increase Linux outer cumulative suite/job watchdog capacity to 15m/25m based on observed 391-case duration/runner variance. Product/request deadlines, race, all cases and assertions remain.",
+  "cleanup_local_validation": {
+    "source_base": "b117be883942aef66d5fba13f4ba304b0e7d8343",
+    "dirty_test_only": true,
+    "full_top_level_passed": 403,
+    "full_opt_in_skipped": 3,
+    "full_failed": 0,
+    "full_seconds": 573.715,
+    "full_log_sha256": "4afb3abaf764748e077b28b72b671e857ed17930e9058a8b0f1b7d6ae438c663",
+    "focus_package_seconds": 5.739,
+    "focus_deleted_exact_ids": 10001,
+    "prior_owner_count_restored": true,
+    "go_swift_source_pin_count": 619,
+    "source_pins_equal": true,
+    "tagged_vet": true,
+    "original_local_watchdog_minutes": 10,
+    "linux_outer_guard_changes_after_local_full": {
+      "scripts/test-integration.sh": "5d999ae3790d6841e125ba0d4c54dc521c956f293d9d698d52cac2b01645e88e",
+      ".github/workflows/backend.yml": "9a8d03d1f71fcc85909633d0e114add38e00f07ad4a849c25d0417e5848912a1"
+    },
+    "outer_guards_provenance": "Recorded after local full validation; Linux script is not run by macOS runner. New Linux suite/job 15m/25m to be verified by new CI; request deadlines/race/cases/assertions unchanged."
+  }
+}
