@@ -106,3 +106,6 @@ G05 已使用固定历史提交编译出的真实旧服务端演练账本升级�
 
 
 2026-12-03（UTC）：[普通文件列表分页](FILE-LISTING-PAGES.md)已接入服务端全目录筛选/排序与原生增量加载，真实127个API目录TLS/Core联调和全量387项后端回归通过（528.786s），619项源码/运行时指纹相同。普通Swift118注册/89实际/29跳过、双架构Release/严格签名/harness和归档七类拒绝通过。GUI因cgWindowNotFound且用户目前不能保持桌面可见而待补，独立夹具已停止；新CI单独核对。搜索OFFSET/规模、其他G10及全部G11继续，延后Review未读、PR未合并。
+
+
+2026-12-03 分页CI补记：43db2f9后端十项/Xcode27通过，但Xcode26.6两个架构的FileBrowserView.swift:103表达式类型检查超时，PR/push两次一致，后续harness/打包跳过；真实Core联调通过不替代Release。已拆分Table/分页栏/预览/错误视图表达式，保留原绑定与操作，精确新CI独立验收。见[失败票据](FILE-LISTING-PAGES-CI-20261203.json)；GUI按用户要求待桌面可用，继续不依赖屏幕的工作。

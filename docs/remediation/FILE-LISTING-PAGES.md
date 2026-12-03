@@ -28,4 +28,8 @@ FILE-009 的普通文件列表此前一次返回目录全部行，原生界面�
 
 GUI 本批未通过验收：首次夹具目录前缀不符合安全约束，服务启动拒绝；改为合法私有临时目录后正常启动并实际创建分页数据，窗口工具两次返回 `cgWindowNotFound`。用户确认目前无法保持桌面可见，因此停止独立测试服务（夹具包 430.528s 正常退出），不把夹具正常退出、应用编译或 Core 联调说成窗口点击验收。验收应用的窗口检查须待桌面可用后补齐；没有请求生产钥匙串权限。
 
-本批精确 CI 尚待提交后单独核对，完整日志/摘要和失败范围见[机器账本](FILE-LISTING-PAGES-20261203.json)。前一批 fe61ac2 的 12 项 PR CI 和两个 push workflow 已核实全部成功，见 [CI 票据](BATCHED-TREE-READS-CI-20261203.json)。延后 G01/G02 正式 Review、保持 PR 草稿且不自行合并的约束不变。
+分页提交 43db2f9 的精确 CI 已核对：后端十项和 Xcode 27 通过，Xcode 26.6 的两个架构在 `FileBrowserView.swift:103` 报表达式类型检查超时，PR/push 两次一致；该平台的 harness/打包随即跳过。真实 Swift/Core 分页联调在两平台均通过，但不能据此声称 Release 通过。完整结果见 [CI 失败票据](FILE-LISTING-PAGES-CI-20261203.json)，原始本地日志/摘要和失败范围见[机器账本](FILE-LISTING-PAGES-20261203.json)。
+
+后续修复将文件 Table、分页栏、预览进度和错误区域拆为独立的 `some View` / `@ViewBuilder` 属性，保留原状态、绑定、操作与展示顺序，减少单个 result builder 的类型推断负担。没有调整 CI 超时、删除 Xcode 26 任务、引入 AnyView 或关闭编译检查。普通 Swift 118 项通过（0.122s）；最终 Universal Release/严格签名、harness 编译和真实归档/七类拒绝通过，619 项源码/运行时指纹相同；新提交两工具链结果另记，不能用本机 Xcode 27 的成功覆盖远端 Xcode 26 的失败。
+
+前一批 fe61ac2 的 12 项 PR CI 和两个 push workflow 已核实全部成功，见 [CI 票据](BATCHED-TREE-READS-CI-20261203.json)。延后 G01/G02 正式 Review、保持 PR 草稿且不自行合并的约束不变。

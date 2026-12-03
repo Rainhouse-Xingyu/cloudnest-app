@@ -30,103 +30,10 @@ struct FileBrowserView: View {
                 breadcrumbs
                 Divider()
             }
-            Table(browser.visibleItems, selection: $browser.selection, sortOrder: $browser.sortOrder) {
-                TableColumn("名称", value: \.filename) { item in
-                    Label(item.filename, systemImage: item.isDirectory ? "folder" : "doc")
-                }
-                .width(min: 160, ideal: 300)
-                TableColumn("大小", value: \.size) { item in
-                    Text(item.isDirectory ? "—" : item.size.formatted(.byteCount(style: .file)))
-                }
-                .width(min: 75, ideal: 95, max: 130)
-                TableColumn("修改时间", value: \.updateTime) { item in
-                    if let modified = item.modified {
-                        Text(modified, format: .dateTime.year().month().day().hour().minute())
-                    }
-                }
-                .width(min: 130, ideal: 160, max: 200)
-            }
-            .contextMenu(forSelectionType: Int64.self) { ids in
-                selectionMenu(ids)
-            } primaryAction: { ids in
-                if ids.count == 1, let item = browser.items.first(where: { ids.contains($0.id) }) {
-                    if item.isDirectory { Task { await browser.open(item) } }
-                    else { preparePreview(item) }
-                }
-            }
-            .dropDestination(for: URL.self) { urls, _ in
-                guard !browser.recycleBin, browser.root.canWrite, !urls.isEmpty, urls.allSatisfy(\.isFileURL),
-                      let identity = session.transferIdentity else { return false }
-                let parentID = browser.parentID
-                Task { await queueUploads(urls, parentID: parentID, identity: identity) }
-                return true
-            }
-            .onDeleteCommand {
-                if !browser.recycleBin && browser.root.canWrite && !browser.selectedItems.isEmpty { confirmingTrash = true }
-            }
-            .focusedValue(\.fileTableActions, fileActions)
-            .onKeyPress(keys: [.space, .return]) { press in
-                guard !browser.recycleBin, !browser.busy else { return .ignored }
-                guard press.modifiers.isEmpty, browser.selectedItems.count == 1,
-                      let item = browser.selectedItems.first else { return .ignored }
-                if press.key == .space, !item.isDirectory {
-                    preparePreview(item)
-                    return .handled
-                }
-                if press.key == .return, browser.root.canWrite {
-                    naming = .rename(item)
-                    return .handled
-                }
-                return .ignored
-            }
-            .overlay {
-                if browser.busy && !browser.loaded { ProgressView("正在读取文件") }
-                if browser.loaded && browser.items.isEmpty && browser.error == nil {
-                    ContentUnavailableView(browser.recycleBin ? "回收站为空" : "此文件夹为空",
-                                           systemImage: browser.recycleBin ? "trash" : "folder")
-                }
-            }
-            if browser.loaded {
-                HStack {
-                    Text("已加载 \(browser.visibleItems.count) 项").foregroundStyle(.secondary)
-                    Spacer()
-                    if browser.busy { ProgressView().controlSize(.small) }
-                    if browser.hasMore {
-                        Button("加载更多") { Task { await browser.loadMore() } }
-                            .disabled(browser.busy)
-                    }
-                }
-                .font(.caption)
-                .padding(.horizontal, 12)
-                .padding(.vertical, 6)
-            }
-            if let id = previewRequest, let job = transfers.records[id], job.phase != .completed {
-                HStack {
-                    if job.phase.isActive { ProgressView().controlSize(.small) }
-                    Text(job.error ?? "正在下载并验证预览 · \(job.confirmedBytes.formatted(.byteCount(style: .file))) / \(job.totalBytes.formatted(.byteCount(style: .file)))")
-                    Spacer()
-                    Button("取消预览") {
-                        clearPreview()
-                    }
-                }
-                .foregroundStyle(.secondary)
-                .padding(12)
-            }
-            if let error = transfers.error {
-                Label(error, systemImage: "exclamationmark.circle")
-                    .foregroundStyle(.secondary)
-                    .padding(12)
-            }
-            if let error = browser.error {
-                HStack {
-                    Label(error, systemImage: "exclamationmark.circle")
-                        .foregroundStyle(.secondary)
-                    Spacer()
-                    Button("重试") { Task { await browser.reload() } }
-                        .disabled(browser.busy)
-                }
-                .padding(12)
-            }
+            fileTable
+            listingFooter
+            previewStatus
+            fileErrors
         }
         .navigationTitle(browser.title)
         .searchable(text: $browser.filter, prompt: "筛选当前文件夹")
@@ -235,6 +142,117 @@ struct FileBrowserView: View {
         .onDisappear { clearPreview() }
         .onChange(of: transfers.jobs.filter { $0.direction.isUpload && $0.phase == .completed }.count) {
             Task { await browser.reload() }
+        }
+    }
+
+    // Separate result-builder expressions keep this view within the type
+    // checker's budget on the supported Xcode 26 and 27 toolchains.
+    private var fileTable: some View {
+        Table(browser.visibleItems, selection: $browser.selection, sortOrder: $browser.sortOrder) {
+            TableColumn("名称", value: \.filename) { item in
+                Label(item.filename, systemImage: item.isDirectory ? "folder" : "doc")
+            }
+            .width(min: 160, ideal: 300)
+            TableColumn("大小", value: \.size) { item in
+                Text(item.isDirectory ? "—" : item.size.formatted(.byteCount(style: .file)))
+            }
+            .width(min: 75, ideal: 95, max: 130)
+            TableColumn("修改时间", value: \.updateTime) { item in
+                if let modified = item.modified {
+                    Text(modified, format: .dateTime.year().month().day().hour().minute())
+                }
+            }
+            .width(min: 130, ideal: 160, max: 200)
+        }
+        .contextMenu(forSelectionType: Int64.self) { ids in
+            selectionMenu(ids)
+        } primaryAction: { ids in
+            if ids.count == 1, let item = browser.items.first(where: { ids.contains($0.id) }) {
+                if item.isDirectory { Task { await browser.open(item) } }
+                else { preparePreview(item) }
+            }
+        }
+        .dropDestination(for: URL.self) { urls, _ in
+            guard !browser.recycleBin, browser.root.canWrite, !urls.isEmpty, urls.allSatisfy(\.isFileURL),
+                  let identity = session.transferIdentity else { return false }
+            let parentID = browser.parentID
+            Task { await queueUploads(urls, parentID: parentID, identity: identity) }
+            return true
+        }
+        .onDeleteCommand {
+            if !browser.recycleBin && browser.root.canWrite && !browser.selectedItems.isEmpty { confirmingTrash = true }
+        }
+        .focusedValue(\.fileTableActions, fileActions)
+        .onKeyPress(keys: [.space, .return]) { press in
+            guard !browser.recycleBin, !browser.busy else { return .ignored }
+            guard press.modifiers.isEmpty, browser.selectedItems.count == 1,
+                  let item = browser.selectedItems.first else { return .ignored }
+            if press.key == .space, !item.isDirectory {
+                preparePreview(item)
+                return .handled
+            }
+            if press.key == .return, browser.root.canWrite {
+                naming = .rename(item)
+                return .handled
+            }
+            return .ignored
+        }
+        .overlay {
+            if browser.busy && !browser.loaded { ProgressView("正在读取文件") }
+            if browser.loaded && browser.items.isEmpty && browser.error == nil {
+                ContentUnavailableView(browser.recycleBin ? "回收站为空" : "此文件夹为空",
+                                       systemImage: browser.recycleBin ? "trash" : "folder")
+            }
+        }
+    }
+
+    @ViewBuilder private var listingFooter: some View {
+        if browser.loaded {
+            HStack {
+                Text("已加载 \(browser.visibleItems.count) 项").foregroundStyle(.secondary)
+                Spacer()
+                if browser.busy { ProgressView().controlSize(.small) }
+                if browser.hasMore {
+                    Button("加载更多") { Task { await browser.loadMore() } }
+                        .disabled(browser.busy)
+                }
+            }
+            .font(.caption)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 6)
+        }
+    }
+
+    @ViewBuilder private var previewStatus: some View {
+        if let id = previewRequest, let job = transfers.records[id], job.phase != .completed {
+            HStack {
+                if job.phase.isActive { ProgressView().controlSize(.small) }
+                Text(job.error ?? "正在下载并验证预览 · \(job.confirmedBytes.formatted(.byteCount(style: .file))) / \(job.totalBytes.formatted(.byteCount(style: .file)))")
+                Spacer()
+                Button("取消预览") {
+                    clearPreview()
+                }
+            }
+            .foregroundStyle(.secondary)
+            .padding(12)
+        }
+    }
+
+    @ViewBuilder private var fileErrors: some View {
+        if let error = transfers.error {
+            Label(error, systemImage: "exclamationmark.circle")
+                .foregroundStyle(.secondary)
+                .padding(12)
+        }
+        if let error = browser.error {
+            HStack {
+                Label(error, systemImage: "exclamationmark.circle")
+                    .foregroundStyle(.secondary)
+                Spacer()
+                Button("重试") { Task { await browser.reload() } }
+                    .disabled(browser.busy)
+            }
+            .padding(12)
         }
     }
 
