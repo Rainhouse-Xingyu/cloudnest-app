@@ -28,9 +28,11 @@ struct FileBrowserView: View {
         VStack(spacing: 0) {
             if !browser.recycleBin && !browser.folders.isEmpty {
                 breadcrumbs
+                    .disabled(browser.busy)
                 Divider()
             }
             fileTable
+                .disabled(browser.busy)
             listingFooter
             previewStatus
             fileErrors
@@ -41,42 +43,10 @@ struct FileBrowserView: View {
             browser.queryDidChange()
         }
         .onChange(of: browser.sortOrder) { browser.queryDidChange() }
-        .toolbar {
-            ToolbarItemGroup {
-                if !browser.recycleBin {
-                    Button("上传", systemImage: "arrow.up.doc", action: chooseUploads)
-                        .disabled(!browser.root.canWrite)
-                    Button("下载", systemImage: "arrow.down.doc") { chooseDownloads(browser.selectedItems) }
-                        .disabled(browser.selectedItems.isEmpty)
-                    Button {
-                        naming = .create
-                    } label: {
-                        Label("新建文件夹", systemImage: "folder.badge.plus")
-                    }
-                    .disabled(!browser.root.canWrite)
-                    Button("协作者", systemImage: "person.2") { collaboratorsFile = browser.selectedItems.first }
-                        .disabled(browser.selectedItems.count != 1 || browser.selectedItems.first?.workspaceID != nil)
-                    Button("分享", systemImage: "link") { sharingFile = browser.selectedItems.first }
-                        .disabled(browser.selectedItems.count != 1 || browser.selectedItems.first?.workspaceID != nil)
-                } else {
-                    Button("恢复", systemImage: "arrow.uturn.backward") {
-                        Task { await browser.restoreSelected() }
-                    }
-                    .disabled(browser.selectedItems.count != 1)
-                }
-                Button {
-                    Task { await browser.reload() }
-                } label: {
-                    Label("刷新文件", systemImage: "arrow.clockwise")
-                }
-                Button {
-                    showingInspector.toggle()
-                } label: {
-                    Label("检查器", systemImage: "sidebar.right")
-                }
-            }
-        }
-        .disabled(browser.busy)
+        .toolbar { browserToolbar }
+        // Listing refreshes may start while the user is still typing. Keep
+        // searchable enabled so its native field retains keyboard focus;
+        // table and toolbar actions remain disabled for the busy interval.
         .focusedSceneValue(\.fileBrowserActions, fileActions)
         .inspector(isPresented: $showingInspector) {
             FileInspector(items: browser.selectedItems) { versionFile = $0 }
@@ -142,6 +112,44 @@ struct FileBrowserView: View {
         .onDisappear { clearPreview() }
         .onChange(of: transfers.jobs.filter { $0.direction.isUpload && $0.phase == .completed }.count) {
             Task { await browser.reload() }
+        }
+    }
+
+    @ToolbarContentBuilder private var browserToolbar: some ToolbarContent {
+        ToolbarItemGroup {
+            if !browser.recycleBin {
+                Button("上传", systemImage: "arrow.up.doc", action: chooseUploads)
+                    .disabled(browser.busy || !browser.root.canWrite)
+                Button("下载", systemImage: "arrow.down.doc") { chooseDownloads(browser.selectedItems) }
+                    .disabled(browser.busy || browser.selectedItems.isEmpty)
+                Button {
+                    naming = .create
+                } label: {
+                    Label("新建文件夹", systemImage: "folder.badge.plus")
+                }
+                .disabled(browser.busy || !browser.root.canWrite)
+                Button("协作者", systemImage: "person.2") { collaboratorsFile = browser.selectedItems.first }
+                    .disabled(browser.busy || browser.selectedItems.count != 1 || browser.selectedItems.first?.workspaceID != nil)
+                Button("分享", systemImage: "link") { sharingFile = browser.selectedItems.first }
+                    .disabled(browser.busy || browser.selectedItems.count != 1 || browser.selectedItems.first?.workspaceID != nil)
+            } else {
+                Button("恢复", systemImage: "arrow.uturn.backward") {
+                    Task { await browser.restoreSelected() }
+                }
+                .disabled(browser.busy || browser.selectedItems.count != 1)
+            }
+            Button {
+                Task { await browser.reload() }
+            } label: {
+                Label("刷新文件", systemImage: "arrow.clockwise")
+            }
+            .disabled(browser.busy)
+            Button {
+                showingInspector.toggle()
+            } label: {
+                Label("检查器", systemImage: "sidebar.right")
+            }
+            .disabled(browser.busy)
         }
     }
 

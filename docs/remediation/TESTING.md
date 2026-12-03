@@ -755,3 +755,6 @@ python3 scripts/test-macos-backend.py --go-tags integration,legacyupgrade,timeex
 `python3 scripts/test-macos-backend.py --filter '^TestSearch|^TestMediaSearch|^TestMacOSClientSearchPages$'` 使用新的私有 MySQL/Redis，执行真实 TLS 10001 行完整游标遍历/EXPLAIN、当前授权与锚点变化、认证池等待期限，以及独立 Swift Core 的127张JPEG/55个动态候选分页。动态候选是模拟MOV字节，不据此声明播放。Go上传/当前权限/真实缩略图由实际后端完成，URLProtocol只用于畸形契约/降级/有界历史状态测试。
 
 默认原生脚本已将 `TestMacOSClientSearchPages` 加入原有11项验收，因此两平台原生CI也会执行。普通Go全量仍为 `--filter '^Test'`；GUI明确保留待测，不以harness编译代替。旧分页过10000结果或offset返回413，新协商过滤时间必须带时区；完整兼容差异见[搜索协议](SEARCH-PAGES.md)。
+
+
+2026-12-03（UTC）：[目录复制执行与分页 GUI](COPY-EXECUTION.md)复用锁定树和每批256项命名空间锁，274节点实际SQL由1406降至587、子项读取281降至8；完整race回归407通过/3既有跳过（603.175s）。首轮10分钟总超时和一次SwiftUI编译失败均保留；macOS外层容量对齐15分钟，业务期限/断言不变。用户解锁后的最终GUI验证逐字筛选持续聚焦、旧选择清理、100→132增量加载和照片50/50/27、候选50/5；后者合成MOV不证明播放。Universal Release/严格签名/实际归档及七类拒绝通过，私有服务正常关闭。父提交f99de4d全部12项PR原始日志和两条push工作流成功，新提交CI另核对。FILE-009剩余扫描/索引和逐节点成本、其他G10及全部G11继续，延后Review未读、PR未合并。

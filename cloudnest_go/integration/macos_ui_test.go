@@ -263,6 +263,9 @@ func TestMacOSNativeUIFixture(t *testing.T) {
 		manifest["photo_peer_username"], manifest["photo_peer_id"] = peer.Username, peer.ID
 		manifest["photo_generator"] = media.Generator
 	}
+	if os.Getenv("CLOUDNEST_NATIVE_UI_SEARCH_PAGES") == "1" {
+		seedNativeUISearchPages(t, f, manifest)
+	}
 	if os.Getenv("CLOUDNEST_NATIVE_UI_SETTINGS") == "1" {
 		var peer model.User
 		if err := f.db.First(&peer, f.bobID).Error; err != nil {

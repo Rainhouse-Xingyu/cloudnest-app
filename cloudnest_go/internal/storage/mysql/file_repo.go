@@ -430,7 +430,13 @@ func (r *FileRepo) CopyFiles(ctx context.Context, uid int64, fileIDs []int64, ta
 		if err != nil {
 			return err
 		}
-		traversal := copyTraversal{remaining: 10000, path: map[int64]bool{}}
+		traversal := copyTraversal{remaining: maxFileTreeNodes, path: map[int64]bool{}, children: make(map[int64][]model.File)}
+		// lockFileTree has already re-read the complete closure under namespace
+		// and row locks. Its parent groups retain ascending child ID order. Do
+		// not query every folder again while cloning that same protected tree.
+		for _, node := range nodes {
+			traversal.children[node.File.ParentID] = append(traversal.children[node.File.ParentID], node.File)
+		}
 		for _, id := range uniqueInt64ForFileRepo(fileIDs) {
 			if id <= 0 {
 				return contract.ErrInvalidInput
@@ -1253,6 +1259,7 @@ func isDescendantFolderForFileRepo(ctx context.Context, db *gorm.DB, candidateID
 type copyTraversal struct {
 	remaining int
 	path      map[int64]bool
+	children  map[int64][]model.File
 }
 
 func copyNodeForFileRepo(tx *gorm.DB, newOwnerID int64, src model.File, targetParentID int64, dest model.Workspace, traversal *copyTraversal) (int64, error) {
@@ -1307,11 +1314,7 @@ func copyNodeForFileRepo(tx *gorm.DB, newOwnerID int64, src model.File, targetPa
 		}
 	}
 	if src.IsFolder == 1 {
-		var children []model.File
-		if err := tx.Where("parent_id = ? AND is_deleted = 0", src.ID).Order("id ASC").Find(&children).Error; err != nil {
-			return 0, err
-		}
-		for _, child := range children {
+		for _, child := range traversal.children[src.ID] {
 			if _, err := copyNodeForFileRepo(tx, newOwnerID, child, newNode.ID, dest, traversal); err != nil {
 				return 0, err
 			}

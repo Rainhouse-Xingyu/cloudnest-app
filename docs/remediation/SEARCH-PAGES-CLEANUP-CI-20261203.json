@@ -1,0 +1,168 @@
+{
+  "verified_utc": "2026-12-03 10:02:38 UTC",
+  "commit": "f99de4df8400f82c37113040159ff7d6ca3f8d38",
+  "tree": "fcfbaa403261a235cbb50f47d4ca44499a0b7546",
+  "checkout_merge_commit": "0eca9b373912163dca78aa8afea80222c7f28c03",
+  "all_green": true,
+  "pr_raw_logs_verified": 12,
+  "backend_run": 47079170306,
+  "native_run": 47079170433,
+  "push_runs": [
+    {
+      "id": 47079157763,
+      "name": "macOS client verification",
+      "conclusion": "success"
+    },
+    {
+      "id": 47079157746,
+      "name": "Backend verification",
+      "conclusion": "success"
+    }
+  ],
+  "jobs": [
+    {
+      "id": 144158234269,
+      "name": "agent-keychain",
+      "conclusion": "success",
+      "raw_log_characters": 21008
+    },
+    {
+      "id": 144158234721,
+      "name": "model-schema-baseline",
+      "conclusion": "success",
+      "raw_log_characters": 97787
+    },
+    {
+      "id": 144158234735,
+      "name": "workspace-upgrade",
+      "conclusion": "success",
+      "raw_log_characters": 40733
+    },
+    {
+      "id": 144158234743,
+      "name": "pdf-native",
+      "conclusion": "success",
+      "raw_log_characters": 54998
+    },
+    {
+      "id": 144158234827,
+      "name": "Server and Agent release (ubuntu-latest)",
+      "conclusion": "success",
+      "raw_log_characters": 25892
+    },
+    {
+      "id": 144158234851,
+      "name": "Server and Agent release (macos-latest)",
+      "conclusion": "success",
+      "raw_log_characters": 28164
+    },
+    {
+      "id": 144158234888,
+      "name": "build-test",
+      "conclusion": "success",
+      "raw_log_characters": 1216488
+    },
+    {
+      "id": 144158234952,
+      "name": "agent-native",
+      "conclusion": "success",
+      "raw_log_characters": 36275
+    },
+    {
+      "id": 144158235052,
+      "name": "heif-native",
+      "conclusion": "success",
+      "raw_log_characters": 53461
+    },
+    {
+      "id": 144158235171,
+      "name": "vulnerabilities",
+      "conclusion": "success",
+      "raw_log_characters": 20318
+    },
+    {
+      "id": 144158232235,
+      "name": "macOS client (macos-26)",
+      "conclusion": "success",
+      "raw_log_characters": 675177
+    },
+    {
+      "id": 144158232934,
+      "name": "macOS client (xcode-27)",
+      "conclusion": "success",
+      "raw_log_characters": 673067
+    }
+  ],
+  "linux": {
+    "full": {
+      "passed": 391,
+      "skipped": 0,
+      "failed": 0,
+      "seconds": [
+        501.738
+      ]
+    },
+    "network": {
+      "passed": 2,
+      "skipped": 0,
+      "failed": 0,
+      "seconds": [
+        98.286
+      ]
+    },
+    "ai": {
+      "passed": 50,
+      "skipped": 0,
+      "failed": 0,
+      "seconds": [
+        97.934
+      ]
+    },
+    "last_three_seconds": [
+      0.006,
+      0.007,
+      0.007
+    ],
+    "exact_scale_ids_removed": 10001,
+    "prior_owner_count_restored": true,
+    "last_workspace_cleanup_passed": true
+  },
+  "native": {
+    "macos26_full_seconds": 199.551,
+    "macos26_non_utc_seconds": 17.671,
+    "macos26_search_seconds": 32.17,
+    "xcode27_full_seconds": 282.049,
+    "xcode27_non_utc_seconds": 23.383,
+    "xcode27_search_seconds": 31.03,
+    "release_harness_archive_seven_refusals": true
+  },
+  "release_artifacts": {
+    "linux": {
+      "id": 15706105678,
+      "bytes": 29203861
+    },
+    "mac": {
+      "id": 15706186899,
+      "bytes": 29916966
+    },
+    "release_guards": 7,
+    "monitor_guards": 4
+  },
+  "previous_failure": {
+    "commit": "b117be883942aef66d5fba13f4ba304b0e7d8343",
+    "job": 144141099443,
+    "seconds": 600.046,
+    "retained_in": "docs/remediation/SEARCH-PAGES-CI-20261203.json"
+  },
+  "capacity": {
+    "linux_suite_minutes": 15,
+    "backend_job_minutes": 25,
+    "request_deadlines_and_assertions_unchanged": true,
+    "local_full_still_under_original_10m": 573.715
+  },
+  "limits": [
+    "Current GUI acceptance pending user's visible desktop",
+    "Search PRIMARY/authorization scans remain nonconstant; copy overlay is separate baseline, not a deployed optimization",
+    "G10/G11 and deferred formal reviews remain pending; no PR merge or production migration"
+  ]
+}
