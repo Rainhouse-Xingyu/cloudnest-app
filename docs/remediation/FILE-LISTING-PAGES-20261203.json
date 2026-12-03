@@ -1,0 +1,194 @@
+{
+  "date": "2026-12-03",
+  "source_base": "fe61ac2ac5e73168b96d6dad6daa4ec20e94f8aa",
+  "source_dirty": true,
+  "platform": "darwin/arm64",
+  "hardware": "Apple M2 / 8 GiB",
+  "go": "go1.26.11",
+  "mysql": "8.4.13",
+  "race": true,
+  "source_pin_count": 619,
+  "source_fingerprints_unchanged": true,
+  "runs": {
+    "original_unbounded_failure": {
+      "log_sha256": "8a9a416c5e85f64d9800200da903c633b92630e61663592c06530862529233ce",
+      "passed_top_level": 0,
+      "failed_top_level": 1,
+      "skipped_top_level": [],
+      "package_seconds": []
+    },
+    "authentication_pool_failure": {
+      "log_sha256": "affb9b521be1d1a5e4a5de96afe0093a5183b9f23289e224c3ef6b491c3f28a9",
+      "passed_top_level": 0,
+      "failed_top_level": 1,
+      "skipped_top_level": [],
+      "package_seconds": []
+    },
+    "focused_backend": {
+      "log_sha256": "bcd278796bf5632234a4328254add02fb525f60ed4b8ee477b98b17da525ae77",
+      "passed_top_level": 6,
+      "failed_top_level": 0,
+      "skipped_top_level": [],
+      "package_seconds": [
+        11.964
+      ]
+    },
+    "full_integration": {
+      "log_sha256": "e9bb95688a3954391f98310a84060c69e8d60c7d1dfceb976bf6f6dd12b8aa16",
+      "passed_top_level": 387,
+      "failed_top_level": 0,
+      "skipped_top_level": [
+        "TestMacOSClientLiveAISearch",
+        "TestMacOSNativeLargeFile",
+        "TestMacOSNativeUIFixture"
+      ],
+      "package_seconds": [
+        528.786
+      ]
+    },
+    "unit_race": {
+      "log_sha256": "c8814eaf66d393ed3d9c47716f21bef530492b0c3039a452501ad368bbf8481e",
+      "passed_top_level": 0,
+      "failed_top_level": 0,
+      "skipped_top_level": [],
+      "package_seconds": []
+    },
+    "vet": {
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed_top_level": 0,
+      "failed_top_level": 0,
+      "skipped_top_level": [],
+      "package_seconds": []
+    },
+    "build": {
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed_top_level": 0,
+      "failed_top_level": 0,
+      "skipped_top_level": [],
+      "package_seconds": []
+    },
+    "swift_first_compile_failure": {
+      "log_sha256": "580957440784710348a8582207417fc5c0c50f2bb2a9b21e13f0816316825599",
+      "passed_top_level": 0,
+      "failed_top_level": 0,
+      "skipped_top_level": [],
+      "package_seconds": []
+    },
+    "swift_full": {
+      "log_sha256": "81fa530608e94ac937a187493f77327d3a0b23bfbdb7e97e9f0927e49116148c",
+      "passed_top_level": 0,
+      "failed_top_level": 0,
+      "skipped_top_level": [],
+      "package_seconds": []
+    },
+    "swift_real_backend_focused": {
+      "log_sha256": "bff07e500693e713824811ebffdd213c408db59c4c606e09aacfaf84c32152c6",
+      "passed_top_level": 1,
+      "failed_top_level": 0,
+      "skipped_top_level": [],
+      "package_seconds": [
+        12.001
+      ]
+    },
+    "native_harness_build": {
+      "log_sha256": "d83a7fdae6e93da849e356d25e4ca6c53c00833603baa454e4f0167a96650d74",
+      "passed_top_level": 0,
+      "failed_top_level": 0,
+      "skipped_top_level": [],
+      "package_seconds": []
+    },
+    "universal_release": {
+      "log_sha256": "3d35eb241f6ca79a59e26510b51a1efdcaf7ad0fb654894c73fcc2d37b2c343f",
+      "passed_top_level": 0,
+      "failed_top_level": 0,
+      "skipped_top_level": [],
+      "package_seconds": []
+    },
+    "archive_roundtrip_and_seven_refusals": {
+      "log_sha256": "f09a1be0b88c1342e8d214aa4667145109e7b74c29327f89721b04fbd4cab186",
+      "passed_top_level": 0,
+      "failed_top_level": 0,
+      "skipped_top_level": [],
+      "package_seconds": []
+    },
+    "gui_bad_directory_prefix_failure": {
+      "log_sha256": "252f5790f9db22d09c4357ff9b39ed13072626728f2966c004399c47eefbda06",
+      "passed_top_level": 0,
+      "failed_top_level": 1,
+      "skipped_top_level": [],
+      "package_seconds": []
+    },
+    "gui_fixture_final": {
+      "log_sha256": "b103c48d916252ae4b5702b7b1e06893d5c4a2c05a77a6c1b791691fc6bd39cd",
+      "passed_top_level": 1,
+      "failed_top_level": 0,
+      "skipped_top_level": [],
+      "package_seconds": [
+        430.528
+      ]
+    }
+  },
+  "original_failure": {
+    "actual_items": 26,
+    "expected_maximum": 7,
+    "pagination_missing": true
+  },
+  "pool_failure": {
+    "client_elapsed_seconds": 6.502964625,
+    "error": "context deadline exceeded",
+    "exclusive_sql_connection_held": true
+  },
+  "swift_full": {
+    "registered": 118,
+    "executed": 89,
+    "skipped_opt_in": 29,
+    "seconds": 0.12
+  },
+  "real_native": {
+    "folders_created_via_api": 127,
+    "first_page": 100,
+    "remaining_page": 27,
+    "focused_seconds": 0.69,
+    "full_suite_case_seconds": 0.669,
+    "included_in_default_macos_client_session": true,
+    "restricted_write_case_skipped": true,
+    "keychain": "memory-only pagination vault"
+  },
+  "gui": {
+    "status": "not-accepted",
+    "errors": [
+      "cgWindowNotFound",
+      "cgWindowNotFound"
+    ],
+    "user_response": "Cannot currently keep desktop visible",
+    "initial_fixture_failure": "directory prefix rejected before fixture setup",
+    "final_fixture_shutdown": "normal, using private stop marker",
+    "application": "compiled shipping App/Core with isolated TLS/memory-vault harness; no successful window observation",
+    "formal_gui_acceptance_pending": true
+  },
+  "ci": "Pending exact new commit; parent fe61ac2 all12 PR jobs/raw logs and both push workflows verified success in separate receipt",
+  "limits": [
+    "Keyset insertion ceiling is not an immutable cross-request metadata snapshot",
+    "SQL ACL/filter/sort can scan metadata; no EXPLAIN or query complexity claim",
+    "Loaded native rows accumulate as user loads more pages",
+    "Legacy listing above10000 now413; below retains original wire shape",
+    "New DB name collation differs from legacy native natural sort",
+    "10001-directory resource fixture is synthetic metadata, not uploads",
+    "Search OFFSET/copy executor/aggregate IO remain open",
+    "Initial MySQL errmsg.sys warning retained; no warning-free claim",
+    "No model changes or downloads; no production changes; deferred reviews unread; no merges"
+  ],
+  "network": {
+    "status": "passed",
+    "package_seconds": 103.842,
+    "top_level_passed": 2,
+    "log_sha256": "0dc81f70ead3bb3350977c27ef816c0a7955d949ba7efcc751846ee545a5fdaf",
+    "healthy_download_seconds": 32.61,
+    "healthy_response_bytes": 33000,
+    "protocols": [
+      "HTTP/1.1",
+      "HTTP/2"
+    ],
+    "source_pins_unchanged": true
+  }
+}

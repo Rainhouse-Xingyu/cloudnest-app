@@ -118,6 +118,12 @@ final class SessionState {
         }
     }
 
+    func listFilePage(_ query: FileListingQuery, cursor: String? = nil) async throws -> FileListingPage {
+        try await withSession { origin, token in
+            try await api.filePage(origin, token: token, query: query, cursor: cursor)
+        }
+    }
+
     func createFolder(name: String, parentID: Int64) async throws {
         try await withSession { origin, token in
             _ = try await api.createFolder(origin, token: token, name: name, parentID: parentID)

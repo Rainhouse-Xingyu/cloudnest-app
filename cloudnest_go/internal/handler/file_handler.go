@@ -18,6 +18,7 @@ import (
 
 	"cloudenest_go/internal/blob"
 	"cloudenest_go/internal/config"
+	"cloudenest_go/internal/filepage"
 	"cloudenest_go/internal/middleware"
 	"cloudenest_go/internal/service"
 	"cloudenest_go/internal/service/contract"
@@ -109,6 +110,9 @@ const (
 )
 
 func (h *FileHandler) List(c *gin.Context) {
+	if h.tryFilePage(c, false) {
+		return
+	}
 	uid := c.GetInt64(middleware.ContextUserIDKey)
 	parentID, err := parseInt64WithDefault(c.Query("parent_id"), 0)
 	if err != nil || parentID < 0 {
@@ -118,6 +122,10 @@ func (h *FileHandler) List(c *gin.Context) {
 
 	rows, err := h.Svc.ListFiles(c.Request.Context(), uid, parentID)
 	if err != nil {
+		if errors.Is(err, filepage.ErrRequiresPagination) || c.Request.Context().Err() != nil {
+			writeFilePageError(c, err)
+			return
+		}
 		if errors.Is(err, service.ErrFilePermissionDenied) {
 			c.JSON(http.StatusForbidden, gin.H{"error": "permission denied"})
 			return
@@ -1187,10 +1195,17 @@ func (h *FileHandler) Copy(c *gin.Context) {
 
 // RecycleBin 列出当前用户回收站中的文件和文件夹。
 func (h *FileHandler) RecycleBin(c *gin.Context) {
+	if h.tryFilePage(c, true) {
+		return
+	}
 	uid := c.GetInt64(middleware.ContextUserIDKey)
 
 	rows, err := h.Svc.ListRecycleBin(c.Request.Context(), uid)
 	if err != nil {
+		if errors.Is(err, filepage.ErrRequiresPagination) || c.Request.Context().Err() != nil {
+			writeFilePageError(c, err)
+			return
+		}
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "db error"})
 		return
 	}

@@ -3,6 +3,7 @@ package contract
 import (
 	"context"
 
+	"cloudenest_go/internal/filepage"
 	"cloudenest_go/model"
 )
 
@@ -80,6 +81,7 @@ type FileRepository interface {
 	AdmitShareDownload(ctx context.Context, share model.Share, file model.File) error
 	CollectBatchDownloadEntries(ctx context.Context, uid int64, fileIDs []int64) ([]BatchDownloadEntry, error)
 	ListFiles(ctx context.Context, uid int64, parentID int64) ([]model.File, error)
+	ListFilePage(context.Context, int64, filepage.Query, filepage.Checkpoint) (filepage.Result, error)
 	ListRecycleBin(ctx context.Context, uid int64) ([]model.File, error)
 	CanAccessFile(ctx context.Context, userID int64, fileID int64, requireWrite bool) (bool, error)
 	GetActiveFileByID(ctx context.Context, fileID int64) (model.File, error)

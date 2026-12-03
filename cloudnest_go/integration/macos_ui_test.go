@@ -217,6 +217,11 @@ func TestMacOSNativeUIFixture(t *testing.T) {
 	id := fixturePendingUpload(t, f, f.alice, "Preview.txt", []byte("CloudNest native preview acceptance.\nThis copy came from the real Go backend.\n"))
 	seed := completedBlob(t, f, completeUploadRecorder(f, f.alice, id))
 	fixtureFolder(t, f, f.alice, "Fixture folder", 0)
+	if os.Getenv("CLOUDNEST_NATIVE_UI_FILE_PAGES") == "1" {
+		for index := 126; index >= 0; index-- {
+			fixtureFolder(t, f, f.alice, fmt.Sprintf("Page-%03d", index), 0)
+		}
+	}
 	versioned := fixtureNativeVersionHistory(t, f, "Version history.txt", []byte("Original native version.\n"), []byte("Replacement native version.\n"))
 	if os.Getenv("CLOUDNEST_NATIVE_UI_VERSION_PAGES") == "1" {
 		for base := 2; base < 56; base++ {

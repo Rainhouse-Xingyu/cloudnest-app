@@ -137,7 +137,7 @@ func NewContainer(cfg config.Config, db *gorm.DB, rdb *redis.Client) *Container 
 // NewRouter 统一构建路由与中间件。
 func (c *Container) NewRouter() *gin.Engine {
 	r := gin.New()
-	r.Use(accessRoute, gin.LoggerWithConfig(gin.LoggerConfig{SkipQueryString: true, Formatter: accessLog}), middleware.RecoverHTTP())
+	r.Use(accessRoute, gin.LoggerWithConfig(gin.LoggerConfig{SkipQueryString: true, Formatter: accessLog}), middleware.RecoverHTTP(), fileListingBudget)
 	// Write the existing default 404 within the middleware chain so its bytes
 	// are counted before the access record, rather than after the logger returns.
 	r.NoRoute(func(ctx *gin.Context) {

@@ -86,6 +86,20 @@ struct FileBrowserView: View {
                                            systemImage: browser.recycleBin ? "trash" : "folder")
                 }
             }
+            if browser.loaded {
+                HStack {
+                    Text("已加载 \(browser.visibleItems.count) 项").foregroundStyle(.secondary)
+                    Spacer()
+                    if browser.busy { ProgressView().controlSize(.small) }
+                    if browser.hasMore {
+                        Button("加载更多") { Task { await browser.loadMore() } }
+                            .disabled(browser.busy)
+                    }
+                }
+                .font(.caption)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 6)
+            }
             if let id = previewRequest, let job = transfers.records[id], job.phase != .completed {
                 HStack {
                     if job.phase.isActive { ProgressView().controlSize(.small) }
@@ -117,8 +131,9 @@ struct FileBrowserView: View {
         .navigationTitle(browser.title)
         .searchable(text: $browser.filter, prompt: "筛选当前文件夹")
         .onChange(of: browser.filter) {
-            browser.selection.formIntersection(Set(browser.visibleItems.map(\.id)))
+            browser.queryDidChange()
         }
+        .onChange(of: browser.sortOrder) { browser.queryDidChange() }
         .toolbar {
             ToolbarItemGroup {
                 if !browser.recycleBin {
@@ -190,7 +205,14 @@ struct FileBrowserView: View {
         .confirmationDialog("将选中的 \(browser.selectedItems.count) 个项目移入回收站？", isPresented: $confirmingTrash) {
             Button("移入回收站", role: .destructive) { Task { await browser.trashSelected() } }
         }
-        .task { await browser.reload() }
+        .task(id: browser.query) {
+            if !browser.filter.isEmpty {
+                do { try await Task.sleep(for: .milliseconds(200)) }
+                catch { return }
+            }
+            await browser.reloadForQueryChange()
+        }
+        .onDisappear { browser.cancelListing() }
         .onChange(of: previewRequest.flatMap { transfers.records[$0]?.phase }) {
             guard let id = previewRequest, transfers.records[id]?.phase == .completed else { return }
             let generation = previewGeneration

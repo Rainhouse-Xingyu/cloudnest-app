@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"cloudenest_go/internal/blob"
+	"cloudenest_go/internal/filepage"
 	"cloudenest_go/internal/indexqueue"
 	"cloudenest_go/internal/quota"
 	"cloudenest_go/internal/service/contract"
@@ -107,7 +108,10 @@ func (r *FileRepo) ListFiles(ctx context.Context, uid int64, parentID int64) ([]
 	if parentID == 0 {
 		q = q.Where("NOT EXISTS (SELECT 1 FROM workspace w WHERE w.root_file_id=f.id)")
 	}
-	err := fileAccessScope(q, "f", uid, false).Order("f.is_folder DESC, f.filename ASC").Find(&rows).Error
+	err := fileAccessScope(q, "f", uid, false).Order("f.is_folder DESC, f.filename ASC").Limit(filepage.LegacyLimit + 1).Find(&rows).Error
+	if err == nil && len(rows) > filepage.LegacyLimit {
+		return nil, filepage.ErrRequiresPagination
+	}
 	return rows, err
 }
 
@@ -115,8 +119,11 @@ func (r *FileRepo) ListRecycleBin(ctx context.Context, uid int64) ([]model.File,
 	var rows []model.File
 	q := r.db.WithContext(ctx).Table("file f").Select("f.*").Where("f.is_deleted=1").
 		Where("f.user_id=? OR EXISTS (SELECT 1 FROM workspace w WHERE w.id=f.workspace_id AND w.root_file_id IS NOT NULL)", uid)
-	if err := fileAccessScope(q, "f", uid, true).Order("f.update_time DESC").Find(&rows).Error; err != nil {
+	if err := fileAccessScope(q, "f", uid, true).Order("f.update_time DESC").Limit(filepage.LegacyLimit + 1).Find(&rows).Error; err != nil {
 		return nil, err
+	}
+	if len(rows) > filepage.LegacyLimit {
+		return nil, filepage.ErrRequiresPagination
 	}
 	return rows, nil
 }
