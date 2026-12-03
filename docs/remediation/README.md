@@ -1,5 +1,9 @@
 # CloudNest 整改工作台
 
+父提交2b7423b的12项PR原始日志及两条push工作流全部成功：Linux完整410项零跳过/失败634.180s，网络98.595s、AI50项123.651s；双平台原生/Release及全部专项通过，见[收据](VERIFICATION-IO-CI-20261203.json)。新增DMG按后续精确提交独立验收。
+
+2026-12-03（UTC）：[macOS安装镜像](MACOS-DMG.md)新增实际只读DMG校验、挂载App与私有Applications复制的完整清单/严格签名核对，五项拒绝/未挂载设备清理通过。首轮macOS27弃用警告污染plist失败已保留，stdout/stderr分离后真实复验通过。macOS26/27 CI接入同一实际镜像测试，新提交单独验收；没有启动正式入口、替换真实Applications、访问会话钥匙串或进行Apple公证。G10/G11继续，指定Review未读、PR未合并。
+
 2026-12-03（UTC）：数量配额提交 `c00f291` 的全部12项PR原始日志及两条push工作流核实成功，Linux完整406项零跳过/失败（620.999s）、网络2项98.829s、AI50项零跳过121.203s；双平台原生/Release/实际归档和专项恢复通过，见[收据](METADATA-QUOTAS-CI-20261203.json)。后续[共享校验I/O准入](VERIFICATION-IO.md)已先复现缺口，新增四项真实TLS回归及相关单元race通过；最终完整race回归422项通过/3项既有跳过（613.964s），629项范围输入一致；Go全单元race/tagged-vet/build及仓库检查通过，本机darwin/arm64实际发布包/CLI已通过，443项Go/模块/迁移选集匹配；新源码提交后单独核验CI，不以父提交CI代替。G10/G11继续，指定正式Review未读、PR未合并。
 
 2026-12-03：[搜索游标与原生照片分页](SEARCH-PAGES.md)补齐完整筛选范围/用途绑定、插入上界、锚点复核、旧协议明确上限及认证前期限；10001 行真实 TLS 和 127 张 JPEG/55 动态候选的 Core/Go 初轮通过，最终回归/新 CI 单独核对。扫描/索引成本与 GUI 仍开放。上一时间迁移提交 1f034b5 的全部12项 PR CI 原始日志及两条 push 工作流已核实成功（[收据](MYSQL-TIME-EXECUTION-CI-20261203.json)）。G10/G11 和延后 Review 约束保持。

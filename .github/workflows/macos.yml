@@ -8,6 +8,8 @@ on:
       - 'scripts/build-macos-native-ui.py'
       - 'scripts/package-macos-app.py'
       - 'scripts/test-macos-package.py'
+      - 'scripts/package-macos-dmg.py'
+      - 'scripts/test-macos-dmg.py'
       - 'cloudnest_go/**'
   push:
     branches: [cloudnest, 'codex/**']
@@ -18,6 +20,8 @@ on:
       - 'scripts/build-macos-native-ui.py'
       - 'scripts/package-macos-app.py'
       - 'scripts/test-macos-package.py'
+      - 'scripts/package-macos-dmg.py'
+      - 'scripts/test-macos-dmg.py'
       - 'cloudnest_go/**'
   workflow_dispatch:
 
@@ -68,6 +72,8 @@ jobs:
         run: python3 ../scripts/build-macos-native-ui.py
       - name: Package the verified app for native UI testing
         run: python3 ../scripts/test-macos-package.py "$RUNNER_TEMP/cloudnest/Build/Products/Release/CloudNest.app" "$RUNNER_TEMP/cloudnest-package"
+      - name: Verify a read-only installation image and private Applications copy
+        run: python3 ../scripts/test-macos-dmg.py "$RUNNER_TEMP/cloudnest/Build/Products/Release/CloudNest.app" "$RUNNER_TEMP/cloudnest-dmg"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: CloudNest-${{ matrix.runner }}-${{ github.sha }}
@@ -75,5 +81,8 @@ jobs:
             ${{ runner.temp }}/cloudnest-package/CloudNest.zip
             ${{ runner.temp }}/cloudnest-package/CloudNest-package.json
             ${{ runner.temp }}/cloudnest-package/CloudNest-package-tests.json
+            ${{ runner.temp }}/cloudnest-dmg/CloudNest.dmg
+            ${{ runner.temp }}/cloudnest-dmg/CloudNest-dmg.json
+            ${{ runner.temp }}/cloudnest-dmg/CloudNest-dmg-tests.json
           retention-days: 7
           if-no-files-found: error

@@ -1,5 +1,9 @@
 # 测试执行
 
+父提交2b7423b的12项PR原始日志及两条push工作流全部成功：Linux完整410项零跳过/失败634.180s，网络98.595s、AI50项123.651s；双平台原生/Release及全部专项通过，见[收据](VERIFICATION-IO-CI-20261203.json)。新增DMG按后续精确提交独立验收。
+
+2026-12-03（UTC）：[macOS安装镜像](MACOS-DMG.md)新增实际只读DMG校验、挂载App与私有Applications复制的完整清单/严格签名核对，五项拒绝/未挂载设备清理通过。首轮macOS27弃用警告污染plist失败已保留，stdout/stderr分离后真实复验通过。macOS26/27 CI接入同一实际镜像测试，新提交单独验收；没有启动正式入口、替换真实Applications、访问会话钥匙串或进行Apple公证。G10/G11继续，指定Review未读、PR未合并。
+
 2026-12-03（UTC）：数量配额提交 `c00f291` 的全部12项PR原始日志及两条push工作流核实成功，Linux完整406项零跳过/失败（620.999s）、网络2项98.829s、AI50项零跳过121.203s；双平台原生/Release/实际归档和专项恢复通过，见[收据](METADATA-QUOTAS-CI-20261203.json)。后续[共享校验I/O准入](VERIFICATION-IO.md)已先复现缺口，新增四项真实TLS回归及相关单元race通过；最终完整race回归422项通过/3项既有跳过（613.964s），629项范围输入一致；Go全单元race/tagged-vet/build及仓库检查通过，本机darwin/arm64实际发布包/CLI已通过，443项Go/模块/迁移选集匹配；新源码提交后单独核验CI，不以父提交CI代替。G10/G11继续，指定正式Review未读、PR未合并。
 
 2026-12-02 G10目录树：[同一真实273目录场景](BATCHED-TREE-READS.md)子项SELECT由546降为6，首轮跨进程0计数无效已分开保留。七项专项含缺失根/错误父子/10001节点拒绝、权限/循环/深度/并发通过；Go全单元race/vet/build及完整普通integration标签回归381项顶层通过、三项模型/GiB/人工GUI opt-in跳过，包495.894s，608项指纹相同。新CI独立核实，不关闭普通列表分页与搜索规模。

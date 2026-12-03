@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "base_head": "2b7423b1940f8f2ed4fb5b30e787e7bdb705d0d7",
+  "status": "local_passed_ci_pending",
+  "app_build": "/tmp/cloudnest-g10-metadata-release-20261203/Build/Products/Release/CloudNest.app",
+  "build_log": "/tmp/cloudnest-g10-metadata-final-release-20261203.log",
+  "app_core_diff_c00f291_to_base": "empty; does not infer build source from packaging checkout",
+  "proof": {
+    "fixed_round_trip": {
+      "receipt": {
+        "schema": 1,
+        "verified_utc": "2026-12-03T23:30:48.460168+00:00",
+        "packaging_checkout_commit": "2b7423b1940f8f2ed4fb5b30e787e7bdb705d0d7",
+        "packaging_checkout_dirty": true,
+        "build_provenance": "not inferred from packaging checkout; associate with build evidence",
+        "bundle_identifier": "org.cloudnest.macos",
+        "version": "0.1.0",
+        "build": "1",
+        "minimum_macos": "26.0",
+        "architectures": [
+          "arm64",
+          "x86_64"
+        ],
+        "executable_sha256": "149dc372c3d267f019c7f346420e07b797d7fd7d402442af39a68b34d0da6e47",
+        "bundle_manifest_sha256": "ff57c18ca77f4380957c91aa88231b7c207b65ce58dcfa90240e62efca62deba",
+        "image": "CloudNest.dmg",
+        "image_bytes": 7043322,
+        "image_sha256": "89d0ed0612767018b143c83b97fff80600e0541a02396c0d4fdfb24f08944d38",
+        "checks": {
+          "read_only_mount": true,
+          "mounted_and_copied_signature": "strict codesign passed",
+          "private_installation_copy_matches": true,
+          "architectures": [
+            "arm64",
+            "x86_64"
+          ],
+          "launch": "not performed; no session Keychain or application data accessed"
+        },
+        "distribution_signing_and_notarization": "not assessed",
+        "installation_scope": "copied from mounted image to a private temporary Applications directory; no real Applications replacement"
+      },
+      "tests": null
+    },
+    "final_five_guards": {
+      "receipt": {
+        "schema": 1,
+        "verified_utc": "2026-12-03T23:31:54.464180+00:00",
+        "packaging_checkout_commit": "2b7423b1940f8f2ed4fb5b30e787e7bdb705d0d7",
+        "packaging_checkout_dirty": true,
+        "build_provenance": "not inferred from packaging checkout; associate with build evidence",
+        "bundle_identifier": "org.cloudnest.macos",
+        "version": "0.1.0",
+        "build": "1",
+        "minimum_macos": "26.0",
+        "architectures": [
+          "arm64",
+          "x86_64"
+        ],
+        "executable_sha256": "149dc372c3d267f019c7f346420e07b797d7fd7d402442af39a68b34d0da6e47",
+        "bundle_manifest_sha256": "ff57c18ca77f4380957c91aa88231b7c207b65ce58dcfa90240e62efca62deba",
+        "image": "CloudNest.dmg",
+        "image_bytes": 7043311,
+        "image_sha256": "d05ec5a1e80178e80567f4c24db7fe0079acd3f366f00406bc335b0a5b13f87c",
+        "checks": {
+          "read_only_mount": true,
+          "mounted_and_copied_signature": "strict codesign passed",
+          "private_installation_copy_matches": true,
+          "architectures": [
+            "arm64",
+            "x86_64"
+          ],
+          "launch": "not performed; no session Keychain or application data accessed"
+        },
+        "distribution_signing_and_notarization": "not assessed",
+        "installation_scope": "copied from mounted image to a private temporary Applications directory; no real Applications replacement"
+      },
+      "tests": {
+        "real_readonly_mount_and_installation_copy": true,
+        "cases": [
+          {
+            "case": "existing-output-preserved",
+            "passed": true
+          },
+          {
+            "case": "inside-bundle",
+            "passed": true,
+            "output_created": false
+          },
+          {
+            "case": "symlink-app",
+            "passed": true,
+            "output_created": false
+          },
+          {
+            "case": "corrupt-image-rejected-before-mount",
+            "passed": true
+          },
+          {
+            "case": "attached-without-volume-device-detached",
+            "passed": true
+          }
+        ],
+        "original_bundle_unchanged": true,
+        "no_application_launch": true
+      }
+    }
+  },
+  "logs": {
+    "initial_failure": {
+      "path": "/tmp/cloudnest-g10-dmg-first-20261203.log",
+      "sha256": "d71d56618bb1752560074fbeb39386740db08e175034893c8950166375eccd61"
+    },
+    "stdout_diagnostic": {
+      "path": "/tmp/cloudnest-g10-dmg-attach-stdout-20261203.txt",
+      "sha256": "1ea0e5fea8075ac70ec41bfe7fac1d9a3ae52c178a60f0ec0785bd6581b7d105"
+    },
+    "stderr_diagnostic": {
+      "path": "/tmp/cloudnest-g10-dmg-attach-stderr-20261203.txt",
+      "sha256": "397cc021abd54dbd1c3b21133b76451ecfb23c1f78937dd2b27fbfcb841fcd7e"
+    },
+    "fixed": {
+      "path": "/tmp/cloudnest-g10-dmg-fixed-20261203.log",
+      "sha256": "a9791b6c436c484e40a3001f4e5e89849bde783f475ce34c0c0dbb7ded6dd556"
+    },
+    "final_guards": {
+      "path": "/tmp/cloudnest-g10-dmg-guards-20261203.log",
+      "sha256": "9b080fc55265b2b0b63080859b71d75f1b237f12c2d6b4fc1f862e825c89aa6a"
+    }
+  },
+  "python_sources": {
+    "scripts/package-macos-app.py": "977251919e8049707c8743002237dfa4a3f02954a79573e5630071424dfde672",
+    "scripts/package-macos-dmg.py": "494153c8752a0c99cf534858352f5237a60c275d0da0374dd21f6db23ad41e72",
+    "scripts/test-macos-dmg.py": "d1cba216e97e0be34d2413b1f8668249e7ef96902b5dcbb6d3c6d1efded5e316"
+  },
+  "checks": {
+    "real_tools": true,
+    "guard_cases": 5,
+    "repository_hygiene_exit": 0,
+    "python_ast": "passed",
+    "application_launch": false,
+    "actual_Applications_replacement": false,
+    "Keychain_access": false,
+    "notarization": "not assessed",
+    "security_policy_changed": false,
+    "exact_test_image_mounts_remaining": 0,
+    "workflow_yaml_and_trigger_artifact_contract": "passed with native Ruby YAML parser"
+  },
+  "ci": "new exact commit pending; prior 2b7423b CI tracked separately",
+  "workflow_sha256": "f00e48003228bfa6019cdb42f20152119189319231296bb269f61279a2a8bcdb"
+}

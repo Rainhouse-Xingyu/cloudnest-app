@@ -33,3 +33,6 @@ CI现在在macOS26和Xcode27上使用`scripts/test-macos-package.py`，对实际
 本批没有启动解包后的正式入口、安装到Applications或验证Gatekeeper。当前工程仍是ad-hoc本地/CI构建；[Apple公证流程](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution)需要分发签名和公证步骤，不能由codesign完整性检查替代。未上传Apple公证服务、改系统安全设置或访问个人钥匙串；安装/分发及其余G10/G11工作继续。
 
 90011dd十项CI与原始日志现已全部核实通过，包含macOS26与Xcode27的实际归档解包和七类拒绝、清单上传；[精确收据](MACOS-PACKAGING-CI-20261202.json)。后续Go服务端/Agent发布变更单独验证，不混用本批结果。
+
+
+后续补充[只读DMG与安装复制验收](MACOS-DMG.md)：真实镜像checksum/挂载、严格签名/双架构、私有Applications复制及五项守卫通过，包含未挂载设备清理。它不代表正式入口启动或Apple公证，新CI按实际提交另核对。原ZIP流程和七项检查保留。
