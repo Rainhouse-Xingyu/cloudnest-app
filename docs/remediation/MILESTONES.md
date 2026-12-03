@@ -109,3 +109,6 @@ G05 已使用固定历史提交编译出的真实旧服务端演练账本升级�
 
 
 2026-12-03 分页CI补记：43db2f9后端十项/Xcode27通过，但Xcode26.6两个架构的FileBrowserView.swift:103表达式类型检查超时，PR/push两次一致，后续harness/打包跳过；真实Core联调通过不替代Release。已拆分Table/分页栏/预览/错误视图表达式，保留原绑定与操作，精确新CI独立验收。见[失败票据](FILE-LISTING-PAGES-CI-20261203.json)；GUI按用户要求待桌面可用，继续不依赖屏幕的工作。
+
+
+2026-12-03（UTC）：[SQL错误日志](SQL-LOG-PRIVACY.md)已实际复现参数化仍通过驱动Message回显绑定值，改为固定JSON保留代码/耗时/行数；Go全单元race/vet/build/模块校验及388项完整回归通过（511.024s），622项指纹一致。d34bfa5的12项PR CI含Xcode26/27 Release/归档均通过，但同head push遥测测试把网络进度误当持久检查点而失败，原失败保留；[独立关口与明确持久等待](NATIVE-TELEMETRY-CHECKPOINT.md)修复后3轮专项及完整11项原生联调通过（158.866s），产品源码未因该测试修复改变。新CI独立核对；GUI按用户要求待桌面可用，G10/G11继续，延后Review未读、PR未合并。

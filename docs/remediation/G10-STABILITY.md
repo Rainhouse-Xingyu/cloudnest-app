@@ -4,6 +4,8 @@
 
 ## 最新核对
 
+[SQL诊断脱敏](SQL-LOG-PRIVACY.md)：参数化SQL仍因MySQL重复键Message回显绑定值而失败，实际子进程复现包4.773s；新固定JSON不格式化SQL/错误/ORM消息，保留代码/分类/行数/耗时。同一真实驱动及慢查询用例通过（包4.620s），store race2.621s及全Go单元/vet/build/模块校验通过；完整业务回归与新CI单独核对。其他应用日志/业务审计不据此被宣称全部治理完成。
+
 [文件列表分页](FILE-LISTING-PAGES.md)支持全授权目录筛选/排序、当前权限复查和有界游标，原生增量加载与查询取消已接入。真实127目录TLS/Core联调、四组协议状态和387项完整后端回归通过（528.786s），619项指纹一致；双架构Release/签名/harness及真实归档七类拒绝通过。GUI窗口两次cgWindowNotFound，用户目前不能保持桌面可见，已停止独立夹具；窗口点击验收待补，不以Core联调替代。精确新CI提交后核对。
 
 fe61ac2全部12项PR CI原始日志及两条push工作流已核实success（[收据](BATCHED-TREE-READS-CI-20261203.json)）：完整515.402s、网络98.442s、AI50项零跳过122.349s，双平台原生和两套Go发布通过。
@@ -86,3 +88,6 @@ ad85b7f十项CI已全部核实，完整后端387.605s、网络97.594s、AI50项�
 
 
 2026-12-03 分页CI补记：43db2f9后端十项/Xcode27通过，但Xcode26.6两个架构的FileBrowserView.swift:103表达式类型检查超时，PR/push两次一致，后续harness/打包跳过；真实Core联调通过不替代Release。已拆分Table/分页栏/预览/错误视图表达式，保留原绑定与操作，精确新CI独立验收。见[失败票据](FILE-LISTING-PAGES-CI-20261203.json)；GUI按用户要求待桌面可用，继续不依赖屏幕的工作。
+
+
+2026-12-03（UTC）：[SQL错误日志](SQL-LOG-PRIVACY.md)已实际复现参数化仍通过驱动Message回显绑定值，改为固定JSON保留代码/耗时/行数；Go全单元race/vet/build/模块校验及388项完整回归通过（511.024s），622项指纹一致。d34bfa5的12项PR CI含Xcode26/27 Release/归档均通过，但同head push遥测测试把网络进度误当持久检查点而失败，原失败保留；[独立关口与明确持久等待](NATIVE-TELEMETRY-CHECKPOINT.md)修复后3轮专项及完整11项原生联调通过（158.866s），产品源码未因该测试修复改变。新CI独立核对；GUI按用户要求待桌面可用，G10/G11继续，延后Review未读、PR未合并。

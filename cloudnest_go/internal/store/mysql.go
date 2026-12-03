@@ -3,7 +3,6 @@ package store
 import (
 	"errors"
 	"fmt"
-	"log"
 	"os"
 	"time"
 
@@ -14,7 +13,6 @@ import (
 	"golang.org/x/crypto/bcrypt"
 	"gorm.io/driver/mysql"
 	"gorm.io/gorm"
-	"gorm.io/gorm/logger"
 )
 
 // NewMySQL opens a connection only. Schema changes require the explicit migrate command.
@@ -24,10 +22,7 @@ func NewMySQL(cfg config.Config) (*gorm.DB, error) {
 		return nil, err
 	}
 	db, err := gorm.Open(mysql.Open(dsn), &gorm.Config{
-		Logger: logger.New(log.New(os.Stderr, "", log.LstdFlags), logger.Config{
-			SlowThreshold: time.Second, LogLevel: logger.Warn,
-			IgnoreRecordNotFoundError: true, ParameterizedQueries: true,
-		}),
+		Logger: newDatabaseLogger(os.Stderr),
 	})
 	if err != nil {
 		return nil, fmt.Errorf("connect mysql failed: %w", err)

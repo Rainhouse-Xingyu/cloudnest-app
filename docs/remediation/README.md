@@ -198,3 +198,6 @@ G09 [分享管理](MACOS-SHARES.md)已接入原生创建/限制/复制/撤销和
 
 
 2026-12-03（UTC）：[普通文件列表分页](FILE-LISTING-PAGES.md)已接入服务端全目录筛选/排序与原生增量加载，真实127个API目录TLS/Core联调和全量387项后端回归通过（528.786s），619项源码/运行时指纹相同。普通Swift118注册/89实际/29跳过、双架构Release/严格签名/harness和归档七类拒绝通过。GUI因cgWindowNotFound且用户目前不能保持桌面可见而待补，独立夹具已停止；新CI单独核对。搜索OFFSET/规模、其他G10及全部G11继续，延后Review未读、PR未合并。
+
+
+2026-12-03（UTC）：[SQL错误日志](SQL-LOG-PRIVACY.md)已实际复现参数化仍通过驱动Message回显绑定值，改为固定JSON保留代码/耗时/行数；Go全单元race/vet/build/模块校验及388项完整回归通过（511.024s），622项指纹一致。d34bfa5的12项PR CI含Xcode26/27 Release/归档均通过，但同head push遥测测试把网络进度误当持久检查点而失败，原失败保留；[独立关口与明确持久等待](NATIVE-TELEMETRY-CHECKPOINT.md)修复后3轮专项及完整11项原生联调通过（158.866s），产品源码未因该测试修复改变。新CI独立核对；GUI按用户要求待桌面可用，G10/G11继续，延后Review未读、PR未合并。
