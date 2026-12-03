@@ -1,0 +1,405 @@
+{
+  "date": "2026-12-03",
+  "head": "442b4e931952be1b10b233a5539716cbf7fbca0d",
+  "tree": "ea2532da95f3708f3baea2358f999f6868b11179",
+  "pr": 11,
+  "merge_commit": "354755db2bb28a2be9e937fb244934976ffee1b6",
+  "pr_jobs": [
+    {
+      "job_id": 144288605477,
+      "name": "agent-keychain",
+      "run_id": 47116447800,
+      "status": "completed",
+      "conclusion": "success",
+      "raw_log_fetched": true,
+      "raw_log_chars": 21080,
+      "checkout": "354755d Merge 442b4e931952be1b10b233a5539716cbf7fbca0d into dce05f218f263e57577a393442a88679b611b56b",
+      "job_url": "https://github.com/Rainhouse-Xingyu/cloudnest-app/actions/runs/47116447800/job/144288605477",
+      "evidence": [
+        "2026-12-03T13:34:26.8379670Z ok  \tcloudenest_go/internal/frpagent\t13.662s"
+      ]
+    },
+    {
+      "job_id": 144288605784,
+      "name": "workspace-upgrade",
+      "run_id": 47116447800,
+      "status": "completed",
+      "conclusion": "success",
+      "raw_log_fetched": true,
+      "raw_log_chars": 40660,
+      "checkout": "354755d Merge 442b4e931952be1b10b233a5539716cbf7fbca0d into dce05f218f263e57577a393442a88679b611b56b",
+      "job_url": "https://github.com/Rainhouse-Xingyu/cloudnest-app/actions/runs/47116447800/job/144288605784",
+      "evidence": [
+        "2026-12-03T13:33:47.8135088Z ok  \tcloudenest_go/integration\t28.514s",
+        "2026-12-03T13:34:31.4187350Z ok  \tcloudenest_go/integration\t13.888s",
+        "2026-12-03T13:34:50.2450136Z --- PASS: TestRecoveryDrillRotatesSessionsAndReenrollsAgents (3.45s)",
+        "2026-12-03T13:34:51.2489216Z ok  \tcloudenest_go/integration\t4.482s"
+      ]
+    },
+    {
+      "job_id": 144288605856,
+      "name": "Server and Agent release (macos-latest)",
+      "run_id": 47116447800,
+      "status": "completed",
+      "conclusion": "success",
+      "raw_log_fetched": true,
+      "raw_log_chars": 28156,
+      "checkout": "354755d Merge 442b4e931952be1b10b233a5539716cbf7fbca0d into dce05f218f263e57577a393442a88679b611b56b",
+      "job_url": "https://github.com/Rainhouse-Xingyu/cloudnest-app/actions/runs/47116447800/job/144288605856",
+      "evidence": [
+        "2026-12-03T13:31:31.4503870Z Ran 7 tests in 0.805s",
+        "2026-12-03T13:31:31.9124610Z Ran 4 tests in 0.013s"
+      ]
+    },
+    {
+      "job_id": 144288605901,
+      "name": "vulnerabilities",
+      "run_id": 47116447800,
+      "status": "completed",
+      "conclusion": "success",
+      "raw_log_fetched": true,
+      "raw_log_chars": 20404,
+      "checkout": "354755d Merge 442b4e931952be1b10b233a5539716cbf7fbca0d into dce05f218f263e57577a393442a88679b611b56b",
+      "job_url": "https://github.com/Rainhouse-Xingyu/cloudnest-app/actions/runs/47116447800/job/144288605901",
+      "evidence": [
+        "2026-12-03T13:31:01.1207948Z No vulnerabilities found.",
+        "2026-12-03T13:31:01.1208459Z Your code is affected by 0 vulnerabilities.",
+        "2026-12-03T13:31:01.1210020Z vulnerabilities in modules you require, but your code doesn't appear to call"
+      ]
+    },
+    {
+      "job_id": 144288606093,
+      "name": "agent-native",
+      "run_id": 47116447800,
+      "status": "completed",
+      "conclusion": "success",
+      "raw_log_fetched": true,
+      "raw_log_chars": 36272,
+      "checkout": "354755d Merge 442b4e931952be1b10b233a5539716cbf7fbca0d into dce05f218f263e57577a393442a88679b611b56b",
+      "job_url": "https://github.com/Rainhouse-Xingyu/cloudnest-app/actions/runs/47116447800/job/144288606093",
+      "evidence": [
+        "2026-12-03T13:31:16.3168832Z ok  \tcloudenest_go/internal/frpagent\t4.088s",
+        "2026-12-03T13:34:20.7672106Z --- PASS: TestAgentNativeCLIThreeTunnelsRestartAndReconnect (123.06s)",
+        "2026-12-03T13:35:20.3919804Z ok  \tcloudenest_go/integration\t182.713s",
+        "2026-12-03T13:36:36.4532407Z --- PASS: TestSystemdNativeCrashRecovery (61.17s)",
+        "2026-12-03T13:36:37.4598078Z ok  \tcloudenest_go/integration\t62.202s"
+      ]
+    },
+    {
+      "job_id": 144288606117,
+      "name": "Server and Agent release (ubuntu-latest)",
+      "run_id": 47116447800,
+      "status": "completed",
+      "conclusion": "success",
+      "raw_log_fetched": true,
+      "raw_log_chars": 25897,
+      "checkout": "354755d Merge 442b4e931952be1b10b233a5539716cbf7fbca0d into dce05f218f263e57577a393442a88679b611b56b",
+      "job_url": "https://github.com/Rainhouse-Xingyu/cloudnest-app/actions/runs/47116447800/job/144288606117",
+      "evidence": [
+        "2026-12-03T13:30:50.0199375Z Ran 7 tests in 0.392s",
+        "2026-12-03T13:30:50.1024659Z Ran 4 tests in 0.008s"
+      ]
+    },
+    {
+      "job_id": 144288606138,
+      "name": "heif-native",
+      "run_id": 47116447800,
+      "status": "completed",
+      "conclusion": "success",
+      "raw_log_fetched": true,
+      "raw_log_chars": 53380,
+      "checkout": "354755d Merge 442b4e931952be1b10b233a5539716cbf7fbca0d into dce05f218f263e57577a393442a88679b611b56b",
+      "job_url": "https://github.com/Rainhouse-Xingyu/cloudnest-app/actions/runs/47116447800/job/144288606138",
+      "evidence": []
+    },
+    {
+      "job_id": 144288606249,
+      "name": "build-test",
+      "run_id": 47116447800,
+      "status": "completed",
+      "conclusion": "success",
+      "raw_log_fetched": true,
+      "raw_log_chars": 1282784,
+      "checkout": "354755d Merge 442b4e931952be1b10b233a5539716cbf7fbca0d into dce05f218f263e57577a393442a88679b611b56b",
+      "job_url": "https://github.com/Rainhouse-Xingyu/cloudnest-app/actions/runs/47116447800/job/144288606249",
+      "evidence": [
+        "2026-12-03T13:32:33.3610846Z ok  \tcloudenest_go/internal/frpagent\t1.226s",
+        "2026-12-03T13:32:35.5347478Z ok  \tcloudenest_go/internal/pdfextract\t1.414s",
+        "2026-12-03T13:34:10.0591197Z --- PASS: TestCopyLockedSnapshotSerializesWithNewPrivateChild (0.56s)",
+        "2026-12-03T13:34:12.6946842Z     copy_execution_test.go:338: actual TLS copy rows=274, elapsed=258.584079ms, statements=587, child SELECTs=8, namespace INSERT/SELECT=2/2",
+        "2026-12-03T13:34:12.6967659Z --- PASS: TestWideFolderCopyPreservesTreeAndBoundsExecutionQueries (2.64s)",
+        "2026-12-03T13:34:13.1866991Z --- PASS: TestCopyConcurrentActorsAllocateUniqueTargetNames (0.49s)",
+        "2026-12-03T13:34:13.8803477Z --- PASS: TestCopyExecutionAuditFailureRollsBackAllMetadata (0.69s)",
+        "2026-12-03T13:34:55.4788685Z --- PASS: TestCopyTreeChecksDescendantsAndCycles (0.59s)",
+        "2026-12-03T13:35:01.7744311Z     file_search_pages_test.go:185: removed exactly 10001 private synthetic folder IDs; prior owner count=0 restored",
+        "2026-12-03T13:40:22.8211277Z ok  \tcloudenest_go/integration\t440.423s",
+        "2026-12-03T13:42:11.8704911Z ok  \tcloudenest_go/integration\t97.725s",
+        "2026-12-03T13:43:44.9043427Z ok  \tcloudenest_go/integration\t82.722s",
+        "2026-12-03T13:43:52.6287556Z ok  \tcloudenest_go/integration\t0.006s [no tests to run]",
+        "2026-12-03T13:43:55.3107399Z ok  \tcloudenest_go/integration\t0.006s",
+        "2026-12-03T13:43:57.9042186Z ok  \tcloudenest_go/integration\t0.007s [no tests to run]"
+      ]
+    },
+    {
+      "job_id": 144288606250,
+      "name": "model-schema-baseline",
+      "run_id": 47116447800,
+      "status": "completed",
+      "conclusion": "success",
+      "raw_log_fetched": true,
+      "raw_log_chars": 97796,
+      "checkout": "354755d Merge 442b4e931952be1b10b233a5539716cbf7fbca0d into dce05f218f263e57577a393442a88679b611b56b",
+      "job_url": "https://github.com/Rainhouse-Xingyu/cloudnest-app/actions/runs/47116447800/job/144288606250",
+      "evidence": [
+        "2026-12-03T13:32:42.7328166Z ok  \tcloudenest_go/integration\t28.207s",
+        "2026-12-03T13:33:40.8693921Z ok  \tcloudenest_go/integration\t41.259s",
+        "2026-12-03T13:33:59.9381005Z --- PASS: TestMySQLTimeExecutionBackupRestore (4.01s)",
+        "2026-12-03T13:34:00.9417187Z ok  \tcloudenest_go/integration\t5.033s",
+        "2026-12-03T13:34:13.7398938Z ok  \tcloudenest_go/integration\t1.909s",
+        "2026-12-03T13:34:28.2557502Z ok  \tcloudenest_go/integration\t3.731s",
+        "2026-12-03T13:35:59.8848806Z --- PASS: TestOriginalModelInitializerUpgrade (44.85s)",
+        "2026-12-03T13:36:00.8893452Z ok  \tcloudenest_go/integration\t45.880s"
+      ]
+    },
+    {
+      "job_id": 144288606389,
+      "name": "pdf-native",
+      "run_id": 47116447800,
+      "status": "completed",
+      "conclusion": "success",
+      "raw_log_fetched": true,
+      "raw_log_chars": 54858,
+      "checkout": "354755d Merge 442b4e931952be1b10b233a5539716cbf7fbca0d into dce05f218f263e57577a393442a88679b611b56b",
+      "job_url": "https://github.com/Rainhouse-Xingyu/cloudnest-app/actions/runs/47116447800/job/144288606389",
+      "evidence": [
+        "2026-12-03T13:31:26.0082617Z ok  \tcloudenest_go/internal/pdfextract\t8.086s",
+        "2026-12-03T13:31:28.1076648Z ok  \tcloudenest_go/internal/pdfextract\t1.454s"
+      ]
+    },
+    {
+      "job_id": 144288604822,
+      "name": "macOS client (macos-26)",
+      "run_id": 47116447690,
+      "status": "completed",
+      "conclusion": "success",
+      "raw_log_fetched": true,
+      "raw_log_chars": 674973,
+      "checkout": "354755d Merge 442b4e931952be1b10b233a5539716cbf7fbca0d into dce05f218f263e57577a393442a88679b611b56b",
+      "job_url": "https://github.com/Rainhouse-Xingyu/cloudnest-app/actions/runs/47116447690/job/144288604822",
+      "evidence": [
+        "2026-12-03T13:35:00.8588470Z --- PASS: TestMacOSClientSearchPages (17.61s)",
+        "2026-12-03T13:35:09.5500320Z ok  \tcloudenest_go/integration\t154.214s",
+        "2026-12-03T13:35:28.0202660Z ok  \tcloudenest_go/integration\t11.581s",
+        "2026-12-03T13:35:28.6100200Z \u001b[36;1mecho \"Built architectures: $architectures\"\u001b[0m",
+        "2026-12-03T13:36:46.2053280Z ** BUILD SUCCEEDED **",
+        "2026-12-03T13:36:47.2506920Z Built architectures: x86_64 arm64",
+        "2026-12-03T13:38:31.6821570Z Actual archive round trip and seven rejection cases passed"
+      ]
+    },
+    {
+      "job_id": 144288605592,
+      "name": "macOS client (xcode-27)",
+      "run_id": 47116447690,
+      "status": "completed",
+      "conclusion": "success",
+      "raw_log_fetched": true,
+      "raw_log_chars": 673166,
+      "checkout": "354755d Merge 442b4e931952be1b10b233a5539716cbf7fbca0d into dce05f218f263e57577a393442a88679b611b56b",
+      "job_url": "https://github.com/Rainhouse-Xingyu/cloudnest-app/actions/runs/47116447690/job/144288605592",
+      "evidence": [
+        "2026-12-03T13:38:29.1762840Z --- PASS: TestMacOSClientSearchPages (35.60s)",
+        "2026-12-03T13:38:46.5277290Z ok  \tcloudenest_go/integration\t256.054s",
+        "2026-12-03T13:39:23.4058500Z ok  \tcloudenest_go/integration\t24.999s",
+        "2026-12-03T13:39:24.9317160Z \u001b[36;1mecho \"Built architectures: $architectures\"\u001b[0m",
+        "2026-12-03T13:41:32.6554650Z ** BUILD SUCCEEDED **",
+        "2026-12-03T13:41:38.9683440Z Built architectures: x86_64 arm64",
+        "2026-12-03T13:44:04.3512780Z Actual archive round trip and seven rejection cases passed"
+      ]
+    }
+  ],
+  "push_status": "both workflows completed successfully",
+  "linux": {
+    "full": {
+      "top_level_passed": 395,
+      "top_level_skipped": 0,
+      "top_level_failed": 0,
+      "seconds": 440.423
+    },
+    "network": {
+      "top_level_passed": 2,
+      "seconds": 97.725
+    },
+    "ai": {
+      "top_level_passed": 50,
+      "top_level_skipped": 0,
+      "seconds": 82.722
+    },
+    "final_checks_seconds": [
+      0.006,
+      0.006,
+      0.007
+    ],
+    "copy_statements": 587,
+    "copy_child_selects": 8,
+    "copy_namespace_inserts": 2,
+    "copy_namespace_selects": 2,
+    "synthetic_metadata_cleanup_exact_ids": 10001
+  },
+  "native": {
+    "macos26": {
+      "full_seconds": 154.214,
+      "non_utc_seconds": 11.581,
+      "search_seconds": 17.61
+    },
+    "xcode27": {
+      "full_seconds": 256.054,
+      "non_utc_seconds": 24.999,
+      "search_seconds": 35.6
+    },
+    "both_release_universal_harness_archive": true,
+    "archive_negative_cases": 7
+  },
+  "vulnerability_scan": {
+    "called_symbols": 0,
+    "imported_packages": 0,
+    "uncalled_required_module_advisories": 3
+  },
+  "limits": [
+    "This receipt retains selected evidence from raw logs fetched via connector; it does not contain complete raw copies or hashes of the full logs.",
+    "CI harness compilation does not replace separate visible GUI acceptance.",
+    "CI model protocols/compilation do not assert real Ollama inference.",
+    "Original Goal, G10/G11, delayed formal reviews and unmerged PR constraints remain."
+  ],
+  "workflows": [
+    {
+      "event": "pull_request",
+      "id": 47116447800,
+      "name": "Backend verification",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/Rainhouse-Xingyu/cloudnest-app/actions/runs/47116447800"
+    },
+    {
+      "event": "pull_request",
+      "id": 47116447690,
+      "name": "macOS client verification",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/Rainhouse-Xingyu/cloudnest-app/actions/runs/47116447690"
+    },
+    {
+      "event": "push",
+      "id": 47116434560,
+      "name": "Backend verification",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/Rainhouse-Xingyu/cloudnest-app/actions/runs/47116434560"
+    },
+    {
+      "event": "push",
+      "id": 47116434510,
+      "name": "macOS client verification",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/Rainhouse-Xingyu/cloudnest-app/actions/runs/47116434510"
+    }
+  ],
+  "push_jobs": [
+    {
+      "run_id": 47116434560,
+      "job_id": 144288562577,
+      "name": "workspace-upgrade",
+      "status": "completed",
+      "conclusion": "success",
+      "raw_log_fetched": false
+    },
+    {
+      "run_id": 47116434560,
+      "job_id": 144288562960,
+      "name": "vulnerabilities",
+      "status": "completed",
+      "conclusion": "success",
+      "raw_log_fetched": false
+    },
+    {
+      "run_id": 47116434560,
+      "job_id": 144288562969,
+      "name": "build-test",
+      "status": "completed",
+      "conclusion": "success",
+      "raw_log_fetched": false
+    },
+    {
+      "run_id": 47116434560,
+      "job_id": 144288562975,
+      "name": "model-schema-baseline",
+      "status": "completed",
+      "conclusion": "success",
+      "raw_log_fetched": false
+    },
+    {
+      "run_id": 47116434560,
+      "job_id": 144288563053,
+      "name": "pdf-native",
+      "status": "completed",
+      "conclusion": "success",
+      "raw_log_fetched": false
+    },
+    {
+      "run_id": 47116434560,
+      "job_id": 144288563104,
+      "name": "agent-keychain",
+      "status": "completed",
+      "conclusion": "success",
+      "raw_log_fetched": false
+    },
+    {
+      "run_id": 47116434560,
+      "job_id": 144288563159,
+      "name": "agent-native",
+      "status": "completed",
+      "conclusion": "success",
+      "raw_log_fetched": false
+    },
+    {
+      "run_id": 47116434560,
+      "job_id": 144288563266,
+      "name": "Server and Agent release (ubuntu-latest)",
+      "status": "completed",
+      "conclusion": "success",
+      "raw_log_fetched": false
+    },
+    {
+      "run_id": 47116434560,
+      "job_id": 144288563281,
+      "name": "heif-native",
+      "status": "completed",
+      "conclusion": "success",
+      "raw_log_fetched": false
+    },
+    {
+      "run_id": 47116434560,
+      "job_id": 144288563304,
+      "name": "Server and Agent release (macos-latest)",
+      "status": "completed",
+      "conclusion": "success",
+      "raw_log_fetched": false
+    },
+    {
+      "run_id": 47116434510,
+      "job_id": 144288560549,
+      "name": "macOS client (macos-26)",
+      "status": "completed",
+      "conclusion": "success",
+      "raw_log_fetched": false
+    },
+    {
+      "run_id": 47116434510,
+      "job_id": 144288560784,
+      "name": "macOS client (xcode-27)",
+      "status": "completed",
+      "conclusion": "success",
+      "raw_log_fetched": true
+    }
+  ]
+}

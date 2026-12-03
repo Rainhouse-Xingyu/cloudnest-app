@@ -47,11 +47,12 @@ private final class SettingsProtocol: URLProtocol, @unchecked Sendable {
             respond(["message":"saved"]); return
         }
         if path == "/api/settings" {
-            #expect(URLComponents(url:request.url!,resolvingAgainstBaseURL:false)?.queryItems == [URLQueryItem(name:"scope",value:"system")])
+            #expect(URLComponents(url:request.url!,resolvingAgainstBaseURL:false)?.queryItems == [URLQueryItem(name:"scope",value:"system"),URLQueryItem(name:"metadata_quotas",value:"1")])
             if host == "clear.settings.test" && Self.counter.next() > 1 { respond([:],status:403); return }
-            let key = host == "unknown.settings.test" ? "private_key" : "share_default_expire_hours"
+            let quantity = host == "quantity.settings.test" || host == "unconfirmed.quantity.settings.test"
+            let key = host == "unknown.settings.test" ? "private_key" : quantity ? "storage_max_file_entries" : "share_default_expire_hours"
             let row = ["setting_key":key,"setting_value":"24"]
-            respond(["items":host == "duplicate.settings.test" ? [row,row] : [row],"conditional_writes":host != "legacy.settings.test"]); return
+            respond(["items":host == "duplicate.settings.test" ? [row,row] : [row],"conditional_writes":host != "legacy.settings.test", "metadata_quotas":host == "quantity.settings.test"]); return
         }
         var row: [String:Any] = ["enabled":false,"start":"","end":"","source":"global"]
         if host != "legacy.settings.test" {
@@ -81,6 +82,10 @@ struct SettingsTests {
         #expect(!SystemSettingKey.uploadRate.accepts("+64") && !SystemSettingKey.uploadRate.accepts(" 64"))
         #expect(SettingsContract.validTime("00:00") && SettingsContract.validTime("23:59"))
         #expect(!SettingsContract.validTime("24:00") && !SettingsContract.validTime("1:00") && !SettingsContract.validTime("１２:00"))
+        for (key, maximum) in [(SystemSettingKey.fileEntries, "1000000"), (.fileVersions, "10000000"), (.retainedUploadTasks, "1000000"), (.activeUploadTasks, "10000")] {
+            #expect(key.isMetadataQuantity && key.accepts("1") && key.accepts(maximum))
+            #expect(!key.accepts("0") && !key.accepts("10000001") && !key.accepts("+1"))
+        }
     }
 
     @Test func scopedSystemReadRejectsPrivateAndDuplicateRows() async throws {
@@ -91,6 +96,18 @@ struct SettingsTests {
             do { _ = try await api.systemSettings(ServerOrigin("https://"+host),token:"fixture"); Issue.record("Malformed settings accepted") }
             catch { #expect(error as? ServerError == .invalidResponse) }
         }
+    }
+
+    @Test func quantitySettingsRequireAnExplicitServerCapability() async throws {
+        let api = api()
+        let current = try await api.systemSettings(ServerOrigin("https://quantity.settings.test"), token: "fixture")
+        #expect(current.metadataQuotas && current.items.first?.key == .fileEntries)
+        let old = try await api.systemSettings(ServerOrigin("https://legacy.settings.test"), token: "fixture")
+        #expect(!old.metadataQuotas && !old.conditionalWrites)
+        do {
+            _ = try await api.systemSettings(ServerOrigin("https://unconfirmed.quantity.settings.test"), token: "fixture")
+            Issue.record("Unconfirmed quantity policy was accepted")
+        } catch { #expect(error as? ServerError == .invalidResponse) }
     }
 
     @Test func absentValuesRemainExplicitNullInConditionalWrites() async throws {

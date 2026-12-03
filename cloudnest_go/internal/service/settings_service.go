@@ -75,6 +75,10 @@ var allowedSystemSettingKeys = map[string]struct{}{
 	"recycle_retention_days":         {},
 	"storage_quota_bytes":            {},
 	"storage_default_quota_bytes":    {},
+	"storage_max_file_entries":       {},
+	"storage_max_file_versions":      {},
+	"upload_max_retained_tasks":      {},
+	"upload_max_active_tasks":        {},
 }
 
 // GetSettings only exposes public setting keys to ordinary users.
@@ -277,6 +281,9 @@ func validateSettingValue(key, value string) error {
 		return nil
 	}
 
+	if policy, ok := contract.MetadataQuantitySetting(key); ok {
+		return intInRange(1, policy.Maximum)
+	}
 	switch key {
 	case "upload_chunk_threshold_mb":
 		return intInRange(1, 10240)

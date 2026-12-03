@@ -77,7 +77,7 @@ func (h *CollaborationHandler) CreateWorkspace(c *gin.Context) {
 	ws := model.Workspace{Name: req.Name, OwnerID: uid}
 	err := h.Svc.CreateWorkspace(c.Request.Context(), &ws, uid, c.ClientIP())
 	if err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": "create workspace failed"})
+		writeFileMutationError(c, err, "create workspace failed")
 		return
 	}
 

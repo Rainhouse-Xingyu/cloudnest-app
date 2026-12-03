@@ -26,10 +26,27 @@ struct ServerOrigin: Equatable, Sendable {
     }
 }
 
+enum MetadataQuotaResource: String, Decodable, Equatable, Sendable {
+    case fileEntries = "file_entries"
+    case fileVersions = "file_versions"
+    case retainedUploadTasks = "retained_upload_tasks"
+    case activeUploadTasks = "active_upload_tasks"
+
+    var explanation: String {
+        switch self {
+        case .fileEntries: "文件和文件夹数量已达服务器上限，请联系管理员调整。回收站中的项目也计入数量。"
+        case .fileVersions: "保留的文件版本数量已达服务器上限，请联系管理员调整。恢复历史版本也会新增一条记录。"
+        case .retainedUploadTasks: "上传记录数量已达服务器上限，请联系管理员核对。完成或取消任务不会释放保留记录的名额。"
+        case .activeUploadTasks: "活动上传任务数量已达服务器上限，请取消不再需要的任务或联系管理员调整。暂停任务仍占用名额。"
+        }
+    }
+}
+
 enum ServerError: LocalizedError, Equatable {
     case invalidAddress, invalidResponse, signInRejected, unauthorized, forbidden, rateLimited, unavailable
     case invalidOperation, notFound, conflict, capacityExceeded, sessionChanged
     case reauthenticationRejected
+    case metadataQuota(MetadataQuotaResource)
 
     var errorDescription: String? {
         switch self {
@@ -45,6 +62,7 @@ enum ServerError: LocalizedError, Equatable {
         case .notFound: "项目已被移动或删除，请刷新目录。"
         case .conflict: "项目已发生变化或目标中已有同名项目，请刷新后重试。"
         case .capacityExceeded: "服务器存储空间或传输额度不足。"
+        case .metadataQuota(let resource): resource.explanation
         case .unavailable: "服务器暂时不可用，请检查连接后重试。"
         }
     }
@@ -171,6 +189,13 @@ struct ServerAPI: Sendable {
         let (bytes, response) = try await transport.bytes(for: req, delegate: delegate)
         defer { bytes.task.cancel() }
         guard let response = response as? HTTPURLResponse else { throw ServerError.invalidResponse }
+        // Error headers are sufficient: do not wait for a body on long-lived
+        // upload sessions merely to distinguish a quantity limit from bytes.
+        if response.statusCode == 507, successStatus != 507,
+           let raw = response.value(forHTTPHeaderField: "X-CloudNest-Quota-Resource"),
+           let resource = MetadataQuotaResource(rawValue: raw) {
+            throw ServerError.metadataQuota(resource)
+        }
         try validateStatus(response.statusCode, login: path == "api/auth/login", successStatus: successStatus)
         var data = Data()
         for try await byte in bytes {

@@ -46,6 +46,11 @@ func (h *SettingsHandler) GetSettings(c *gin.Context) {
 		c.JSON(http.StatusBadRequest, gin.H{"error": "unsupported settings scope"})
 		return
 	}
+	quantityValues, quantityPresent := c.Request.URL.Query()["metadata_quotas"]
+	if quantityPresent && (scope != "system" || len(quantityValues) != 1 || quantityValues[0] != "1") {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid metadata quota capability"})
+		return
+	}
 
 	c.Header("Cache-Control", "no-store")
 	rows, err := h.Svc.GetSettings(c.Request.Context(), isAdminBool && scope != "system")
@@ -55,7 +60,18 @@ func (h *SettingsHandler) GetSettings(c *gin.Context) {
 	}
 
 	if scope == "system" {
-		c.JSON(http.StatusOK, gin.H{"items": rows, "conditional_writes": true})
+		// Older native clients intentionally reject unknown public keys. New
+		// clients opt in; old servers ignore this query and remain readable.
+		if !quantityPresent {
+			visible := rows[:0]
+			for _, row := range rows {
+				if _, quantity := contract.MetadataQuantitySetting(row.SettingKey); !quantity {
+					visible = append(visible, row)
+				}
+			}
+			rows = visible
+		}
+		c.JSON(http.StatusOK, gin.H{"items": rows, "conditional_writes": true, "metadata_quotas": quantityPresent})
 		return
 	}
 	c.JSON(http.StatusOK, gin.H{"items": rows})

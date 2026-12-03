@@ -15,6 +15,14 @@ enum SystemSettingKey: String, CaseIterable, Identifiable, Sendable {
     case recycleDays = "recycle_retention_days"
     case quotaBytes = "storage_quota_bytes"
     case defaultQuotaBytes = "storage_default_quota_bytes"
+    case fileEntries = "storage_max_file_entries"
+    case fileVersions = "storage_max_file_versions"
+    case retainedUploadTasks = "upload_max_retained_tasks"
+    case activeUploadTasks = "upload_max_active_tasks"
+
+    var isMetadataQuantity: Bool {
+        [.fileEntries, .fileVersions, .retainedUploadTasks, .activeUploadTasks].contains(self)
+    }
 
     var id: String { rawValue }
     var title: String {
@@ -33,6 +41,10 @@ enum SystemSettingKey: String, CaseIterable, Identifiable, Sendable {
         case .recycleDays: "回收站保留天数"
         case .quotaBytes: "总存储配额（字节）"
         case .defaultQuotaBytes: "用户默认配额（字节）"
+        case .fileEntries: "每用户文件与目录条目上限"
+        case .fileVersions: "每用户保留版本条数上限"
+        case .retainedUploadTasks: "每用户保留上传记录上限"
+        case .activeUploadTasks: "每用户活动上传任务上限"
         }
     }
     var guidance: String {
@@ -46,6 +58,10 @@ enum SystemSettingKey: String, CaseIterable, Identifiable, Sendable {
         case .uploadConcurrency: "1–32"
         case .recycleDays: "1–3650 天；修改设置不会立即清理文件"
         case .quotaBytes, .defaultQuotaBytes: "1–4611686018427387904 字节；修改配额不会删除已有文件"
+        case .fileEntries: "1–1000000 项，默认 100000；包含回收站和空间根目录，不自动删除已有条目"
+        case .fileVersions: "1–10000000 条，默认 500000；包含当前版本和已保留历史，恢复旧版本也会新增记录"
+        case .retainedUploadTasks: "1–1000000 条，默认 100000；包含完成、取消、过期和初始化取消记录，达到上限须由管理员核对"
+        case .activeUploadTasks: "1–10000 项，默认 128；运行和暂停且未过期的任务均占名额，版本上传同时计入发起者和文件所有者"
         }
     }
     func accepts(_ value: String) -> Bool {
@@ -60,6 +76,9 @@ enum SystemSettingKey: String, CaseIterable, Identifiable, Sendable {
         case .uploadConcurrency: return (1...32).contains(n)
         case .recycleDays: return (1...3650).contains(n)
         case .quotaBytes, .defaultQuotaBytes: return (1...(1 << 62)).contains(n)
+        case .fileEntries, .retainedUploadTasks: return (1...1000000).contains(n)
+        case .fileVersions: return (1...10000000).contains(n)
+        case .activeUploadTasks: return (1...10000).contains(n)
         default: return false
         }
     }
@@ -74,6 +93,13 @@ struct SystemSetting: Identifiable, Equatable, Sendable {
 struct SystemSettingsSnapshot: Sendable {
     let items: [SystemSetting]
     let conditionalWrites: Bool
+    let metadataQuotas: Bool
+
+    init(items: [SystemSetting], conditionalWrites: Bool, metadataQuotas: Bool = false) {
+        self.items = items
+        self.conditionalWrites = conditionalWrites
+        self.metadataQuotas = metadataQuotas
+    }
 }
 
 struct UserRateWindow: Equatable, Sendable {
@@ -104,15 +130,16 @@ enum SettingsContract {
 extension ServerAPI {
     func systemSettings(_ origin: ServerOrigin, token: String) async throws -> SystemSettingsSnapshot {
         struct Row: Decodable { let setting_key: String; let setting_value: String }
-        struct Response: Decodable { let items: [Row]?; let conditional_writes: Bool? }
-        let result: Response = try await request(origin, "api/settings", token: token, query: [URLQueryItem(name: "scope", value: "system")], maximumBytes: 64 * 1024)
+        struct Response: Decodable { let items: [Row]?; let conditional_writes: Bool?; let metadata_quotas: Bool? }
+        let result: Response = try await request(origin, "api/settings", token: token, query: [URLQueryItem(name: "scope", value: "system"), URLQueryItem(name: "metadata_quotas", value: "1")], maximumBytes: 64 * 1024)
         let rows = result.items ?? []
         guard rows.count <= SystemSettingKey.allCases.count, Set(rows.map(\.setting_key)).count == rows.count else { throw ServerError.invalidResponse }
         let items = try rows.map { row in
             guard let key = SystemSettingKey(rawValue: row.setting_key), row.setting_value.utf8.count <= 128 else { throw ServerError.invalidResponse }
+            guard !key.isMetadataQuantity || result.metadata_quotas == true else { throw ServerError.invalidResponse }
             return SystemSetting(key: key, value: row.setting_value)
         }
-        return SystemSettingsSnapshot(items: items, conditionalWrites: result.conditional_writes == true)
+        return SystemSettingsSnapshot(items: items, conditionalWrites: result.conditional_writes == true, metadataQuotas: result.metadata_quotas == true)
     }
 
     func saveSystemSetting(_ origin: ServerOrigin, token: String, key: SystemSettingKey, value: String, original: String?) async throws {

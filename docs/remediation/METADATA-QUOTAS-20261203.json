@@ -1,0 +1,390 @@
+{
+  "date": "2026-12-03",
+  "source_base": "442b4e931952be1b10b233a5539716cbf7fbca0d",
+  "source_dirty": true,
+  "hardware": "Apple M2 / 8 GiB",
+  "platform": "darwin/arm64",
+  "go": "1.26.11",
+  "mysql": "8.4.13",
+  "race": true,
+  "runs": {
+    "baseline": {
+      "log_sha256": "114468f2a8fb60c9d6b7424c2aefaceed2c191a5c535e039687d962b36fc1b58",
+      "top_level_passed": 0,
+      "top_level_failed": [
+        "TestMetadataQuantityFoldersWorkspaceAndRecycle",
+        "TestMetadataQuantityEmptyUploadsAndPausedTasks"
+      ],
+      "top_level_skipped": [],
+      "package_seconds": []
+    },
+    "first_fix": {
+      "log_sha256": "68f65b5007ff600bba734e204203ded164bc30b7abb49615219c6423a35de106",
+      "top_level_passed": 2,
+      "top_level_failed": [],
+      "top_level_skipped": [],
+      "package_seconds": [
+        "4.930"
+      ]
+    },
+    "expanded": {
+      "log_sha256": "c3837cfed5ef06c5caec5ab9c6d5664cea1388a970dda3d24e5ea13373fba6b5",
+      "top_level_passed": 7,
+      "top_level_failed": [],
+      "top_level_skipped": [],
+      "package_seconds": [
+        "5.100"
+      ]
+    },
+    "first_final_focus": {
+      "log_sha256": "225c6a81ee7a4167f0bbd779743cc2d84a26297a3b8f029e4c7c4a1ed82ff904",
+      "top_level_passed": 12,
+      "top_level_failed": [
+        "TestMetadataQuantityConcurrentFolderWorkspaceAndEmptyPublication"
+      ],
+      "top_level_skipped": [],
+      "package_seconds": []
+    },
+    "verified_focus": {
+      "log_sha256": "9a2970cb5b438926e62e3bd10cd0aa3d5d3f25a15d92f8910123596845c39c99",
+      "top_level_passed": 13,
+      "top_level_failed": [],
+      "top_level_skipped": [],
+      "package_seconds": [
+        "11.923"
+      ]
+    },
+    "settings_swift": {
+      "log_sha256": "b08e5e22ee8ee4811fe1204b1429219dde86dacd6dda4bc6d7e4c25425d846ad",
+      "top_level_passed": 0,
+      "top_level_failed": [],
+      "top_level_skipped": [],
+      "package_seconds": []
+    },
+    "swift": {
+      "log_sha256": "8537660409ad26fe4ca4bafdb028b5f7c64e3ac397a66f57d7cb23bf60aaeabf",
+      "top_level_passed": 0,
+      "top_level_failed": [],
+      "top_level_skipped": [],
+      "package_seconds": []
+    },
+    "units": {
+      "log_sha256": "7fe0d870ef96aec196b5be4464761aa948fe040f3f9aba2b5a07d6597cef4f77",
+      "top_level_passed": 0,
+      "top_level_failed": [],
+      "top_level_skipped": [],
+      "package_seconds": [
+        "1.523",
+        "1.753",
+        "2.155",
+        "1.574",
+        "1.799",
+        "1.508",
+        "1.424"
+      ]
+    },
+    "vet": {
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "top_level_passed": 0,
+      "top_level_failed": [],
+      "top_level_skipped": [],
+      "package_seconds": []
+    },
+    "build": {
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "top_level_passed": 0,
+      "top_level_failed": [],
+      "top_level_skipped": [],
+      "package_seconds": []
+    },
+    "release": {
+      "log_sha256": "fb4fc59fc7d8383991580d27619e0f0e21b790e608ec1c158a6582edd3a4687e",
+      "top_level_passed": 0,
+      "top_level_failed": [],
+      "top_level_skipped": [],
+      "package_seconds": []
+    },
+    "package": {
+      "log_sha256": "f09a1be0b88c1342e8d214aa4667145109e7b74c29327f89721b04fbd4cab186",
+      "top_level_passed": 0,
+      "top_level_failed": [],
+      "top_level_skipped": [],
+      "package_seconds": []
+    },
+    "first_gui_fixture": {
+      "log_sha256": "1755806e65f1e7179c7ad8519aef2655e4b8d20478369633ca4ea5310a661b0c",
+      "top_level_passed": 1,
+      "top_level_failed": [],
+      "top_level_skipped": [],
+      "package_seconds": [
+        "355.246"
+      ]
+    },
+    "first_gui_build": {
+      "log_sha256": "480bbe1dd5d22abc801f3b6109ac1a86bbdcfae362d4a6cb13dffe185edcd1ea",
+      "top_level_passed": 0,
+      "top_level_failed": [],
+      "top_level_skipped": [],
+      "package_seconds": []
+    },
+    "first_full_failed": {
+      "log_sha256": "a31eb59a80227dff22f79a242903ff24f63461a59b57609ab7fa9e9b1fc09408",
+      "top_level_passed": 416,
+      "top_level_failed": [
+        "TestVersionUploadCancellationBeforeAllocationFencesLateInitializer"
+      ],
+      "top_level_skipped": [
+        "TestMacOSClientLiveAISearch",
+        "TestMacOSNativeLargeFile",
+        "TestMacOSNativeUIFixture"
+      ],
+      "package_seconds": [
+        "632.452"
+      ]
+    },
+    "cancel_fix_focus": {
+      "log_sha256": "dac42c130796f0ccc77d684bfe624818626df1df98275f5f0c8b6c3275061744",
+      "top_level_passed": 14,
+      "top_level_failed": [],
+      "top_level_skipped": [],
+      "package_seconds": [
+        "8.497"
+      ]
+    },
+    "quota_error_compile_failed": {
+      "log_sha256": "de469e0761fa7c3948f980155537180920469216dfd4fd77f908fac8b1f5c387",
+      "top_level_passed": 0,
+      "top_level_failed": [],
+      "top_level_skipped": [],
+      "package_seconds": []
+    },
+    "counter_full": {
+      "log_sha256": "c5a55ec46ea3fe046a1c6a156abaa86edd2d734e9fc86be67fa1f8572c683a43",
+      "top_level_passed": 418,
+      "top_level_failed": [],
+      "top_level_skipped": [
+        "TestMacOSClientLiveAISearch",
+        "TestMacOSNativeLargeFile",
+        "TestMacOSNativeUIFixture"
+      ],
+      "package_seconds": [
+        "611.782"
+      ]
+    },
+    "counter_swift": {
+      "log_sha256": "b98847bc23951fd4ea023d98d92a4b683d471dff3c79493ecc20a8cf135a532c",
+      "top_level_passed": 0,
+      "top_level_failed": [],
+      "top_level_skipped": [],
+      "package_seconds": []
+    },
+    "header_go_focus": {
+      "log_sha256": "16637b20c76b9bc3edac6983379e44bffb86e4c57519a9f2c62f57f79c8c103f",
+      "top_level_passed": 13,
+      "top_level_failed": [],
+      "top_level_skipped": [],
+      "package_seconds": [
+        "9.825"
+      ]
+    },
+    "header_swift_focus": {
+      "log_sha256": "c917146ccf9ff8bec3d32c161552951e9b2a6de7529e0f598e0976ecbe12a358",
+      "top_level_passed": 0,
+      "top_level_failed": [],
+      "top_level_skipped": [],
+      "package_seconds": []
+    },
+    "final_native": {
+      "log_sha256": "66ca57d437818ebb099053ba352737a69ad23db9dd84de32dab510b82820c452",
+      "top_level_passed": 12,
+      "top_level_failed": [],
+      "top_level_skipped": [],
+      "package_seconds": [
+        "192.095"
+      ],
+      "terminal_exit": 0
+    },
+    "final_swift": {
+      "log_sha256": "4837b1d17117e0a55bc08a3963244d7befad2e79f7bc82def42b2cefac243ae7",
+      "top_level_passed": 0,
+      "top_level_failed": [],
+      "top_level_skipped": [],
+      "package_seconds": [],
+      "terminal_exit": 0
+    },
+    "final_units": {
+      "log_sha256": "b3fadd0e8fca28a9fedb27bfd6d0bd4017dadb704cdfe778de1054e989d2ecb3",
+      "top_level_passed": 0,
+      "top_level_failed": [],
+      "top_level_skipped": [],
+      "package_seconds": [
+        "1.789",
+        "2.248"
+      ],
+      "terminal_exit": 0
+    },
+    "final_vet": {
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "top_level_passed": 0,
+      "top_level_failed": [],
+      "top_level_skipped": [],
+      "package_seconds": [],
+      "terminal_exit": 0
+    },
+    "final_build": {
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "top_level_passed": 0,
+      "top_level_failed": [],
+      "top_level_skipped": [],
+      "package_seconds": [],
+      "terminal_exit": 0
+    },
+    "final_release": {
+      "log_sha256": "2ab57b9ea6713991a42e5644a3ae414730c0f9f713a808a9cf223a2b5c195534",
+      "top_level_passed": 0,
+      "top_level_failed": [],
+      "top_level_skipped": [],
+      "package_seconds": [],
+      "terminal_exit": 0
+    },
+    "final_package": {
+      "log_sha256": "f09a1be0b88c1342e8d214aa4667145109e7b74c29327f89721b04fbd4cab186",
+      "top_level_passed": 0,
+      "top_level_failed": [],
+      "top_level_skipped": [],
+      "package_seconds": [],
+      "terminal_exit": 0
+    },
+    "final_gui_fixture": {
+      "log_sha256": "13d21867438dd8d8cdd08fe8e0f428a985761ab33162e52df4e9b4661f93e764",
+      "top_level_passed": 1,
+      "top_level_failed": [],
+      "top_level_skipped": [],
+      "package_seconds": [
+        "299.316"
+      ],
+      "terminal_exit": 0
+    },
+    "final_gui_build": {
+      "log_sha256": "d15bbdc637bef508c145320515f5e078a5e52524702b35364785111f1a9e6167",
+      "top_level_passed": 0,
+      "top_level_failed": [],
+      "top_level_skipped": [],
+      "package_seconds": [],
+      "terminal_exit": 0
+    },
+    "intermediate_gui_fixture_not_opened": {
+      "log_sha256": "b924554a72792ed4dfbaecc7c402079fcd81f7b9d2e10ff50fb464fdcff4ad4a",
+      "top_level_passed": 1,
+      "top_level_failed": [],
+      "top_level_skipped": [],
+      "package_seconds": [
+        "493.968"
+      ],
+      "terminal_exit": 0
+    }
+  },
+  "source_inputs": {
+    "baseline_count": 622,
+    "baseline_equal": true,
+    "first_fix_count": 624,
+    "first_fix_equal": true,
+    "expanded_and_verified_focus_count": 624,
+    "expanded_and_focus_equal": true,
+    "scope": "rg-visible Go Swift C headers SQL modules and two backend/network runners; not all compiler dependencies"
+  },
+  "first_gui": {
+    "quota_settings_read_and_confirm_save": true,
+    "file_entry_cap": 1,
+    "existing_entries_retained": 4,
+    "new_folder_rejected": true,
+    "displayed_error": "服务器存储空间或传输额度不足。",
+    "display_issue": "generic capacity text does not distinguish metadata quantity; correction pending",
+    "raised_cap": 100000,
+    "new_folder_after_raise": "Quantity accepted",
+    "entries_after_raise": 5,
+    "app_quit_normally": true,
+    "fixture_stop_terminal_exit": 0
+  },
+  "full_suite": "counter/locking implementation passed 418/3 skips,611.782s; subsequent response header and client presentation separately revalidated",
+  "final_quota_error_gui": {
+    "observed_via": "native CUA accessibility trees and screenshot",
+    "private_loopback_tls_fixture": true,
+    "quantity_settings_capability_and_four_options_visible": true,
+    "file_entry_cap": 1,
+    "existing_entries_retained": 4,
+    "new_folder_rejected": true,
+    "displayed_error": "文件和文件夹数量已达服务器上限，请联系管理员调整。回收站中的项目也计入数量。",
+    "raised_cap": 100000,
+    "new_folder_after_raise": "Final quantity accepted",
+    "entries_after_raise": 5,
+    "application_quit_normally": true,
+    "fixture_stop_terminal_exit": 0
+  },
+  "new_head_ci": "pending publication; parent 442b4e9 receipt separately committed with this batch",
+  "limits": [
+    "No production operations or historical data/model deletion",
+    "Audit/namespace and other metadata retention remain open",
+    "Count probes have bounded but nonconstant scan cost",
+    "File/version counts are checked at publication, not reserved at upload initialization",
+    "New cancellation tombstone can be refused at retained-task cap; no false cancellation receipt",
+    "Original Goal and G10/G11 remain active; delayed formal reviews unread"
+  ],
+  "settings_swift_counts": {
+    "registered": 8,
+    "actually_passed": 7,
+    "environment_opt_in_skipped": 1,
+    "seconds": 0.032
+  },
+  "first_full_source_inputs": {
+    "count": 624,
+    "equal": true
+  },
+  "cancel_fix_source_inputs": {
+    "count": 626,
+    "equal": true
+  },
+  "counter_full_source_inputs": {
+    "count": 626,
+    "equal": true,
+    "after_full_changed_files": [
+      "cloudnest_go/integration/metadata_quantity_test.go",
+      "cloudnest_go/internal/handler/file_handler.go",
+      "cloudnest_macos/Core/ServerAPI.swift",
+      "cloudnest_macos/Tests/MetadataQuotaErrorTests.swift"
+    ]
+  },
+  "header_swift_counts": {
+    "registered": 11,
+    "actually_passed": 10,
+    "environment_opt_in_skipped": 1,
+    "seconds": 0.035
+  },
+  "final_source_inputs": {
+    "count": 626,
+    "equal": true,
+    "scope": "rg-visible Go Swift C headers SQL modules and two backend/network runners; not all compiler dependencies"
+  },
+  "final_swift_counts": {
+    "registered": 126,
+    "actually_passed": 96,
+    "environment_opt_in_skipped": 30,
+    "seconds": 0.412
+  },
+  "final_native_counts": {
+    "top_level_passed": 12,
+    "top_level_failed": 0,
+    "top_level_skipped": 0,
+    "seconds": 192.095
+  },
+  "final_release": {
+    "architectures": [
+      "arm64",
+      "x86_64"
+    ],
+    "strict_signature_verified": true,
+    "developer_ad_hoc_signature": true,
+    "archive_round_trip": true,
+    "archive_negative_cases": 7
+  }
+}

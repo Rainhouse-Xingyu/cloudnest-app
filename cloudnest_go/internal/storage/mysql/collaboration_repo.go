@@ -27,6 +27,9 @@ func NewCollaborationRepo(db *gorm.DB) *CollaborationRepo {
 
 func (r *CollaborationRepo) CreateWorkspace(ctx context.Context, ws *model.Workspace, ownerID int64, clientIP string) error {
 	return r.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+		if err := quota.Begin(tx, ownerID); err != nil {
+			return err
+		}
 		if err := tx.Create(ws).Error; err != nil {
 			return err
 		}
@@ -40,6 +43,9 @@ func (r *CollaborationRepo) CreateWorkspace(ctx context.Context, ws *model.Works
 		}
 		root := model.File{UserID: ownerID, Filename: name, IsFolder: 1, WorkspaceID: &ws.ID}
 		if err := tx.Create(&root).Error; err != nil {
+			return err
+		}
+		if err := quota.CheckMetadata(tx, ownerID, contract.FileEntries); err != nil {
 			return err
 		}
 		ws.RootFileID = &root.ID
@@ -371,6 +377,9 @@ func (r *CollaborationRepo) CreateFileVersion(ctx context.Context, req contract.
 func appendFileVersion(tx *gorm.DB, file model.File, storage model.Storage, uid int64, fileType, comment, action, clientIP string) (model.FileVersion, error) {
 	row, err := appendFileVersionMetadata(tx, file, storage, uid, fileType, comment, action, clientIP)
 	if err != nil {
+		return row, err
+	}
+	if err := quota.CheckMetadata(tx, file.UserID, contract.FileVersions); err != nil {
 		return row, err
 	}
 	return row, quota.Refresh(tx, file.UserID, true)

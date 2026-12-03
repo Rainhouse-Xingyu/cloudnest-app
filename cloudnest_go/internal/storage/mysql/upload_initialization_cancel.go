@@ -1,6 +1,7 @@
 package mysql
 
 import (
+	"cloudenest_go/internal/quota"
 	"cloudenest_go/internal/service/contract"
 	"cloudenest_go/model"
 	"context"
@@ -22,11 +23,20 @@ func (r *FileRepo) CancelUploadInitialization(ctx context.Context, uid int64, ke
 		var task model.UploadTask
 		err := r.db.WithContext(ctx).First(&task, "upload_id=?", id).Error
 		if errors.Is(err, gorm.ErrRecordNotFound) {
-			err = r.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+			err = fileMetadataTransaction(ctx, r.db, func(tx *gorm.DB) error {
+				if err := quota.LockPolicy(tx, false); err != nil {
+					return err
+				}
 				zero := int64(0)
 				one, count := 1, 0
 				task = model.UploadTask{UploadID: id, UserID: &uid, ContractVersion: 3, Status: 3, TransferProtocol: 1, ChunkProtocol: 1, TotalSize: &zero, ChunkSize: &one, TotalChunks: &count}
 				if err := tx.Create(&task).Error; err != nil {
+					return err
+				}
+				if err := lockUploadQuantityNamespaces(tx, uid); err != nil {
+					return err
+				}
+				if err := quota.CheckMetadata(tx, uid, contract.RetainedUploadTasks); err != nil {
 					return err
 				}
 				return tx.Create(&model.OperationLog{UserID: &uid, Action: "upload_initialization_cancel", Status: "success", Detail: fmt.Sprintf("upload_id=%s canceled before allocation", id), ClientIP: ip}).Error

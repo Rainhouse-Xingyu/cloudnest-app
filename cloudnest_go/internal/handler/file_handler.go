@@ -1527,6 +1527,12 @@ func parseFlexibleTime(raw string) (time.Time, error) {
 }
 
 func writeFileMutationError(c *gin.Context, err error, fallback string) {
+	var quantity *contract.MetadataQuotaError
+	if errors.As(err, &quantity) {
+		c.Header("X-CloudNest-Quota-Resource", string(quantity.Resource))
+		c.JSON(http.StatusInsufficientStorage, gin.H{"error": "metadata quantity quota exceeded", "code": "metadata_quota_exceeded", "resource": quantity.Resource})
+		return
+	}
 	status, message := http.StatusInternalServerError, fallback
 	switch {
 	case errors.Is(err, contract.ErrRatePolicy):
@@ -1563,7 +1569,7 @@ func writeFileMutationError(c *gin.Context, err error, fallback string) {
 }
 
 func isUploadContractError(err error) bool {
-	return errors.Is(err, contract.ErrForbidden) || errors.Is(err, contract.ErrConflict) || errors.Is(err, contract.ErrInvalidInput) || errors.Is(err, contract.ErrQuotaExceeded) || errors.Is(err, contract.ErrQuotaAccounting) || errors.Is(err, contract.ErrUploadContract) || errors.Is(err, contract.ErrUploadReceipt) || errors.Is(err, contract.ErrUploadReceiptMissing)
+	return errors.Is(err, contract.ErrForbidden) || errors.Is(err, contract.ErrConflict) || errors.Is(err, contract.ErrInvalidInput) || errors.Is(err, contract.ErrQuotaExceeded) || errors.Is(err, contract.ErrMetadataQuotaExceeded) || errors.Is(err, contract.ErrQuotaAccounting) || errors.Is(err, contract.ErrUploadContract) || errors.Is(err, contract.ErrUploadReceipt) || errors.Is(err, contract.ErrUploadReceiptMissing)
 }
 func (h *FileHandler) CancelUpload(c *gin.Context) {
 	c.Request.Body = http.MaxBytesReader(c.Writer, c.Request.Body, 16<<10)

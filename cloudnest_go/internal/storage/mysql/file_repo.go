@@ -222,6 +222,9 @@ func (r *FileRepo) GetTransferRateSettings(ctx context.Context, uid int64) ([]mo
 func (r *FileRepo) CreateFolderRecord(ctx context.Context, uid int64, name string, parentID int64, clientIP string) (model.File, error) {
 	var folder model.File
 	err := fileMetadataTransaction(ctx, r.db, func(tx *gorm.DB) error {
+		if err := quota.Begin(tx, uid); err != nil {
+			return err
+		}
 		if err := lockFileNamespaces(tx, fileNamespaceKey(uid, parentID)); err != nil {
 			return err
 		}
@@ -241,6 +244,9 @@ func (r *FileRepo) CreateFolderRecord(ctx context.Context, uid int64, name strin
 			folder.WorkspaceID = &ws.ID
 		}
 		if err := tx.Create(&folder).Error; err != nil {
+			return err
+		}
+		if err := quota.CheckMetadata(tx, uid, contract.FileEntries); err != nil {
 			return err
 		}
 		return writeFileAudit(tx, uid, &folder.ID, "create_folder", fmt.Sprintf("parent_id=%d", parentID), clientIP)
@@ -466,6 +472,16 @@ func (r *FileRepo) CopyFiles(ctx context.Context, uid int64, fileIDs []int64, ta
 			}
 			newIDs = append(newIDs, copiedID)
 		}
+		resources := []contract.MetadataResource{contract.FileEntries}
+		for _, node := range nodes {
+			if node.File.IsFolder == 0 {
+				resources = append(resources, contract.FileVersions)
+				break
+			}
+		}
+		if err := quota.CheckMetadata(tx, uid, resources...); err != nil {
+			return err
+		}
 		if err := quota.Refresh(tx, uid, true); err != nil {
 			return err
 		}
@@ -653,7 +669,7 @@ func (r *FileRepo) CreateUploadTask(ctx context.Context, task model.UploadTask, 
 	}
 	uid := *task.UserID
 	return fileMetadataTransaction(ctx, r.db, func(tx *gorm.DB) error {
-		if err := quota.Begin(tx, owner); err != nil {
+		if err := quota.BeginUsers(tx, owner, uid); err != nil {
 			return err
 		}
 		if replay != nil {
@@ -700,6 +716,17 @@ func (r *FileRepo) CreateUploadTask(ctx context.Context, task model.UploadTask, 
 		}
 		if err := tx.Model(&attempt).Update("expires_at", gorm.Expr("DATE_ADD(UTC_TIMESTAMP(6),INTERVAL 24 HOUR)")).Error; err != nil {
 			return err
+		}
+		if err := lockUploadQuantityNamespaces(tx, owner, uid); err != nil {
+			return err
+		}
+		if err := quota.CheckMetadata(tx, owner, contract.RetainedUploadTasks, contract.ActiveUploadTasks); err != nil {
+			return err
+		}
+		if uid != owner {
+			if err := quota.CheckMetadata(tx, uid, contract.RetainedUploadTasks, contract.ActiveUploadTasks); err != nil {
+				return err
+			}
 		}
 		if err := quota.Refresh(tx, owner, true); err != nil {
 			return err
@@ -927,6 +954,13 @@ func (r *FileRepo) CompleteUploadPersist(ctx context.Context, uid int64, parentI
 			}
 		}
 		if err := tx.Create(&model.OperationLog{UserID: &uid, FileID: &createdFile.ID, Action: "upload_complete", Status: "success", Detail: fmt.Sprintf("upload_id=%s", uploadID), ClientIP: clientIP}).Error; err != nil {
+			return err
+		}
+		resources := []contract.MetadataResource{contract.FileVersions}
+		if currentTask.ContractVersion == 1 {
+			resources = append(resources, contract.FileEntries)
+		}
+		if err := quota.CheckMetadata(tx, quotaOwner, resources...); err != nil {
 			return err
 		}
 		// Read DB defaults before persisting the exact original response. The
