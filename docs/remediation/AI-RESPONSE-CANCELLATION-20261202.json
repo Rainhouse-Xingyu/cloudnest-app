@@ -1,0 +1,117 @@
+{
+  "verified_utc": "2026-12-02",
+  "source_base": "7315783a9cd990fdd65627163bc402bc25153634",
+  "source_hashes": {
+    "cloudnest_go/internal/aiindex/embedding.go": "17b16fa6264bdb83e4600e713f7ed9158f98c07e559f6f7988aaec11bf6ad281",
+    "cloudnest_go/internal/aiindex/response_cancellation_test.go": "a3ecda1ddc48f442ee6c35db6f3d80c3d9ff301c1fd5767f6e840149abbfbf58"
+  },
+  "race": true,
+  "source_pin_count": 601,
+  "source_pins_equal": true,
+  "pin_before_sha256": "c392a0845f756ae02ba32243902e788812d7061eb9ec987ca0e1a1399e6814da",
+  "pin_after_sha256": "c392a0845f756ae02ba32243902e788812d7061eb9ec987ca0e1a1399e6814da",
+  "old_http_race_repeated": {
+    "repeat": 150,
+    "passed": true,
+    "package_seconds": 3.01,
+    "log_sha256": "a1ca96d0f5b88c51b4c13040f023437cee57384c5dae675ed62d32d8643db201",
+    "note": "Timing-only repetition did not reproduce the CI failure; not evidence of absence."
+  },
+  "deterministic_reproduction": {
+    "failed_cases": 3,
+    "package_seconds": 0.504,
+    "log_sha256": "73f1b5bac3f407cfbd785a0ff30683074c7dcd88296723cb1e9501e81562f15e"
+  },
+  "fixed_stress": {
+    "root_cases": 2,
+    "repeat_each": 150,
+    "passed": true,
+    "package_seconds": 1.715,
+    "log_sha256": "981f44e0ea5dc169831b1c4646e2e3b05a849612665f98a79d81b4bd6398e2fd"
+  },
+  "all_unit_race_vet_build_modules": {
+    "passed": true,
+    "log_sha256": "89c0bfa1c28b45889c79cffd930f0855cb8df7cd1fc4619711fd3a425b5b3fa8"
+  },
+  "ai_integration": {
+    "first_round": {
+      "passed_top_level": 48,
+      "skipped": [
+        "TestAIPDFManualSummaryUsesVerifiedParserAndPreservesAuthorization",
+        "TestAIPDFVisionOutputLimitNeverPublishesAndReleasesLeases"
+      ],
+      "package_seconds": 66.888,
+      "log_sha256": "aa83ee9e5b4a5519161e6c1365fea5fdb56c645400048979735135f7b2da48a3"
+    },
+    "pdf_supplement": {
+      "passed_top_level": 2,
+      "skipped": 0,
+      "package_seconds": 4.412,
+      "log_sha256": "09bdedcbc32979af6d76495541da77e3e89a47f30795171d421a7242745d55d5",
+      "poppler_version": "26.11.0",
+      "binary_sha256": {
+        "pdfinfo": "2e947593df8e7ee1cdffb5bf3c90083bddeb4be1c9121bc004e118bebdb05401",
+        "pdftotext": "db412ebdf458fd8ae9339d4971fae73f34790c89279ad33e389fef7d3f575396",
+        "pdftoppm": "66bba541dce348f38c3bf74b54edfe40edde8366de0b607322187fc9a5f48a35"
+      }
+    },
+    "union_of_executed_top_level": [
+      "TestAIGenerationHTTPBodiesAreBoundedBeforeProvider",
+      "TestAIHybridBoundsRequestInput",
+      "TestAIHybridCaptureCalendarBoundariesAndUnknownDates",
+      "TestAIHybridConfigAddressUsesPublishedEvidenceAndCurrentACL",
+      "TestAIHybridKeywordFallbackAndCrossUserIsolation",
+      "TestAIHybridRanksBeyondWindowAndReportsWindowLimit",
+      "TestAIHybridRequiresEvidenceForExplicitDocumentSubject",
+      "TestAIHybridRequiresExplicitTechnologyName",
+      "TestAIHybridRerankRechecksSQLAfterInference",
+      "TestAIHybridRevalidatesRevocationAndRenameAfterScanning",
+      "TestAIHybridStaleGenerationAndChangedSourceNeverExposeOldText",
+      "TestAIHybridUploadTimeFilterDoesNotInventCaptureTime",
+      "TestAIImageFailureDiagnosticsDistinguishUnavailableInvalidAndOutputLimit",
+      "TestAIImageFailuresNeverPublishPartialResults",
+      "TestAIImageHEIFRequiresDecoderWithoutPublishingPartialIndex",
+      "TestAIImageManualOCRAuditFailureRollsBackMetadataAndTask",
+      "TestAIImageManualOCRConcurrentPublicationAndEmptyText",
+      "TestAIImageManualOCRPreservesHistoryAndFiltersChangedSources",
+      "TestAIImageManualOCRRechecksSourceAndRevokedGrant",
+      "TestAIImageManualOCRValidatesPixelsAuthorizationAndFailures",
+      "TestAIImageProvenanceRequiresExplicitMigration",
+      "TestAIIndexControlAuditFailureRollsBackWholeBatch",
+      "TestAIIndexControlBoundsAndCurrentSourceDiagnostics",
+      "TestAIIndexControlConcurrentGenerationCAS",
+      "TestAIIndexControlHistoricalCursorAndAtomicOwnership",
+      "TestAIIndexControlStatusACLAndRetryFencing",
+      "TestAIIndexCrashReclaimFencesFormerWorker",
+      "TestAIIndexIncrementalCopiesHaveIndependentJobsAndACL",
+      "TestAIIndexIncrementalQueueFailureRollsBackFileMutation",
+      "TestAIIndexIncrementalRenameAndRecycleRestoreFenceWorker",
+      "TestAIIndexIncrementalVersionsInvalidatePreviousContent",
+      "TestAIIndexLeaseExpiryDuringPublicationRollsBackResult",
+      "TestAIIndexOnlyOneConcurrentWorkerClaimsFile",
+      "TestAIIndexPublicationRollsBackAndChecksCurrentFile",
+      "TestAIIndexRebuildChangesGenerationAndInvalidatesClaim",
+      "TestAIIndexRepeatedCrashesExhaustAttempts",
+      "TestAIIndexRetryBackoffAndAttemptLimit",
+      "TestAIIndexSchemaRequiresExplicitMigration",
+      "TestAIIndexSkipLockedMakesProgressOnOtherFiles",
+      "TestAIIndexUploadAndQueueCommitTogether",
+      "TestAIIndexWorkerShutdownReleasesClaimAndBlobLease",
+      "TestAIOfficeExtractionAndModelFailuresStayDistinct",
+      "TestAIOfficeManualSummarySharesParserAndRejectsInvalidPackages",
+      "TestAIPDFExtractionFailureStatesNeverPublishPartialResults",
+      "TestAIPDFManualSummaryUsesVerifiedParserAndPreservesAuthorization",
+      "TestAIPDFVisionOutputLimitNeverPublishesAndReleasesLeases",
+      "TestAISummaryRechecksSourceAndRevokedGrant",
+      "TestAISummaryVerifiedSourceAtomicHistoryAndPrivateFailures",
+      "TestAITextUnavailableModelRetriesWithoutPublishingResults",
+      "TestAITextUnsupportedLimitAndCorruptionStayDistinct"
+    ]
+  },
+  "ci": "7315783 main backend failed in AI unit cancellation; follow-on suites skipped. Xcode27 passed full/non-UTC/Release but harness cancelled at the 15-minute job budget; other seven jobs passed. Exact fix commit CI pending; see OPERATIONS-CI-20261202.json.",
+  "limits": [
+    "Injected transport covers response/error precedence, not real model quality",
+    "No actual inference or model download in these protocol tests",
+    "Original cancellation and two-slot admission assertions retained"
+  ]
+}

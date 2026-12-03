@@ -33,12 +33,13 @@ struct SettingsView: View {
                 Section("系统设置") {
                     Text(session.account?.isAdmin == true ? "管理员可修改。保存时比较已读取的内容，冲突后须刷新。" : "当前账户仅查看，系统设置由管理员修改。")
                         .foregroundStyle(.secondary)
-                    ForEach(SystemSettingKey.allCases) { key in
+                    ForEach(SystemSettingKey.allCases.filter { !$0.isMetadataQuantity || settings.metadataQuotas }) { key in
                         let original = settings.items.first { $0.key == key }?.value
                         HStack(alignment: .top) {
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(key.title)
                                 Text(original ?? "未显式配置").textSelection(.enabled).foregroundStyle(.secondary)
+                                if key.isMetadataQuantity && original == nil { Text(key.guidance).foregroundStyle(.secondary) }
                                 if let original, !key.accepts(original) { Text("当前值不符合受支持范围，请由管理员核对。").foregroundStyle(.secondary) }
                             }
                             Spacer()

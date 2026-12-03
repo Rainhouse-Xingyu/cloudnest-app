@@ -33,6 +33,11 @@ func OpenVerifiedStorageObject(ctx context.Context, storage model.Storage) (*os.
 	if _, err := hex.DecodeString(storage.FileHash); err != nil {
 		return nil, contract.ErrStorageIntegrity
 	}
+	release, err := AcquireVerificationIO(ctx)
+	if err != nil {
+		return nil, err
+	}
+	defer release()
 	in, err := os.Open(storage.FilePath)
 	if err != nil {
 		return nil, err

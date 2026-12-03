@@ -1,0 +1,112 @@
+{
+  "format_version": 1,
+  "source_commit": "cbad48baded392fd214150545c5ef861cecc030d",
+  "statements_sha256": "d4e4f27a2ec5fa57ad5d5d39ac0b28f87f3dca210728c645e8120f2f1b8081d5",
+  "statements": [
+    {
+      "kind": "table",
+      "name": "ai_metadata",
+      "sql": "CREATE TABLE `ai_metadata` (\n  `id` bigint NOT NULL AUTO_INCREMENT,\n  `file_id` bigint NOT NULL,\n  `tags` varchar(255) DEFAULT NULL,\n  `description` text,\n  `ocr_text` text,\n  `create_time` datetime DEFAULT CURRENT_TIMESTAMP,\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+    },
+    {
+      "kind": "table",
+      "name": "ai_task",
+      "sql": "CREATE TABLE `ai_task` (\n  `id` bigint NOT NULL AUTO_INCREMENT,\n  `user_id` bigint DEFAULT NULL,\n  `file_id` bigint DEFAULT NULL,\n  `task_type` varchar(50) DEFAULT NULL,\n  `status` varchar(20) DEFAULT NULL,\n  `result` text,\n  `create_time` datetime DEFAULT CURRENT_TIMESTAMP,\n  PRIMARY KEY (`id`),\n  KEY `idx_ai_task_user_id` (`user_id`),\n  KEY `idx_ai_task_file_id` (`file_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+    },
+    {
+      "kind": "table",
+      "name": "device",
+      "sql": "CREATE TABLE `device` (\n  `id` bigint NOT NULL AUTO_INCREMENT,\n  `user_id` bigint NOT NULL,\n  `device_name` varchar(100) DEFAULT NULL,\n  `device_ip` varchar(50) DEFAULT NULL,\n  `status` tinyint DEFAULT '1',\n  `create_time` datetime DEFAULT CURRENT_TIMESTAMP,\n  PRIMARY KEY (`id`),\n  KEY `idx_device_user_id` (`user_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+    },
+    {
+      "kind": "table",
+      "name": "file",
+      "sql": "CREATE TABLE `file` (\n  `id` bigint NOT NULL AUTO_INCREMENT,\n  `user_id` bigint NOT NULL,\n  `filename` varchar(255) NOT NULL,\n  `parent_id` bigint DEFAULT '0',\n  `is_folder` tinyint DEFAULT '0',\n  `file_type` varchar(50) DEFAULT NULL,\n  `size` bigint DEFAULT '0',\n  `storage_id` bigint DEFAULT NULL,\n  `workspace_id` bigint DEFAULT NULL,\n  `current_version` bigint DEFAULT '1',\n  `is_deleted` tinyint DEFAULT '0',\n  `create_time` datetime DEFAULT CURRENT_TIMESTAMP,\n  `update_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,\n  PRIMARY KEY (`id`),\n  KEY `idx_file_user_id` (`user_id`),\n  KEY `idx_file_parent_id` (`parent_id`),\n  KEY `idx_file_workspace_id` (`workspace_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+    },
+    {
+      "kind": "table",
+      "name": "file_permission",
+      "sql": "CREATE TABLE `file_permission` (\n  `id` bigint NOT NULL AUTO_INCREMENT,\n  `file_id` bigint NOT NULL,\n  `user_id` bigint NOT NULL,\n  `permission` enum('read','write','download') NOT NULL,\n  PRIMARY KEY (`id`),\n  KEY `idx_file_permission_file_id` (`file_id`),\n  KEY `idx_file_permission_user_id` (`user_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+    },
+    {
+      "kind": "table",
+      "name": "file_version",
+      "sql": "CREATE TABLE `file_version` (\n  `id` bigint NOT NULL AUTO_INCREMENT,\n  `file_id` bigint NOT NULL,\n  `version` bigint NOT NULL,\n  `storage_id` bigint NOT NULL,\n  `size` bigint DEFAULT NULL,\n  `create_user` bigint DEFAULT NULL,\n  `comment` varchar(255) DEFAULT NULL,\n  `create_time` datetime DEFAULT CURRENT_TIMESTAMP,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `idx_file_version` (`file_id`,`version`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+    },
+    {
+      "kind": "table",
+      "name": "frp_config",
+      "sql": "CREATE TABLE `frp_config` (\n  `id` bigint NOT NULL AUTO_INCREMENT,\n  `device_id` bigint DEFAULT NULL,\n  `config_text` text,\n  `create_time` datetime DEFAULT CURRENT_TIMESTAMP,\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+    },
+    {
+      "kind": "table",
+      "name": "frp_mapping",
+      "sql": "CREATE TABLE `frp_mapping` (\n  `id` bigint NOT NULL AUTO_INCREMENT,\n  `device_id` bigint NOT NULL,\n  `local_port` bigint NOT NULL,\n  `remote_port` bigint NOT NULL,\n  `domain` varchar(100) DEFAULT NULL,\n  `status` tinyint DEFAULT '1',\n  `create_time` datetime DEFAULT CURRENT_TIMESTAMP,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `uni_frp_mapping_remote_port` (`remote_port`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+    },
+    {
+      "kind": "table",
+      "name": "live_photo",
+      "sql": "CREATE TABLE `live_photo` (\n  `id` bigint NOT NULL AUTO_INCREMENT,\n  `image_file_id` bigint NOT NULL,\n  `video_file_id` bigint NOT NULL,\n  `create_time` datetime DEFAULT CURRENT_TIMESTAMP,\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+    },
+    {
+      "kind": "table",
+      "name": "operation_log",
+      "sql": "CREATE TABLE `operation_log` (\n  `id` bigint NOT NULL AUTO_INCREMENT,\n  `user_id` bigint DEFAULT NULL,\n  `file_id` bigint DEFAULT NULL,\n  `action` varchar(50) NOT NULL,\n  `status` varchar(20) NOT NULL DEFAULT 'success',\n  `detail` varchar(500) DEFAULT NULL,\n  `client_ip` varchar(64) DEFAULT NULL,\n  `create_time` datetime DEFAULT CURRENT_TIMESTAMP,\n  PRIMARY KEY (`id`),\n  KEY `idx_operation_log_user_id` (`user_id`),\n  KEY `idx_operation_log_file_id` (`file_id`),\n  KEY `idx_operation_log_action` (`action`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+    },
+    {
+      "kind": "table",
+      "name": "role",
+      "sql": "CREATE TABLE `role` (\n  `id` bigint NOT NULL AUTO_INCREMENT,\n  `role_name` varchar(50) NOT NULL,\n  `description` varchar(255) DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `uni_role_role_name` (`role_name`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+    },
+    {
+      "kind": "table",
+      "name": "share",
+      "sql": "CREATE TABLE `share` (\n  `id` bigint NOT NULL AUTO_INCREMENT,\n  `file_id` bigint DEFAULT NULL,\n  `user_id` bigint DEFAULT NULL,\n  `share_code` varchar(20) DEFAULT NULL,\n  `expire_time` datetime DEFAULT NULL,\n  `create_time` datetime DEFAULT CURRENT_TIMESTAMP,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `uni_share_share_code` (`share_code`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+    },
+    {
+      "kind": "table",
+      "name": "storage",
+      "sql": "CREATE TABLE `storage` (\n  `id` bigint NOT NULL AUTO_INCREMENT,\n  `file_hash` char(64) NOT NULL,\n  `file_path` varchar(500) NOT NULL,\n  `file_size` bigint DEFAULT NULL,\n  `create_time` datetime DEFAULT CURRENT_TIMESTAMP,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `uni_storage_file_hash` (`file_hash`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+    },
+    {
+      "kind": "table",
+      "name": "system_setting",
+      "sql": "CREATE TABLE `system_setting` (\n  `id` bigint NOT NULL AUTO_INCREMENT,\n  `setting_key` varchar(100) DEFAULT NULL,\n  `setting_value` varchar(255) DEFAULT NULL,\n  `description` varchar(255) DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `uni_system_setting_setting_key` (`setting_key`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+    },
+    {
+      "kind": "table",
+      "name": "upload_chunk",
+      "sql": "CREATE TABLE `upload_chunk` (\n  `id` bigint NOT NULL AUTO_INCREMENT,\n  `upload_id` varchar(100) NOT NULL,\n  `chunk_index` bigint NOT NULL,\n  `chunk_size` bigint DEFAULT NULL,\n  `chunk_path` varchar(500) DEFAULT NULL,\n  `status` tinyint DEFAULT '0' COMMENT '0未完成 1已完成',\n  `create_time` datetime DEFAULT CURRENT_TIMESTAMP,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `idx_upload_chunk` (`upload_id`,`chunk_index`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+    },
+    {
+      "kind": "table",
+      "name": "upload_task",
+      "sql": "CREATE TABLE `upload_task` (\n  `id` bigint NOT NULL AUTO_INCREMENT,\n  `upload_id` varchar(100) NOT NULL,\n  `user_id` bigint DEFAULT NULL,\n  `filename` varchar(255) DEFAULT NULL,\n  `total_size` bigint DEFAULT NULL,\n  `chunk_size` bigint DEFAULT NULL,\n  `total_chunks` bigint DEFAULT NULL,\n  `uploaded_chunks` bigint DEFAULT '0',\n  `status` tinyint DEFAULT '0' COMMENT '0上传中 1完成',\n  `create_time` datetime DEFAULT CURRENT_TIMESTAMP,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `uni_upload_task_upload_id` (`upload_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+    },
+    {
+      "kind": "table",
+      "name": "user",
+      "sql": "CREATE TABLE `user` (\n  `id` bigint NOT NULL AUTO_INCREMENT,\n  `username` varchar(50) NOT NULL,\n  `password` varchar(255) NOT NULL,\n  `email` varchar(100) DEFAULT NULL,\n  `status` tinyint DEFAULT '1' COMMENT '1正常 0禁用',\n  `create_time` datetime DEFAULT CURRENT_TIMESTAMP,\n  `update_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `uni_user_username` (`username`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+    },
+    {
+      "kind": "table",
+      "name": "user_path_permission",
+      "sql": "CREATE TABLE `user_path_permission` (\n  `id` bigint NOT NULL AUTO_INCREMENT,\n  `user_id` bigint NOT NULL,\n  `path` varchar(255) NOT NULL,\n  `method` varchar(10) NOT NULL DEFAULT '*',\n  `create_time` datetime DEFAULT CURRENT_TIMESTAMP,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `idx_user_path_method` (`user_id`,`path`,`method`),\n  KEY `idx_user_path_permission_user_id` (`user_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+    },
+    {
+      "kind": "table",
+      "name": "user_role",
+      "sql": "CREATE TABLE `user_role` (\n  `id` bigint NOT NULL AUTO_INCREMENT,\n  `user_id` bigint NOT NULL,\n  `role_id` bigint NOT NULL,\n  PRIMARY KEY (`id`),\n  KEY `idx_user_role_user_id` (`user_id`),\n  KEY `idx_user_role_role_id` (`role_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+    },
+    {
+      "kind": "table",
+      "name": "workspace",
+      "sql": "CREATE TABLE `workspace` (\n  `id` bigint NOT NULL AUTO_INCREMENT,\n  `name` varchar(100) NOT NULL,\n  `owner_id` bigint NOT NULL,\n  `create_time` datetime DEFAULT CURRENT_TIMESTAMP,\n  PRIMARY KEY (`id`),\n  KEY `idx_workspace_owner_id` (`owner_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+    },
+    {
+      "kind": "table",
+      "name": "workspace_user",
+      "sql": "CREATE TABLE `workspace_user` (\n  `id` bigint NOT NULL AUTO_INCREMENT,\n  `workspace_id` bigint NOT NULL,\n  `user_id` bigint NOT NULL,\n  `role` varchar(20) NOT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `idx_ws_user` (`workspace_id`,`user_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+    }
+  ]
+}

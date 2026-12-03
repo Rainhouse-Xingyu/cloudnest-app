@@ -1,0 +1,142 @@
+{
+  "date": "2026-12-03",
+  "source_base": "1f034b5bc0572f34947a94eee92491961829ba95",
+  "source_dirty": true,
+  "platform": "darwin/arm64",
+  "hardware": "Apple M2 / 8 GiB",
+  "go": "1.26.11",
+  "mysql": "8.4.13",
+  "race": true,
+  "source_pins": {
+    "count": 619,
+    "equal": true,
+    "scope": "rg-visible Go Swift C headers SQL modules and two backend/network runners",
+    "manifest_sha256": "8d54a20d4482ac79bf264b9f64bc9543dbeb79342849ca3f21ff6fd8a3ab153c"
+  },
+  "runs": {
+    "focus": {
+      "log_sha256": "231f9cf6abe9b973192c4f57df641a25f6d403f1d59acbbbc4020cf384fb9a50",
+      "top_level_passed": 6,
+      "top_level_failed": 0,
+      "top_level_skipped": [],
+      "package_seconds": [
+        "58.868"
+      ]
+    },
+    "budget_original_failure": {
+      "log_sha256": "98e186d1dcf36e4e7430170fc4872dec1c0b2fadb64f09da6da55360a6ecae52",
+      "top_level_passed": 0,
+      "top_level_failed": 1,
+      "top_level_skipped": [],
+      "package_seconds": []
+    },
+    "units": {
+      "log_sha256": "762a8a6cf0ed11ab7cbc2647e151e2054e29a3d0982a3c4e1e652c36c8d88692",
+      "top_level_passed": 0,
+      "top_level_failed": 0,
+      "top_level_skipped": [],
+      "package_seconds": [
+        "1.476",
+        "1.700",
+        "1.408",
+        "2.119",
+        "1.671",
+        "1.372",
+        "1.372"
+      ]
+    },
+    "vet": {
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "top_level_passed": 0,
+      "top_level_failed": 0,
+      "top_level_skipped": [],
+      "package_seconds": []
+    },
+    "build": {
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "top_level_passed": 0,
+      "top_level_failed": 0,
+      "top_level_skipped": [],
+      "package_seconds": []
+    },
+    "swift": {
+      "log_sha256": "1712c1d74d6fb693349b1cf88aa01d81889c447959e6cd371b653ef56cf49f60",
+      "top_level_passed": 0,
+      "top_level_failed": 0,
+      "top_level_skipped": [],
+      "package_seconds": []
+    },
+    "full": {
+      "log_sha256": "ca331508cebd75c63251e0c737bbc8607396434c454be40c764e48f9458d3bf7",
+      "top_level_passed": 403,
+      "top_level_failed": 0,
+      "top_level_skipped": [
+        "TestMacOSClientLiveAISearch",
+        "TestMacOSNativeLargeFile",
+        "TestMacOSNativeUIFixture"
+      ],
+      "package_seconds": [
+        "580.043"
+      ]
+    },
+    "release": {
+      "log_sha256": "6dcf19be42657daeb37ea8e6b88a352be87ef0246abc8458b35214aba47bd490",
+      "top_level_passed": 0,
+      "top_level_failed": 0,
+      "top_level_skipped": [],
+      "package_seconds": []
+    },
+    "harness": {
+      "log_sha256": "b85bc0447ea5bba21a7c29a462c4d6224f27d88d46a99bcfd7dcb8b0e07fd7d0",
+      "top_level_passed": 0,
+      "top_level_failed": 0,
+      "top_level_skipped": [],
+      "package_seconds": []
+    },
+    "package": {
+      "log_sha256": "f09a1be0b88c1342e8d214aa4667145109e7b74c29327f89721b04fbd4cab186",
+      "top_level_passed": 0,
+      "top_level_failed": 0,
+      "top_level_skipped": [],
+      "package_seconds": []
+    }
+  },
+  "swift": {
+    "registered": 122,
+    "passed": 92,
+    "skipped": 30
+  },
+  "actual_business": {
+    "metadata_only_seeded_folders": 10001,
+    "tls_pages": 51,
+    "focus_traversal_seconds": 1.778850166,
+    "final_full_traversal_seconds": 2.014829792,
+    "focus_first_and_last_selects": [
+      2,
+      2
+    ],
+    "focus_actual_primary_rows_scanned_both_pages": 10024,
+    "api_uploaded_real_jpegs": 127,
+    "api_uploaded_synthetic_motion_candidates": 55,
+    "focus_native_case_seconds": 36.23,
+    "final_native_case_seconds": 23.66
+  },
+  "budget_reproduction": {
+    "overlay_original_commit": "1f034b5bc0572f34947a94eee92491961829ba95",
+    "overlay_original_file_sha256": "d38b29009ed7caf7e330954e532743dc4ec6eb14c578092d02f0e923bcc3439b",
+    "legacy_client_deadline_seconds": 6.503046958,
+    "keyset_client_deadline_seconds": 6.5022575,
+    "package_failed_seconds": 15.714
+  },
+  "limits": [
+    "Focus run preceded test-only strengthening: later inserted row was explicitly granted to viewer in final full run",
+    "Only current page and bounded navigation token history retained; no visible GUI acceptance claimed",
+    "New keyset avoids COUNT/OFFSET, but observed PRIMARY range/authorization work still scales with table contents",
+    "Legacy mode intentionally retains COUNT/OFFSET below 10000 and refuses larger sets/offsets with 413",
+    "Synthetic MOV bytes prove candidate metadata pagination, not video playback",
+    "Metadata bulk seeding does not measure API creation throughput",
+    "No production data/service/model/FRPS changes or deferred formal reviews",
+    "Pin scope does not claim complete compiler dependencies; no modified project/catalog/library inputs outside listed source changes",
+    "Local MySQL errmsg.sys diagnostic retained"
+  ]
+}

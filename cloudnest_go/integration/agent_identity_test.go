@@ -147,14 +147,16 @@ func TestAgentTLSRegistrationRotationAndIsolation(t *testing.T) {
 	if !status.Item.Online || status.Item.Version != "v1.0" {
 		t.Fatal("owner did not see managed heartbeat")
 	}
-	if err := f.db.Exec("UPDATE agent_binding SET last_seen_at=UTC_TIMESTAMP(6)-INTERVAL 100 SECOND WHERE device_id=?", id).Error; err != nil {
-		t.Fatal(err)
+	for _, receipt := range []string{"UTC_TIMESTAMP(6)-INTERVAL 100 SECOND", "UTC_TIMESTAMP(6)+INTERVAL 1 HOUR"} {
+		if err := f.db.Exec("UPDATE agent_binding SET last_seen_at="+receipt+" WHERE device_id=?", id).Error; err != nil {
+			t.Fatal(err)
+		}
+		call("GET", statusPath, f.alice, nil, 200, &status)
+		if status.Item.Online {
+			t.Fatal("stale or future Agent receipt asserted online status")
+		}
+		readSample(false)
 	}
-	call("GET", statusPath, f.alice, nil, 200, &status)
-	if status.Item.Online {
-		t.Fatal("inactive device stayed online")
-	}
-	readSample(false)
 	sample.ConfigID = 9223372036854775807
 	call("POST", "/api/agent/heartbeat", k, map[string]any{"runtime": sample}, 200, nil)
 	readSample(false)
@@ -433,36 +435,33 @@ func TestAgentOwnershipChangeAndDeletionInvalidateBothSecrets(t *testing.T) {
 	}
 }
 
-func TestLegacyFRPStatusExpiresByServerReceipt(t *testing.T) {
+func TestLegacyFRPStatusRemainsUnverified(t *testing.T) {
 	f := newFixture(t)
 	id := agentDevice(t, f)
 	path := fmt.Sprintf("/api/frp/devices/%d/status", id)
 	cache := fmt.Sprintf("frp:device:status:%d", id)
-	online := func(want bool) {
+	online := func() {
 		t.Helper()
 		var result struct{ Item struct{ Online bool } }
 		decode(t, f.json(t, "GET", path, f.alice, nil, 200), &result)
-		if result.Item.Online != want {
-			t.Fatalf("online=%t, want %t", result.Item.Online, want)
+		if result.Item.Online {
+			t.Fatal("unregistered legacy cache asserted online status")
 		}
 	}
-	online(false)
-	future := time.Now().UTC().Add(time.Hour).Format(time.RFC3339)
-	f.json(t, "POST", path+"/report", f.alice, map[string]any{"online": true, "last_heartbeat": future}, 200)
-	online(true)
-	for _, stale := range []string{time.Now().UTC().Add(-2 * time.Minute).Format(time.RFC3339Nano), future, "invalid"} {
-		if err := f.rdb.HSet(t.Context(), cache, "updated_at", stale).Err(); err != nil {
+	online()
+	for _, receipt := range []string{time.Now().UTC().Format(time.RFC3339Nano), time.Now().UTC().Add(-2 * time.Minute).Format(time.RFC3339Nano), time.Now().UTC().Add(time.Hour).Format(time.RFC3339Nano), "invalid"} {
+		if err := f.rdb.HSet(t.Context(), cache, "online", "1", "updated_at", receipt, "last_error", "historical diagnostic").Err(); err != nil {
 			t.Fatal(err)
 		}
-		online(false)
+		online()
+		f.json(t, "POST", path+"/report", f.alice, map[string]any{"online": true}, 403)
+		retained, err := f.rdb.HGet(t.Context(), cache, "updated_at").Result()
+		if err != nil || retained != receipt {
+			t.Fatal("legacy cache was changed or deleted", err)
+		}
 	}
-	f.json(t, "POST", path+"/report", f.alice, map[string]any{"online": true}, 200)
-	online(true)
-	f.json(t, "POST", path+"/report", f.alice, map[string]any{"online": false}, 200)
-	online(false)
-	f.json(t, "POST", path+"/report", f.alice, map[string]any{"online": true}, 200)
 	f.json(t, "PUT", fmt.Sprintf("/api/frp/devices/%d", id), f.alice, map[string]any{"status": 0}, 200)
-	online(false)
+	online()
 	f.json(t, "POST", path+"/report", f.alice, map[string]any{"online": true}, 403)
 	f.json(t, "GET", fmt.Sprintf("/api/frp/devices/%d/commands/next", id), f.alice, nil, 403)
 }

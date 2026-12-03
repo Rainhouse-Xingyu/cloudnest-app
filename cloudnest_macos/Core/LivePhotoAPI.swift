@@ -48,9 +48,12 @@ struct LivePhotoPage: Sendable {
 
 struct MotionCandidatePage: Sendable {
     let page: Int
-    let total: Int64
+    let total: Int64?
     let items: [FileItem]
-    var hasNext: Bool { Int64(page)*50 < total }
+    let mode: FileListingMode
+    let nextCursor: String?
+    var hasNext: Bool { mode == .keyset ? nextCursor != nil : Int64(page)*50 < (total ?? 0) }
+    var countDescription: String { total.map { "当前查询 \($0) 项" } ?? "本页 \(items.count) 项" }
 }
 
 extension ServerAPI {
@@ -92,17 +95,10 @@ extension ServerAPI {
         let response: Message = try await request(origin,"api/live-photos/\(id)",token:token,method:"DELETE")
         guard response.message == "unbound" else { throw ServerError.invalidResponse }
     }
-    func motionCandidates(_ origin: ServerOrigin, token: String, query: PhotoQuery, page: Int) async throws -> MotionCandidatePage {
-        struct Response: Decodable {
-            struct Pagination: Decodable { let page: Int; let limit: Int; let total: Int64 }
-            let items: [FileItem]?; let pagination: Pagination; let media_kind: String?
-        }
-        guard page > 0, page <= Int.max/50 else { throw ServerError.invalidOperation }
-        let result: Response = try await request(origin,"api/files/search",token:token,query:[URLQueryItem(name:"media_kind",value:"live_photo_motion"),URLQueryItem(name:"name",value:query.name),URLQueryItem(name:"page",value:String(page)),URLQueryItem(name:"limit",value:"50")],maximumBytes:256*1024)
-        let rows = result.items ?? [], p = result.pagination
-        guard result.media_kind == "live_photo_motion", p.page == page, p.limit == 50, p.total >= rows.count, rows.count <= 50,
-              Set(rows.map(\.id)).count == rows.count,
-              rows.allSatisfy({ $0.id > 0 && $0.parentID >= 0 && $0.isFolder == 0 && $0.size >= 0 && ($0.fileType.isEmpty || $0.fileType.lowercased() == "mov") && ($0.filename as NSString).pathExtension.lowercased() == "mov" && !$0.filename.isEmpty && !$0.filename.utf8.contains(0) && URL(fileURLWithPath:$0.filename).lastPathComponent == $0.filename }) else { throw ServerError.invalidResponse }
-        return MotionCandidatePage(page:page,total:p.total,items:rows)
+    func motionCandidates(_ origin: ServerOrigin, token: String, query: PhotoQuery, page: Int, cursor: String? = nil, mode: FileListingMode? = nil) async throws -> MotionCandidatePage {
+        let result = try await mediaSearchPage(origin,token:token,query:query,media:"live_photo_motion",page:page,cursor:cursor,mode:mode)
+        let rows = result.items
+        guard rows.allSatisfy({ $0.id > 0 && $0.parentID >= 0 && $0.isFolder == 0 && $0.size >= 0 && ($0.fileType.isEmpty || $0.fileType.lowercased() == "mov") && ($0.filename as NSString).pathExtension.lowercased() == "mov" && !$0.filename.isEmpty && !$0.filename.utf8.contains(0) && URL(fileURLWithPath:$0.filename).lastPathComponent == $0.filename }) else { throw ServerError.invalidResponse }
+        return MotionCandidatePage(page:page,total:result.total,items:rows,mode:result.mode,nextCursor:result.nextCursor)
     }
 }

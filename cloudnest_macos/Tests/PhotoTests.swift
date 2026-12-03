@@ -43,6 +43,19 @@ private final class PhotoProtocol: URLProtocol, @unchecked Sendable {
         func value(_ name: String) -> String? { items.first { $0.name == name }?.value }
         #expect(value("media_kind") == "image")
         if value("name") == "denied" { respond(403,data:Data()); return }
+        if host.hasPrefix("keyset") {
+            #expect(value("cursor_mode") == "1")
+            let after = value("cursor")
+            #expect(after == nil ? value("page") == "1" : value("page") == nil)
+            let ids = after == nil ? Array(1...50) : Array(51...57)
+            let rows: [[String:Any]] = ids.map { ["id":$0,"filename":"Photo \($0).png","parent_id":0,"is_folder":0,"size":40,"current_version":1,"update_time":"2026-11-27T00:00:00Z","file_type":"png","user_id":7] }
+            if host == "keyset-downgrade.photo.test", after != nil {
+                json(["items":rows,"media_kind":"image","pagination":["page":2,"limit":50,"total":57]]); return
+            }
+            var pagination: [String:Any] = ["mode":"keyset-v1","limit":50,"has_more":after == nil,"next_cursor":after == nil ? "next.one" : ""]
+            if host == "keyset-invalid.photo.test" { pagination["has_more"] = true; pagination["next_cursor"] = "" }
+            json(["items":rows,"media_kind":"image","pagination":pagination]); return
+        }
         let page = Int(value("page")!)!
         var rows: [[String:Any]] = (1...6).map { ["id":$0,"filename":"Photo \($0).png","parent_id":0,"is_folder":0,"size":40,"current_version":1,"update_time":"2026-11-27T00:00:00Z","file_type":"png","user_id":7] }
         if value("name") == "empty" { rows = [] }
@@ -88,6 +101,37 @@ struct PhotoTests {
         catch { #expect(error as? TransferError == .integrity) }
         do { _ = try await api.photoThumbnail(ServerOrigin("https://oversize.photo.test"),token:"synthetic",fileID:1); Issue.record("accepted oversized thumbnail") }
         catch { #expect(error as? ServerError == .invalidResponse) }
+    }
+    @Test func keysetNegotiationRejectsDowngradesAndIncompleteMetadata() async throws {
+        let api = api(), query = try PhotoQuery()
+        let origin = try ServerOrigin("https://keyset-good.photo.test")
+        let first = try await api.photos(origin,token:"synthetic",query:query,page:1)
+        #expect(first.mode == .keyset && first.total == nil && first.hasNext && first.items.count == 50)
+        let second = try await api.photos(origin,token:"synthetic",query:query,page:2,cursor:first.nextCursor,mode:.keyset)
+        #expect(second.items.count == 7 && !second.hasNext && second.total == nil)
+        for host in ["keyset-downgrade.photo.test","keyset-invalid.photo.test"] {
+            do { _ = try await api.photos(ServerOrigin("https://"+host),token:"synthetic",query:query,page:2,cursor:"next.one",mode:.keyset); Issue.record("accepted downgraded/invalid keyset response") }
+            catch { #expect(error as? ServerError == .invalidResponse) }
+        }
+    }
+    @Test func navigationHistoryIsBoundedAndDoesNotCacheRows() throws {
+        var history = MediaPageNavigation()
+        try history.accept(page:1,mode:.keyset,next:"page.2")
+        for page in 2...400 { #expect(try history.cursor(for:page) == "page.\(page)"); try history.accept(page:page,mode:.keyset,next:"page.\(page+1)") }
+        #expect(history.canPrevious(from:400) && !history.canPrevious(from:273))
+        #expect(throws:ServerError.invalidOperation) { try history.cursor(for:2) }
+        #expect(throws:ServerError.invalidResponse) { try history.accept(page:400,mode:.legacy,next:nil) }
+    }
+    @Test @MainActor func keysetStateReplacesThePageAndNavigatesBack() async throws {
+        let session = await session("keyset-state.photo.test"), state = PhotoState(session:session)
+        await state.load(try PhotoQuery())
+        #expect(state.page?.mode == .keyset && state.page?.items.count == 50 && state.thumbnails.count == 50)
+        await state.next()
+        #expect(state.page?.page == 2 && state.page?.items.count == 7 && state.thumbnails.count == 7 && state.canPrevious)
+        await state.previous()
+        #expect(state.page?.page == 1 && state.page?.items.count == 50 && !state.canPrevious)
+        state.discard()
+        #expect(state.page == nil && state.thumbnails.isEmpty)
     }
     @Test @MainActor func replacementCancelsFourRequestsWithoutStartingTheRest() async throws {
         let session = await session("bounded.photo.test"), state = PhotoState(session:session)

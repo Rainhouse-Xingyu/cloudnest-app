@@ -22,7 +22,7 @@ struct FileDestinationSheet: View {
         self.action = action
         self.submit = submit
         self.session = session; sourceRoot = root; identity = session.transferIdentity
-        _browser = State(initialValue: FileBrowserState(session: session, recycleBin: false, root: root))
+        _browser = State(initialValue: FileBrowserState(session: session, recycleBin: false, root: root, directoriesOnly: true))
         _roots = State(initialValue: [root]); _selectedRootID = State(initialValue: root.id)
     }
 
@@ -42,7 +42,7 @@ struct FileDestinationSheet: View {
                 }
             }
             .buttonStyle(.borderless)
-            List(browser.items.filter(\.isDirectory)) { item in
+            List(browser.visibleItems) { item in
                 Button {
                     Task { await browser.open(item) }
                 } label: {
@@ -54,6 +54,13 @@ struct FileDestinationSheet: View {
             }
             .overlay {
                 if browser.busy { ProgressView() }
+            }
+            HStack {
+                Text("已加载 \(browser.visibleItems.count) 个目录").font(.caption).foregroundStyle(.secondary)
+                Spacer()
+                if browser.hasMore {
+                    Button("加载更多") { Task { await browser.loadMore() } }.disabled(browser.busy)
+                }
             }
             if let error = browser.error {
                 HStack {
@@ -98,9 +105,11 @@ struct FileDestinationSheet: View {
         }
         .onChange(of: selectedRootID) { _, id in
             guard let root = roots.first(where: { $0.id == id }) else { return }
-            let next = FileBrowserState(session: session, recycleBin: false, root: root)
+            browser.cancelListing()
+            let next = FileBrowserState(session: session, recycleBin: false, root: root, directoriesOnly: true)
             browser = next
             Task { await next.reload() }
         }
+        .onDisappear { browser.cancelListing() }
     }
 }

@@ -1,0 +1,152 @@
+{
+  "utc": "2026-11-29T01:28:50.979937+00:00",
+  "source_base": "995717747d50d1705e4b26d8d20373861b6eb72b",
+  "plan_version": 1,
+  "review_only_always": true,
+  "apply_command_provided": false,
+  "migrate_unchanged": true,
+  "actual_cases": [
+    {
+      "name": "TestModelSchemaPlanEmptyDatabaseBindsTargetAndStaysEmpty",
+      "case_seconds": 2.97,
+      "package_seconds": 5.872
+    },
+    {
+      "name": "TestModelSchemaPlanExistingDatabaseNeverAdoptsOrConvertsData",
+      "case_seconds": 3.27,
+      "package_seconds": 6.198
+    }
+  ],
+  "source_runtime_pin_count": 585,
+  "pins_unchanged_between_tests_and_full_go_checks": true,
+  "actual_assertions": [
+    "Observed server UUID, database and current database user retained.",
+    "Before schema SHA matches actual audit.",
+    "Fresh database receives47 compiled catalog review statements with target-bound verifier SQL, but remains empty.",
+    "Routine-only database is not treated as empty.",
+    "Existing application schema and sentinel row unchanged, SQL conversion list empty.",
+    "No automatic adoption, model ledger creation or business audit writes.",
+    "CLI only configured with DSN and nonexistent unrelated FRP key; JWT/Redis/DataDir not required.",
+    "Application row sentinel and fixture DSN password absent from output.",
+    "Cancellation returns no trusted plan or executable statements."
+  ],
+  "go_validation": {
+    "commands": [
+      "make check",
+      "make test",
+      "go vet -tags=integration,schemacatalog ./integration"
+    ],
+    "all_passed": true
+  },
+  "code_sha256": {
+    "cloudnest_go/internal/store/model_schema_plan.go": "2a5b6aec3ff5c6598e2c344710a8dc5b192495b0cf3dbcb5c01f8ad591511ae3",
+    "cloudnest_go/cmd/server/main.go": "f0a8d7c71f158e25a05a9b8c79f08fed4160403781d91cb31abe1b47269c7bb3",
+    "cloudnest_go/cmd/server/maintenance.go": "70c84f8b94d2b33233712c8be55e452d98f83e85c2535f1de80aae1932b04926",
+    "cloudnest_go/cmd/server/maintenance_test.go": "e7a397a38d25952b13907d8db74f302d1a5f7b5becb02269bad86ac54470bef7",
+    "cloudnest_go/integration/model_schema_plan_test.go": "b528536c3b075b0d1de74f0f01e838f90480ad691896523a6ea822f09d4950d4",
+    "cloudnest_go/integration/schema_model_plan_empty_test.go": "a081e7c5562ebf7dd5de72ed06ac6f9700e21fe0e7c92e2a548c8b3ad2653c73",
+    ".github/workflows/backend.yml": "03619b14b20eebb7d0861609e11e34568d559cc36c4498569108385f2302a65c"
+  },
+  "prior_commit_ci": {
+    "commit": "995717747d50d1705e4b26d8d20373861b6eb72b",
+    "all_green": true,
+    "backend_run": 46210094694,
+    "native_run": 46210094697,
+    "backend": {
+      "job": 141181645344,
+      "full_integration_seconds": 344.435,
+      "schema_audit_top_level_pass": 6,
+      "network_seconds": 97.185,
+      "ai_seconds": 79.486,
+      "ai_top_level_pass": 50,
+      "ai_skipped": 0,
+      "final_performance_compile": "passed",
+      "final_evaluation_pagination_check": "passed"
+    },
+    "model_schema_baseline": {
+      "job": 141181645559,
+      "export_case_seconds": 0.79,
+      "export_package_seconds": 1.82,
+      "replay_case_seconds": 2.61,
+      "replay_package_seconds": 3.638,
+      "statement_checksum": "f8688bc481665ae4c37d958f202aff421c6c241950b0dc7b1e85017c73cc9a85",
+      "schema_sha256": "8d29bc1da8c49ff82c4c80f7b38d7fba5fd8989f034e9c315bc7c2379a0a8941"
+    },
+    "workspace_upgrade": {
+      "job": 141181645609,
+      "case_seconds": 22.06,
+      "package_seconds": 23.089,
+      "sql_bytes": 61959,
+      "sql_sha256": "0e656b4f4c325aeea4c5664ef61b4f537e03388bb4a5d958ec81c9c2384d1b28"
+    },
+    "native": [
+      {
+        "job": 141181645113,
+        "platform": "Xcode27",
+        "full_seconds": 194.336,
+        "non_utc_seconds": 6.959
+      },
+      {
+        "job": 141181645354,
+        "platform": "macOS26",
+        "full_seconds": 170.785,
+        "non_utc_seconds": 11.49
+      }
+    ],
+    "other_passed_jobs": [
+      141181645562,
+      141181645637,
+      141181645680,
+      141181645707
+    ],
+    "raw_acceptance_logs_read": [
+      141181645344,
+      141181645559,
+      141181645609,
+      141181645113,
+      141181645354
+    ],
+    "coverage_boundary": "Prior CI validates frozen SQL/audit/recovery and budget repair; new planner source is only locally validated until next commit CI."
+  },
+  "artifacts": [
+    {
+      "path": "/tmp/cloudnest-model-schema-plan-empty-initial-20261129.log",
+      "bytes": 1596,
+      "sha256": "91599161e8da3663ae69f85a186d94ed5cce65ca5a1cb053435f2ee76e0b0815"
+    },
+    {
+      "path": "/tmp/cloudnest-model-schema-plan-existing-initial-20261129.log",
+      "bytes": 1782,
+      "sha256": "63836f19043a5fb926f53e75b56d9b35e5a84c10beb4a7b0e093ade5e95e73f1"
+    },
+    {
+      "path": "/tmp/cloudnest-model-schema-plan-go-final-20261129.log",
+      "bytes": 1500,
+      "sha256": "723cba1d31dd9ccac344a23e62f1a535d3a18cc21a250e20c4b1b9e681e5e096"
+    },
+    {
+      "path": "/tmp/cloudnest-model-schema-plan-source-initial-20261129.json",
+      "bytes": 72994,
+      "sha256": "aa44b8fb023c45cf39fd7131be96d6a12767fd8b794c09dd37dd6abd597dc8c2"
+    },
+    {
+      "path": "/tmp/cloudnest-model-schema-plan-source-initial-after-20261129.json",
+      "bytes": 72994,
+      "sha256": "aa44b8fb023c45cf39fd7131be96d6a12767fd8b794c09dd37dd6abd597dc8c2"
+    },
+    {
+      "path": "/tmp/cloudnest-model-schema-plan-source-final-after-20261129.json",
+      "bytes": 72994,
+      "sha256": "aa44b8fb023c45cf39fd7131be96d6a12767fd8b794c09dd37dd6abd597dc8c2"
+    }
+  ],
+  "this_batch_ci": "Pending exact final publication SHA.",
+  "limitations": [
+    "Read-only plan only; no version ledger or apply engine is implemented by this batch.",
+    "Visible metadata depends on privileges; wholly hidden objects and DDL ABA cannot be excluded.",
+    "Plan SHA is not a signature, authorization, lock or migration success.",
+    "Synthetic isolated test data only; no production database inspected or changed.",
+    "Historical adoption/upgrade, resumable DDL, incident identity/key recovery and remaining G10/G11 stay open.",
+    "No G01/G02 formal review was read and no PR was merged."
+  ]
+}

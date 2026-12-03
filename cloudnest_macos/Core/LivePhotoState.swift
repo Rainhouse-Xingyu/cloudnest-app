@@ -63,6 +63,7 @@ final class LivePhotoBindingState {
     let image: FileItem
     private var operation: Task<Void,Never>?
     private var generation = UUID()
+    private var navigation = MediaPageNavigation()
     private(set) var page: MotionCandidatePage?
     private(set) var query: PhotoQuery?
     private(set) var busy = false
@@ -71,27 +72,40 @@ final class LivePhotoBindingState {
     private(set) var receipt: LivePhotoPair?
     private(set) var error: String?
 
+    var canPrevious: Bool { page.map { navigation.canPrevious(from:$0.page) } ?? false }
+
     init(session: SessionState, image: FileItem) {
         self.session = session; self.image = image; identity = session.transferIdentity
     }
-    func load(_ query: PhotoQuery, page number: Int = 1) async {
+    func load(_ query: PhotoQuery, page number: Int = 1, continuing: Bool = false) async {
         guard !submitting, !locked else { return }
         operation?.cancel()
+        if number == 1 && !continuing { navigation = MediaPageNavigation() }
         let id = UUID(); generation = id; self.query = query; page = nil; busy = true; error = nil
         let task = Task {
             defer { if generation == id { busy = false; operation = nil } }
             do {
                 try session.requireTransferIdentity(identity)
-                let result = try await session.motionCandidates(query:query,page:number)
+                let cursor = try navigation.cursor(for:number)
+                let result = try await session.motionCandidates(query:query,page:number,cursor:cursor,mode:navigation.mode)
                 try Task.checkCancellation(); try session.requireTransferIdentity(identity)
                 guard generation == id else { return }
+                try navigation.accept(page:number,mode:result.mode,next:result.nextCursor)
                 page = result
             } catch is CancellationError { return }
             catch {
-                if generation == id { self.error = (error as? ServerError)?.localizedDescription ?? "动态片段读取失败，请关闭后重试。" }
+                if generation == id { navigation = MediaPageNavigation(); self.error = (error as? ServerError)?.localizedDescription ?? "动态片段读取失败，请关闭后重试。" }
             }
         }
         operation = task; await task.value
+    }
+    func next() async {
+        guard !busy, !locked, let page, let query, page.hasNext else { return }
+        await load(query,page:page.page+1,continuing:true)
+    }
+    func previous() async {
+        guard !busy, !locked, let page, let query, canPrevious else { return }
+        await load(query,page:page.page-1,continuing:true)
     }
     func bind(_ video: FileItem) async {
         guard !busy, !locked, page?.items.contains(video) == true else { return }
@@ -113,7 +127,7 @@ final class LivePhotoBindingState {
     }
     func discard() {
         generation = UUID(); operation?.cancel(); operation = nil
-        page = nil; receipt = nil
+        page = nil; receipt = nil; navigation = MediaPageNavigation()
         if !submitting { busy = false }
     }
 }

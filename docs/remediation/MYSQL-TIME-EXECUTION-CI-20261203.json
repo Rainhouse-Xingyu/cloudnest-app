@@ -1,0 +1,153 @@
+{
+  "verified_utc": "2026-12-03 07:59:04 UTC",
+  "commit": "1f034b5bc0572f34947a94eee92491961829ba95",
+  "tree": "243d81af7323084af3bd529ce95c4e4fe09e40c5",
+  "checkout_merge_commit": "954a7ea3d05f2d194591fc87be9c881c9c1e4a6d",
+  "all_green": true,
+  "pr_raw_logs_verified": 12,
+  "backend_run": 47060119976,
+  "native_run": 47060119904,
+  "push_runs": [
+    {
+      "id": 47060112289,
+      "name": "macOS client verification",
+      "conclusion": "success"
+    },
+    {
+      "id": 47060112254,
+      "name": "Backend verification",
+      "conclusion": "success"
+    }
+  ],
+  "jobs": [
+    {
+      "id": 144093230120,
+      "name": "agent-keychain",
+      "conclusion": "success",
+      "raw_log_characters": 21089
+    },
+    {
+      "id": 144093230347,
+      "name": "build-test",
+      "conclusion": "success",
+      "raw_log_characters": 1191776
+    },
+    {
+      "id": 144093230493,
+      "name": "workspace-upgrade",
+      "conclusion": "success",
+      "raw_log_characters": 40587
+    },
+    {
+      "id": 144093230498,
+      "name": "Server and Agent release (ubuntu-latest)",
+      "conclusion": "success",
+      "raw_log_characters": 25813
+    },
+    {
+      "id": 144093230560,
+      "name": "model-schema-baseline",
+      "conclusion": "success",
+      "raw_log_characters": 97874
+    },
+    {
+      "id": 144093230604,
+      "name": "heif-native",
+      "conclusion": "success",
+      "raw_log_characters": 53380
+    },
+    {
+      "id": 144093230610,
+      "name": "agent-native",
+      "conclusion": "success",
+      "raw_log_characters": 36274
+    },
+    {
+      "id": 144093230648,
+      "name": "Server and Agent release (macos-latest)",
+      "conclusion": "success",
+      "raw_log_characters": 28165
+    },
+    {
+      "id": 144093230656,
+      "name": "pdf-native",
+      "conclusion": "success",
+      "raw_log_characters": 55423
+    },
+    {
+      "id": 144093230657,
+      "name": "vulnerabilities",
+      "conclusion": "success",
+      "raw_log_characters": 20398
+    },
+    {
+      "id": 144093229674,
+      "name": "macOS client (macos-26)",
+      "conclusion": "success",
+      "raw_log_characters": 492848
+    },
+    {
+      "id": 144093230036,
+      "name": "macOS client (xcode-27)",
+      "conclusion": "success",
+      "raw_log_characters": 491708
+    }
+  ],
+  "linux": {
+    "full": {
+      "passed": 387,
+      "skipped": 0,
+      "failed": 0,
+      "seconds": [
+        511.114
+      ]
+    },
+    "network": {
+      "passed": 2,
+      "skipped": 0,
+      "failed": 0,
+      "seconds": [
+        98.225
+      ]
+    },
+    "ai": {
+      "passed": 50,
+      "skipped": 0,
+      "failed": 0,
+      "seconds": [
+        102.322
+      ]
+    }
+  },
+  "timestamp_snapshot_restore": {
+    "actual_case_seconds": 4.67,
+    "package_seconds": 5.697
+  },
+  "native": {
+    "macos26_full_seconds": 157.635,
+    "macos26_non_utc_seconds": 16.671,
+    "xcode27_full_seconds": 239.428,
+    "xcode27_non_utc_seconds": 21.748,
+    "release_harness_archive_seven_refusals": true
+  },
+  "release_artifacts": {
+    "linux": {
+      "id": 15697497602,
+      "bytes": 29164449
+    },
+    "mac": {
+      "id": 15697655968,
+      "bytes": 29878421
+    },
+    "guards": {
+      "release": 7,
+      "monitor": 4
+    }
+  },
+  "scope_notes": [
+    "PR checkout is the recorded merge commit against unchanged G09 base, not a claim that its SHA equals branch head",
+    "No production migration or formal deferred G01/G02 review performed",
+    "Native harness build/packaging does not replace pending visible pagination GUI acceptance",
+    "Follow-up search overlay baseline is separate from this published tree and timestamp CI"
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "verified_utc": "2026-12-03 07:17:01 UTC",
+  "commit": "8d6a4aaf14aa85cc6476308ba68430c103ad002c",
+  "tree": "d6f8496e2621ba35fdf3abefe65fed7712454632",
+  "checkout_merge_commit": "261733bce4a4827d65aa7199d4e1fc628394d696",
+  "all_green": true,
+  "pr_raw_logs_verified": 12,
+  "backend_run": 47054450858,
+  "native_run": 47054450868,
+  "push_runs": [
+    {
+      "id": 47054441848,
+      "name": "macOS client verification",
+      "conclusion": "success"
+    },
+    {
+      "id": 47054441873,
+      "name": "Backend verification",
+      "conclusion": "success"
+    }
+  ],
+  "jobs": [
+    {
+      "id": 144074220389,
+      "name": "model-schema-baseline",
+      "conclusion": "success",
+      "raw_log_characters": 95718
+    },
+    {
+      "id": 144074220675,
+      "name": "agent-native",
+      "conclusion": "success",
+      "raw_log_characters": 36270
+    },
+    {
+      "id": 144074220743,
+      "name": "Server and Agent release (macos-latest)",
+      "conclusion": "success",
+      "raw_log_characters": 28084
+    },
+    {
+      "id": 144074220781,
+      "name": "Server and Agent release (ubuntu-latest)",
+      "conclusion": "success",
+      "raw_log_characters": 25818
+    },
+    {
+      "id": 144074220795,
+      "name": "heif-native",
+      "conclusion": "success",
+      "raw_log_characters": 53462
+    },
+    {
+      "id": 144074220823,
+      "name": "agent-keychain",
+      "conclusion": "success",
+      "raw_log_characters": 21080
+    },
+    {
+      "id": 144074220921,
+      "name": "build-test",
+      "conclusion": "success",
+      "raw_log_characters": 1167631
+    },
+    {
+      "id": 144074220978,
+      "name": "pdf-native",
+      "conclusion": "success",
+      "raw_log_characters": 55049
+    },
+    {
+      "id": 144074221063,
+      "name": "vulnerabilities",
+      "conclusion": "success",
+      "raw_log_characters": 20322
+    },
+    {
+      "id": 144074221083,
+      "name": "workspace-upgrade",
+      "conclusion": "success",
+      "raw_log_characters": 40659
+    },
+    {
+      "id": 144074220515,
+      "name": "macOS client (xcode-27)",
+      "conclusion": "success",
+      "raw_log_characters": 481565
+    },
+    {
+      "id": 144074221028,
+      "name": "macOS client (macos-26)",
+      "conclusion": "success",
+      "raw_log_characters": 484953
+    }
+  ],
+  "backend": {
+    "full_seconds": 522.13,
+    "full": {
+      "passed": 381,
+      "skipped": 0,
+      "failed": 0
+    },
+    "network_seconds": 98.284,
+    "ai_seconds": 107.253,
+    "ai": {
+      "passed": 50,
+      "skipped": 0,
+      "failed": 0
+    },
+    "final_checks_seconds": [
+      0.006,
+      0.007,
+      0.007
+    ],
+    "new_metrics_auth_privacy_case_seconds": 0.6,
+    "new_pool_wait_case_total_seconds": 1.32,
+    "new_monitor_recovery_seconds": 12.14,
+    "new_monitor_tls_redirect_heap_case_seconds": 0.79
+  },
+  "native": {
+    "macos26": {
+      "full_seconds": 146.123,
+      "non_utc_seconds": 8.566,
+      "release": true,
+      "harness": true,
+      "actual_archive_and_seven_refusals": true
+    },
+    "xcode27": {
+      "full_seconds": 229.749,
+      "non_utc_seconds": 13.534,
+      "release": true,
+      "harness": true,
+      "actual_archive_and_seven_refusals": true
+    }
+  },
+  "release": {
+    "macos": {
+      "job": 144074220743,
+      "artifact": 15693562701,
+      "bytes": 29839145
+    },
+    "linux": {
+      "job": 144074220781,
+      "artifact": 15693762368,
+      "bytes": 29124655
+    },
+    "monitor_protocol_units_both_hosts": 4,
+    "archive_guards_both_hosts": 7,
+    "packaged_monitor_source_hash_and_native_help_checked": true
+  },
+  "limits": [
+    "No GUI acceptance while desktop unavailable",
+    "Metrics snapshots do not prove complete transfers, dependency readiness or whole-machine memory",
+    "CLI local alerts only; external delivery/rotation/multi-instance aggregation not configured",
+    "AI50 is protocol/SQL/source coverage, not real inference",
+    "Original endpoint404, fixture path and missingGoPath failures retained in committed ledger",
+    "No production/model/history changes, no deferred reviews read, no merges; G10/G11 remain active",
+    "Receipt retained locally for the next substantive batch to avoid receipt-only CI loops"
+  ]
+}

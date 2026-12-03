@@ -37,6 +37,11 @@ func CopyPinnedStorage(ctx context.Context, out io.Writer, object model.Storage)
 	if _, err := hex.DecodeString(pinned.FileHash); err != nil {
 		return 0, contract.ErrStorageIntegrity
 	}
+	release, err := AcquireVerificationIO(ctx)
+	if err != nil {
+		return 0, err
+	}
+	defer release()
 	in, err := os.Open(pinned.FilePath)
 	if err != nil {
 		return 0, err

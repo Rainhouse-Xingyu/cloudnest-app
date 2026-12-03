@@ -17,6 +17,12 @@ import (
 	"cloudenest_go/internal/frpagent"
 )
 
+var (
+	buildVersion = "dev"
+	buildCommit  = "none"
+	buildTime    = "unknown"
+)
+
 func main() {
 	if len(os.Args) == 3 && os.Args[1] == "__supervise-frpc" {
 		ctx, cancel := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
@@ -30,6 +36,13 @@ func main() {
 	}
 }
 func run(args []string) error {
+	if len(args) > 0 && (args[0] == "version" || args[0] == "--version") {
+		if len(args) != 1 {
+			return errors.New("version takes no arguments")
+		}
+		fmt.Printf("cloudnest-agent version=%s commit=%s build_time=%s\n", buildVersion, buildCommit, buildTime)
+		return nil
+	}
 	if len(args) > 0 && args[0] == "launch-agent" {
 		return launchAgent(args[1:], os.Stdout)
 	}
@@ -37,7 +50,7 @@ func run(args []string) error {
 		return systemdUnit(args[1:], os.Stdout)
 	}
 	if len(args) == 0 || (args[0] != "enroll" && args[0] != "run" && args[0] != "protect-state") {
-		return errors.New("usage: cloudnest-agent enroll|run|protect-state|launch-agent|systemd-unit --state /absolute/private/directory (see docs/remediation/FRP-AGENT.md)")
+		return errors.New("usage: cloudnest-agent version | enroll|run|protect-state|launch-agent|systemd-unit --state /absolute/private/directory (see docs/remediation/FRP-AGENT.md)")
 	}
 	f := flag.NewFlagSet("cloudnest-agent", flag.ContinueOnError)
 	state := f.String("state", "", "absolute private state directory")

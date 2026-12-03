@@ -8,6 +8,10 @@ protocol DownloadableFile: Sendable {
 }
 
 struct FileItem: Decodable, Identifiable, Equatable, DownloadableFile {
+	static func validateListing(_ items: [FileItem]) throws {
+		guard items.allSatisfy({ $0.id > 0 && $0.parentID >= 0 && $0.size >= 0 && ($0.userID.map { $0 > 0 } ?? true) && ($0.workspaceID.map { $0 > 0 } ?? true) }),
+		      Set(items.map(\.id)).count == items.count else { throw ServerError.invalidResponse }
+	}
     let id: Int64
     let filename: String
     let parentID: Int64
@@ -81,8 +85,8 @@ extension ServerAPI {
         let query = recycleBin ? [] : [URLQueryItem(name: "parent_id", value: String(parentID))]
         let result: FileList = try await request(origin, path, token: token, query: query, maximumBytes: 8 * 1024 * 1024)
         let items = result.items ?? []
-        guard items.allSatisfy({ $0.id > 0 && $0.parentID >= 0 && $0.size >= 0 && ($0.userID.map { $0 > 0 } ?? true) && ($0.workspaceID.map { $0 > 0 } ?? true) }),
-              Set(items.map(\.id)).count == items.count else { throw ServerError.invalidResponse }
+        guard items.count <= 10000 else { throw ServerError.invalidResponse }
+        try FileItem.validateListing(items)
         return items
     }
 

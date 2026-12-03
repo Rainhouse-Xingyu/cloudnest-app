@@ -73,7 +73,6 @@ type FrpRepository interface {
 	ListReservations(context.Context, FrpActor, int64, int64, int) ([]model.FrpReservation, error)
 	FrpServerRepository
 	GetAgentHeartbeat(context.Context, int64, bool, int64) (*AgentHeartbeatState, error)
-	WithLegacyDevice(context.Context, int64, bool, int64, func(context.Context) error) error
 	CreateDevice(ctx context.Context, actor FrpActor, device model.Device) (model.Device, error)
 	ListDevices(ctx context.Context, uid int64, isAdmin bool, statusFilter *int8, retired bool) ([]model.Device, error)
 	GetDeviceByID(ctx context.Context, deviceID int64, retired ...bool) (model.Device, error)
@@ -91,5 +90,4 @@ type FrpRepository interface {
 	ListConfigsByDeviceID(ctx context.Context, deviceID int64) ([]model.FrpConfig, error)
 	GetConfigByID(ctx context.Context, configID int64) (model.FrpConfig, error)
 	ResolveConfigID(ctx context.Context, deviceID int64, requested *int64) (int64, error)
-	CreateOperationLog(ctx context.Context, row model.OperationLog) error
 }

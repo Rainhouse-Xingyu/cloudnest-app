@@ -1,0 +1,60 @@
+{
+  "verified_utc": "2026-12-02",
+  "source_base": "2d9bc93484c1dd9c3d3d75e15c736bb851e33bcf",
+  "recovery_test_sha256": "dd692b882c34766cd299b29493dbb78df97018eca5be78a8cb8605add2b3d01d",
+  "runner_sha256": "aeff3f51c3908949fcf7feb49188917ee5a94f81da091a2681bea146e189c5bb",
+  "receipt_sha256": "7ee923b82138d734ab4787f166c4df6c52559c0abb85145eb6498a3840b08c05",
+  "go_version": "go1.26.11",
+  "mysql_server": "8.4.13",
+  "mysql_client": "8.4.13",
+  "race": true,
+  "source_pin_count": 597,
+  "source_pins_equal": true,
+  "source_pin_before_sha256": "cbacf60bae97eb27883f8b00e16f6bc34a2766d05cec466b2c7fc273b43bc422",
+  "source_pin_after_sha256": "cbacf60bae97eb27883f8b00e16f6bc34a2766d05cec466b2c7fc273b43bc422",
+  "rounds": [
+    {
+      "round": "first",
+      "passed": false,
+      "case_seconds": 1.1,
+      "package_seconds": 3.221,
+      "log_path": "/tmp/cloudnest-recovery-drill-first-20261202.log",
+      "log_sha256": "be6abe301b264ffdf2e4fb655f1374ce45997ec9736bcc61d3ebae378a7d34a7",
+      "reason": "Harness expected 200 for successful Agent revoke; actual contract is 204. Corrected test expectation; no product change."
+    },
+    {
+      "round": "second",
+      "passed": true,
+      "case_seconds": 1.59,
+      "package_seconds": 4.654,
+      "log_path": "/tmp/cloudnest-recovery-drill-second-20261202.log",
+      "log_sha256": "e81faff30c6587c99749b2b50dbc9da9c412b35826411661f2fcc571128f71e2",
+      "scope": "SQL rollback, signing secret rotation, revoke/reenroll, share revocation, hold retention and file bytes."
+    },
+    {
+      "round": "final",
+      "passed": true,
+      "case_seconds": 1.58,
+      "package_seconds": 4.511,
+      "log_path": "/tmp/cloudnest-recovery-drill-final-20261202.log",
+      "log_sha256": "1927dc78af867afc8d8ee48233fea94b4b730416b06d3c18491b28d8be81f93d",
+      "scope": "Added exact security snapshot and full uncertain reservation identity checks."
+    },
+    {
+      "round": "fenced",
+      "passed": true,
+      "case_seconds": 1.76,
+      "package_seconds": 4.677,
+      "log_path": "/tmp/cloudnest-recovery-drill-fenced-20261202.log",
+      "log_sha256": "6ff36a7d559ad8988ea28c9b65c864a4ca60bab18d72fabc92bd865d1a7f3281",
+      "scope": "Added diagnostic independent-capability status after JWT rotation and receipt secret leak guard."
+    }
+  ],
+  "ci": "New recovery drill is pending exact-commit CI. Parent 2d9bc93 CI is recorded separately; it did not contain this test.",
+  "limits": [
+    "Synthetic private SQL snapshot, physical files and Redis deliberately retained",
+    "All servers bound to loopback; no public production recovery or live tunnel shutdown claimed",
+    "No real Keychain migration or FRPS credential/certificate rotation in this case",
+    "Owner credentials available in fixture; real recovery must retain isolation until owner verification and ACL/share review finish"
+  ]
+}

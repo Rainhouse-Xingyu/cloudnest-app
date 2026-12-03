@@ -1,0 +1,76 @@
+{
+  "verified_utc": "2026-12-02",
+  "source_base": "6dadcd924770411c2ae8bf340b4eef6f7e88e019",
+  "status": "observability and Linux reproduction pending; no root-cause fix claimed",
+  "go_version": "go1.26.11",
+  "poppler_version": "26.11.0",
+  "platform": "darwin/arm64",
+  "race": true,
+  "source_pin_count": 602,
+  "pin_before_sha256": "b838583155637061a918a5997f8c89c2378437bd11784d22e247901ad9f75038",
+  "pin_after_sha256": "b838583155637061a918a5997f8c89c2378437bd11784d22e247901ad9f75038",
+  "source_pins_equal": true,
+  "source_hashes": {
+    "cloudnest_go/internal/pdfextract/diagnostic.go": "7f2396c68b5dec2eb1c89f8f5d3add36e06caca4119690e1670a9fdac828fe73",
+    "cloudnest_go/internal/pdfextract/process.go": "8ca453293ee9e36877609347d7319f9fb43faabaef51eb8d6d85ca5103a7879c",
+    "cloudnest_go/internal/pdfextract/pdf.go": "ca768cdd1dd94b138e2c1f58996917fb909c1282966494d7a938c9d9328037af",
+    "cloudnest_go/internal/pdfextract/pdf_test.go": "ead2a689738f8f669526b255acff4a1be0eb61e762d6ecc9f842b948e5ebf899"
+  },
+  "local": {
+    "render_repeat": 50,
+    "render_package_seconds": 8.921,
+    "full_pdf_top_level_cases": [
+      {
+        "name": "TestPDFRealTextAndDescriptor",
+        "seconds": 0.07
+      },
+      {
+        "name": "TestPDFRealRejectsPartialEncryptedAndPageLimit",
+        "seconds": 0.09
+      },
+      {
+        "name": "TestPDFRealRenderPropagatesOCRFailure",
+        "seconds": 0.13
+      },
+      {
+        "name": "TestPDFNativeFailureDiagnosticsDoNotExposeStderr",
+        "seconds": 0.38
+      },
+      {
+        "name": "TestPDFLimitsMissingToolsAndCancellation",
+        "seconds": 0.0
+      },
+      {
+        "name": "TestPDFSubprocessOutputAndDeadline",
+        "seconds": 0.59
+      },
+      {
+        "name": "TestPDFHelperRejectsUnknownArguments",
+        "seconds": 0.0
+      },
+      {
+        "name": "TestPDFSubprocessLimitsAndEnvironment",
+        "seconds": 0.39
+      },
+      {
+        "name": "TestPDFRejectsOversizedSourceBeforeNativeParsing",
+        "seconds": 0.0
+      }
+    ],
+    "full_pdf_package_seconds": 3.056,
+    "skipped": 0,
+    "log_sha256": "eda35c31c2cffe0c2907fa71bdd58f5e6d3d7d1c92740ad60ed79436d4bc6bb4",
+    "full_unit_race_vet_build": "passed with actual private Poppler enabled",
+    "checks_log_sha256": "43d1075775fea9eb1ccd7a77fd6056e5c50a5040f48100f461df72232a03dd40",
+    "linux_compile": "passed, not executed; initial compile-only attempt inherited -race with CGO=0 and was rejected, then reran with GOFLAGS empty",
+    "linux_binary_sha256": "2e4240ffea73f17ba06a7083e6430fb5e7402822efde7c026e67fd02f11679f9"
+  },
+  "ci": "Add independent Linux pdf-native 50-repeat + full-package job. Parent 6dadcd9 failed in PDF unit before OCR; final parent CI and new exact-commit outcomes separately recorded.",
+  "privacy": "Public error text and errors.Is unchanged; stage/exit/signal/length/runtime-memory-marker only. Raw stderr and PDF data never attached.",
+  "limits": [
+    "Mac result does not reproduce or fix Linux failure",
+    "No Linux runtime locally available",
+    "CPU/memory/output/deadline limits retained; no automatic retry or allowed-error weakening",
+    "Relation to earlier historical PDF failures is not established"
+  ]
+}

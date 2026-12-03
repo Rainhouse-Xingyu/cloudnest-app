@@ -3,9 +3,7 @@ package app
 import (
 	"context"
 	"errors"
-	"fmt"
 	"net/http"
-	"strings"
 
 	"cloudenest_go/internal/agentauth"
 	"cloudenest_go/internal/agentcommand"
@@ -136,25 +134,22 @@ func NewContainer(cfg config.Config, db *gorm.DB, rdb *redis.Client) *Container 
 	}
 }
 
-// Share codes are bearer credentials, including on failed or unmatched routes.
-func accessLog(p gin.LogFormatterParams) string {
-	path := p.Path
-	if strings.HasPrefix(path, "/api/public/shares/") {
-		path = "/api/public/shares/:code"
-	} else if strings.HasPrefix(path, "/api/shares/") {
-		path = "/api/shares/:code"
-	}
-	return fmt.Sprintf("[GIN] %s | %d | %v | %s | %s %q\n",
-		p.TimeStamp.Format("2006/01/02 - 15:04:05"), p.StatusCode, p.Latency, p.ClientIP, p.Method, path)
-}
-
 // NewRouter 统一构建路由与中间件。
 func (c *Container) NewRouter() *gin.Engine {
 	r := gin.New()
-	r.Use(gin.LoggerWithConfig(gin.LoggerConfig{SkipQueryString: true, Formatter: accessLog}), middleware.RecoverHTTP())
+	metrics := newRequestMetrics()
+	r.Use(accessRoute, gin.LoggerWithConfig(gin.LoggerConfig{SkipQueryString: true, Formatter: accessLog}), metrics.observe, middleware.RecoverHTTP(), fileListingBudget, runtimeMetricsBudget)
+	// Write the existing default 404 within the middleware chain so its bytes
+	// are counted before the access record, rather than after the logger returns.
+	r.NoRoute(func(ctx *gin.Context) {
+		ctx.Data(http.StatusNotFound, "text/plain", []byte("404 page not found"))
+	})
 	r.Use(middleware.ProtectBlobReads(c.Blobs))
 	// Forwarding headers are untrusted until an explicit ingress policy exists.
 	_ = r.SetTrustedProxies(nil)
+	r.GET("/healthz", liveness)
+	ready := &readiness{container: c}
+	r.GET("/readyz", ready.serve)
 
 	r.POST("/api/auth/login", middleware.LoginRateLimit(c.RDB), c.AuthHandler.Login)
 	r.GET("/api/public/shares/:code", middleware.PublicShareRateLimit(c.RDB, false), c.FileHandler.PublicShareInfo)
@@ -267,10 +262,10 @@ func (c *Container) NewRouter() *gin.Engine {
 	api.POST("/frp/devices/:id/commands", handler.AgentTransport, commands.Enqueue)
 	api.POST("/frp/devices/:id/deploy-config", handler.AgentTransport, commands.Deploy)
 	api.POST("/frp/devices/:id/reload", handler.AgentTransport, commands.Reload)
-	api.POST("/frp/devices/:id/status/report", c.FrpHandler.ReportDeviceStatus)
+	api.POST("/frp/devices/:id/status/report", handler.LegacyDeviceExecution)
 	api.GET("/frp/devices/:id/status", c.FrpHandler.GetDeviceStatus)
-	api.GET("/frp/devices/:id/commands/next", c.FrpHandler.PullNextCommand)
-	api.POST("/frp/commands/:command_id/result", c.FrpHandler.ReportCommandResult)
+	api.GET("/frp/devices/:id/commands/next", handler.LegacyDeviceExecution)
+	api.POST("/frp/commands/:command_id/result", handler.LegacyDeviceExecution)
 	api.GET("/frp/devices/:id/commands", handler.AgentTransport, commands.List)
 	api.POST("/live-photos/bind", c.LivePhotoHandler.Bind)
 	api.POST("/live-photos/auto-bind", c.LivePhotoHandler.AutoBind)
@@ -290,6 +285,7 @@ func (c *Container) NewRouter() *gin.Engine {
 
 	admin := api.Group("/admin")
 	admin.Use(middleware.RequireAdmin())
+	admin.GET("/metrics", metrics.serve(c))
 	admin.POST("/users", c.AdminHandler.CreateUser)
 	admin.PUT("/users/:id/permissions", c.AdminHandler.SetUserPermissions)
 

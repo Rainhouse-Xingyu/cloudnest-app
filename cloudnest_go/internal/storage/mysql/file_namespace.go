@@ -42,17 +42,38 @@ func fileNamespaceKey(ownerID, parentID int64) string {
 func lockFileNamespaces(tx *gorm.DB, keys ...string) error {
 	sort.Strings(keys)
 	previous := ""
+	unique := make([]string, 0, len(keys))
 	for _, key := range keys {
 		if key == previous {
 			continue
 		}
 		previous = key
-		row := model.FileNamespace{Key: key}
-		if err := tx.Clauses(clause.OnConflict{DoNothing: true}).Create(&row).Error; err != nil {
+		unique = append(unique, key)
+	}
+	// ON DUPLICATE KEY's no-op takes the same row locks as the former
+	// per-key INSERT. Sorted input and sorted PRIMARY-key reads retain the
+	// namespace ordering, including across bounded chunks. All locks remain
+	// owned by the caller's transaction, never by an independent transaction.
+	const batchSize = 256
+	for start := 0; start < len(unique); start += batchSize {
+		end := start + batchSize
+		if end > len(unique) {
+			end = len(unique)
+		}
+		batch := unique[start:end]
+		rows := make([]model.FileNamespace, len(batch))
+		for i, key := range batch {
+			rows[i].Key = key
+		}
+		if err := tx.Clauses(clause.OnConflict{DoNothing: true}).Create(&rows).Error; err != nil {
 			return err
 		}
-		if err := tx.Clauses(clause.Locking{Strength: "UPDATE"}).First(&row, "namespace_key = ?", key).Error; err != nil {
+		var locked []model.FileNamespace
+		if err := tx.Clauses(clause.Locking{Strength: "UPDATE"}).Where("namespace_key IN ?", batch).Order("namespace_key").Find(&locked).Error; err != nil {
 			return err
+		}
+		if len(locked) != len(batch) {
+			return contract.ErrConflict
 		}
 	}
 	return nil

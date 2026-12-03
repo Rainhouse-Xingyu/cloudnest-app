@@ -1,0 +1,125 @@
+{
+  "verified_utc": "2026-12-02",
+  "commit": "4794da8bde0a536a7b5a89a1c1f3a13062fb68ee",
+  "checkout_merge_commit": "3517802133121b04b499d4e636522d019e109cfd",
+  "all_green": true,
+  "raw_logs_verified": 12,
+  "backend_run": 46992640731,
+  "native_run": 46992640779,
+  "jobs": [
+    {
+      "id": 143863495217,
+      "name": "agent-native",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143863495689,
+      "name": "Server and Agent release (ubuntu-latest)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143863495706,
+      "name": "Server and Agent release (macos-latest)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143863495730,
+      "name": "workspace-upgrade",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143863495734,
+      "name": "model-schema-baseline",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143863495807,
+      "name": "heif-native",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143863495814,
+      "name": "pdf-native",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143863495842,
+      "name": "agent-keychain",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143863495845,
+      "name": "build-test",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143863495874,
+      "name": "vulnerabilities",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143863494996,
+      "name": "macOS client (xcode-27)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143863495218,
+      "name": "macOS client (macos-26)",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "backend": {
+    "full_seconds": 456.648,
+    "network_seconds": 98.323,
+    "ai_protocol_seconds": 105.414,
+    "ai_top_level_cases": 50,
+    "ai_skipped": 0,
+    "performance_compile_seconds": 0.006,
+    "evaluation_pagination_seconds": 0.006,
+    "model_load_compile_seconds": 0.006
+  },
+  "legacy_execution": {
+    "real_tls_three_operations_seconds": 5.23,
+    "status": "All owner JWT execution refused with retained queue/status/command data; stale/future/unverified legacy status remains offline"
+  },
+  "native": {
+    "xcode27": {
+      "full_seconds": 210.196,
+      "non_utc_seconds": 10.354
+    },
+    "macos26": {
+      "full_seconds": 162.166,
+      "non_utc_seconds": 8.48
+    },
+    "both": "Universal Release, strict signing, isolated harness, actual archive round trip and seven rejection cases; ZIP/receipts uploaded"
+  },
+  "go_release": {
+    "linux": {
+      "unit_methods": 7,
+      "unit_seconds": 0.389,
+      "native_cli": "linux/amd64",
+      "cross_build": "linux/arm64",
+      "artifact_id": 15664987258
+    },
+    "macos": {
+      "unit_methods": 7,
+      "unit_seconds": 0.434,
+      "native_cli": "darwin/arm64",
+      "cross_build": "darwin/amd64",
+      "artifact_id": 15666610593
+    }
+  },
+  "limits": "Only the security retirement commit, not later JSON access-log source. Actual model inference remains local. No production/public FRPS or shipping App notarization claim."
+}

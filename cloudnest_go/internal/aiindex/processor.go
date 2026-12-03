@@ -12,6 +12,7 @@ import (
 	"cloudenest_go/internal/imageprep"
 	"cloudenest_go/internal/indexqueue"
 	"cloudenest_go/internal/pdfextract"
+	"cloudenest_go/internal/service/contract"
 	"cloudenest_go/model"
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
@@ -70,6 +71,9 @@ func (p *Processor) Process(ctx context.Context, j model.AIIndexJob) (func(*gorm
 	}
 	in, object, err := blob.OpenPinnedStorage(ctx, model.Storage{ID: *f.StorageID})
 	if err != nil {
+		if errors.Is(err, contract.ErrVerificationBusy) {
+			return nil, failure("extraction_busy", true)
+		}
 		return nil, failure("source_integrity", false)
 	}
 	if object.FileHash != j.SourceHash {

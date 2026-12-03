@@ -13,6 +13,118 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  release-artifacts:
+    name: Server and Agent release (${{ matrix.runner }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-latest
+            targets: --target linux/amd64 --target linux/arm64
+          - runner: macos-latest
+            targets: --target darwin/amd64 --target darwin/arm64
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version-file: cloudnest_go/go.mod
+          cache-dependency-path: cloudnest_go/go.sum
+      - name: Verify release archive and output guards
+        run: python3 -B -m unittest discover -s cloudnest_go/scripts -p 'test_release.py' -v
+      - name: Verify monitor protocol and credential-file guards
+        run: python3 -B -m unittest discover -s cloudnest_go/scripts -p 'test_monitor.py' -v
+      - name: Build both binaries, verify archives and run native CLI smoke tests
+        run: python3 cloudnest_go/scripts/release.py "ci-${{ github.sha }}" --output "$RUNNER_TEMP/cloudnest-release" ${{ matrix.targets }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: server-agent-${{ matrix.runner }}-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/cloudnest-release/*.tar.gz
+            ${{ runner.temp }}/cloudnest-release/release-index.json
+          if-no-files-found: error
+          retention-days: 7
+  pdf-native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CLOUDNEST_TEST_POPPLER_BIN: /usr/bin
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version-file: cloudnest_go/go.mod
+          cache-dependency-path: cloudnest_go/go.sum
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils util-linux python3
+      - name: Repeat actual scanned PDF render with bounded safe failure diagnostics
+        run: go test -race -count=50 -timeout=3m -v ./internal/pdfextract -run '^TestPDFRealRenderPropagatesOCRFailure$'
+        working-directory: cloudnest_go
+      - name: Verify actual PDF parsing, containment and diagnostic privacy
+        run: go test -race -count=1 -timeout=1m -v ./internal/pdfextract
+        working-directory: cloudnest_go
+  model-schema-baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version-file: cloudnest_go/go.mod
+          cache-dependency-path: cloudnest_go/go.sum
+      - name: Review an empty database without initializing it
+        run: ./scripts/test-integration.sh -tags=integration,schemacatalog -run '^TestModelSchemaPlanEmptyDatabaseBindsTargetAndStaysEmpty$' -timeout=3m
+      - name: Verify versioned model upgrades, rejected plans, SIGKILL and resume
+        run: ./scripts/test-integration.sh -tags=integration,modelmigration -run '^TestVersionedModelMigration$' -timeout=3m
+      - name: Restore original and applied timestamp snapshots with database-bound receipts
+        run: ./scripts/test-integration.sh -tags=integration,legacyupgrade,timeexecutionrestore -run '^TestMySQLTimeExecutionBackupRestore$' -timeout=3m
+      - name: Export current model schema from an empty disposable database
+        env:
+          CLOUDNEST_TEST_SCHEMA_CATALOG_EXPORT: ${{ runner.temp }}/cloudnest-model-schema.json
+        run: ./scripts/test-integration.sh -tags=integration,schemacatalog -run '^TestModelSchemaCatalogExport$' -timeout=3m
+      - name: Replay compiled frozen SQL in another empty database and verify real APIs
+        env:
+          CLOUDNEST_TEST_SCHEMA_CATALOG_REPLAY: ${{ runner.temp }}/cloudnest-model-schema.json
+        run: ./scripts/test-integration.sh -tags=integration,schemacatalog -run '^TestModelSchemaCatalogReplayAndRealAPI$' -timeout=3m
+      - name: Upgrade the actual original initializer with retained files and account permissions
+        run: ./scripts/test-original-model-upgrade.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: model-schema-baseline-report
+          path: ${{ runner.temp }}/cloudnest-model-schema.json
+          if-no-files-found: warn
+  workspace-upgrade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version-file: cloudnest_go/go.mod
+          cache-dependency-path: cloudnest_go/go.sum
+      - name: Rehearse historical workspace upgrade and offline recovery
+        env:
+          CLOUDNEST_TEST_UPGRADE_REPORT: ${{ runner.temp }}/cloudnest-workspace-upgrade.json
+        run: ./scripts/test-workspace-upgrade.sh
+      - name: Rehearse pre-reservation FRP credentials, encrypted history and queue upgrade
+        run: ./scripts/test-frp-upgrade.sh
+      - name: Rehearse SQL rollback credential fencing and Agent reenrollment
+        env:
+          CLOUDNEST_TEST_RECOVERY_REPORT: ${{ runner.temp }}/cloudnest-recovery-drill.json
+        run: ./scripts/test-recovery-drill.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: workspace-upgrade-report
+          path: |
+            ${{ runner.temp }}/cloudnest-workspace-upgrade.json
+            ${{ runner.temp }}/cloudnest-recovery-drill.json
+          if-no-files-found: warn
   agent-keychain:
     runs-on: macos-latest
     timeout-minutes: 10
@@ -52,7 +164,7 @@ jobs:
       - run: ./scripts/test-heif-linux.sh
   build-test:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     env:
       CLOUDNEST_TEST_POPPLER_BIN: /usr/bin
     steps:
@@ -61,7 +173,7 @@ jobs:
         with:
           go-version-file: cloudnest_go/go.mod
           cache-dependency-path: cloudnest_go/go.sum
-      - run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils util-linux python3
       - run: python3 scripts/check-repository.py
       - run: go mod verify && make check && make test
         working-directory: cloudnest_go
@@ -75,6 +187,9 @@ jobs:
       # Keep the real-model test compiled; this runner does not have Ollama.
       # Actual execution is an explicit local make ai-model acceptance step.
       - run: go test -tags=integration,aimodel,aieval,heifmodel -run '^TestAIEvaluationResponsePagination$' ./integration
+        working-directory: cloudnest_go
+      # Compile the opt-in actual-model mixed-load case; CI has no Ollama.
+      - run: go test -tags=integration,aimodel,modelload -run '^$' ./integration
         working-directory: cloudnest_go
   vulnerabilities:
     runs-on: ubuntu-latest

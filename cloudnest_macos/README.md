@@ -14,6 +14,10 @@ xcodebuild -project cloudnest_macos/CloudNest.xcodeproj -scheme CloudNest \
 
 设置 `CLOUDNEST_TEST_KEYCHAIN=1` 会用随机服务名对登录 Keychain 做一轮写入、更新、读取和删除。GitHub Actions 分别在 macOS 26 和 Xcode 27 runner 构建并执行测试。工程使用临时签名，供本机和 CI 验证。
 
+## 打包复核
+
+Universal Release构建后，在仓库根目录运行`python3 scripts/package-macos-app.py /path/to/CloudNest.app /path/to/new-output-directory`。脚本先验证发布版ID/双架构/签名，再归档、解包并核对内容，输出ZIP及摘要清单。CI还执行七类真实损坏/错误产物拒绝检查，方法和来源边界见[macOS发布包复核](../docs/remediation/MACOS-PACKAGING.md)。工程目前仍用ad-hoc签名，打包成功不表示已完成Apple公证或最终安装验收。
+
 ## 连接后端
 
 普通下载采用连续 Range 响应，在有背压的磁盘块边界记录恢复检查点，重新打开应用后仍核对前缀和强 ETag。独立 opt-in GiB 测试、实际窗口恢复和内存测量方法见 [原生大文件验收](../docs/remediation/MACOS-LARGE-FILES.md)。
@@ -41,3 +45,6 @@ AI 页支持真实自然语言检索、原文片段、来源、索引状态与�
 个人文件支持[单文件协作者](../docs/remediation/MACOS-FILE-COLLABORATORS.md)：所有者按用户名添加只读/读写授权，核对当前权限后调整或撤销；读取者仅可查看。新邀请不覆盖已有授权，旧窗口冲突后需关闭刷新。空间文件继续使用空间成员角色，缺失所有者资料时不推定管理权；授权撤销后的名单和文件清理已有实际双账户窗口验证。
 
 [分享管理](../docs/remediation/MACOS-SHARES.md)支持文件入口和侧栏列表、确认创建、有效期、可选提取码、下载次数上限、显式复制链接及确认撤销。文件名按当前读取权限显示，提取码不写入链接或持久状态；未知创建回执须先刷新核对。原生创建/管理与独立匿名访问协议已验收，接收链接的原生打开和匿名流式下载继续实施。
+
+
+安装镜像：`python3 scripts/package-macos-dmg.py /path/to/CloudNest.app /path/to/new-output-directory` 在仓库根目录执行，输出只读DMG及摘要收据。`scripts/test-macos-dmg.py` 额外核验五项拒绝/设备清理，CI两平台实际执行。镜像含Applications快捷方式及安装说明；构建器实际只复制到私有测试目录，不替换用户旧版或访问钥匙串。当前ad-hoc构建未公证，完整流程及边界见[安装镜像说明](../docs/remediation/MACOS-DMG.md)。

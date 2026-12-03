@@ -1,0 +1,98 @@
+{
+  "verified_utc": "2026-12-02",
+  "commit": "7315783a9cd990fdd65627163bc402bc25153634",
+  "all_green": false,
+  "raw_logs_verified": 9,
+  "backend_run": 46863532241,
+  "native_run": 46863531567,
+  "jobs": [
+    {
+      "id": 143398770227,
+      "name": "workspace-upgrade",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143398770642,
+      "name": "agent-native",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143398770645,
+      "name": "heif-native",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143398770854,
+      "name": "agent-keychain",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143398770946,
+      "name": "vulnerabilities",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143398770949,
+      "name": "build-test",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 143398771069,
+      "name": "model-schema-baseline",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143398768223,
+      "name": "macOS client (xcode-27)",
+      "status": "completed",
+      "conclusion": "cancelled"
+    },
+    {
+      "id": 143398769002,
+      "name": "macOS client (macos-26)",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "backend_failure": {
+    "job": 143398770949,
+    "test": "TestGenerateAdmissionAndCancellationReleaseSharedSlots",
+    "message": "generate_test.go:111: invalid generation response",
+    "package_seconds": 2.036,
+    "following_integration_network_ai_and_final_checks": "skipped"
+  },
+  "keychain": {
+    "new_backup_restore_seconds": 7.5,
+    "all_three_cases": "passed"
+  },
+  "upgrades": {
+    "workspace_seconds": 23.88,
+    "frp_seconds": 11.59,
+    "sql_credential_recovery_seconds": 2.35,
+    "model_migration_seconds": 24.6,
+    "original_initializer_seconds": 32.86
+  },
+  "native": {
+    "macos26": {
+      "full_seconds": 138.097,
+      "non_utc_seconds": 8.427,
+      "release_and_harness": "passed"
+    },
+    "xcode27": {
+      "full_seconds": 267.361,
+      "non_utc_seconds": 16,
+      "release": "passed",
+      "harness": "cancelled at 15-minute job budget",
+      "packaging": "skipped",
+      "compiler_or_test_failure": "No failed test or compiler diagnostic identified before cancellation; runner slowdown root cause not established"
+    }
+  },
+  "next_change": "Fix EOF cancellation precedence and allow 20 minutes for the complete native CI job; individual test/inference budgets and assertions retained."
+}

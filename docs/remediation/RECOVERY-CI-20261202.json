@@ -1,0 +1,94 @@
+{
+  "verified_utc": "2026-12-02",
+  "commit": "1279595da4efe8bf3fb0fc8cd6a66a37a1514d1e",
+  "all_green": true,
+  "raw_logs_verified": 9,
+  "backend_run": 46860635456,
+  "native_run": 46860635450,
+  "jobs": [
+    {
+      "id": 143388687162,
+      "name": "agent-native",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143388687662,
+      "name": "workspace-upgrade",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143388687679,
+      "name": "vulnerabilities",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143388687708,
+      "name": "model-schema-baseline",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143388687753,
+      "name": "heif-native",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143388687777,
+      "name": "build-test",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143388687872,
+      "name": "agent-keychain",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143388682054,
+      "name": "macOS client (xcode-27)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143388682449,
+      "name": "macOS client (macos-26)",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "ai_top_level_cases": 50,
+  "ai_skipped": 0,
+  "full_backend_seconds": 501.225,
+  "transfer_network_seconds": 98.504,
+  "ai_seconds": 123.752,
+  "final_checks": {
+    "performance_compile_seconds": 0.008,
+    "evaluation_pagination_seconds": 0.009
+  },
+  "recovery_drill": {
+    "case_seconds": 2.39,
+    "package_seconds": 3.408,
+    "artifact_id": 15592054371,
+    "unsafe_restore_user_agent_share_status": [
+      200,
+      200,
+      200
+    ]
+  },
+  "native": {
+    "xcode27": {
+      "full_seconds": 193.76,
+      "non_utc_seconds": 10.922
+    },
+    "macos26": {
+      "full_seconds": 172.647,
+      "non_utc_seconds": 15.234
+    }
+  },
+  "scope": "Exact commit 1279595 includes SQL credential recovery. It does not contain the subsequent Keychain backup test or operational health endpoints."
+}

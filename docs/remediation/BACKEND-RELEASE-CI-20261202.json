@@ -1,0 +1,128 @@
+{
+  "verified_utc": "2026-12-02",
+  "commit": "892e3b51928e19956822d6056819a6aed920526f",
+  "checkout_merge_commit": "5c0091c71e86ea291f8f89cee20ee1570387a661",
+  "all_green": true,
+  "raw_logs_verified": 12,
+  "backend_run": 46927952546,
+  "native_run": 46927952725,
+  "jobs": [
+    {
+      "id": 143628105445,
+      "name": "agent-native",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143628105725,
+      "name": "agent-keychain",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143628105872,
+      "name": "pdf-native",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143628105878,
+      "name": "workspace-upgrade",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143628105960,
+      "name": "heif-native",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143628105971,
+      "name": "Server and Agent release (macos-latest)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143628106040,
+      "name": "build-test",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143628106070,
+      "name": "model-schema-baseline",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143628106156,
+      "name": "vulnerabilities",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143628106190,
+      "name": "Server and Agent release (ubuntu-latest)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143628105163,
+      "name": "macOS client (xcode-27)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143628105624,
+      "name": "macOS client (macos-26)",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "backend": {
+    "full_seconds": 367.454,
+    "network_seconds": 97.569,
+    "ai_protocol_seconds": 80.311,
+    "ai_top_level_cases": 50,
+    "ai_skipped": 0,
+    "performance_compile_seconds": 0.006,
+    "evaluation_pagination_seconds": 0.006,
+    "model_load_compile_seconds": 0.006
+  },
+  "native": {
+    "xcode27": {
+      "full_seconds": 263.519,
+      "non_utc_seconds": 14.229
+    },
+    "macos26": {
+      "full_seconds": 131.675,
+      "non_utc_seconds": 7.763
+    },
+    "both": "Universal Release, strict signing, isolated harness, actual archive round trip, seven refusal cases and ZIP/receipts uploaded"
+  },
+  "native_pdf": {
+    "render_repeat": 50,
+    "repeat_package_seconds": 7.997,
+    "full_package_seconds": 1.448,
+    "kernel_as_and_fd_seconds": 0.02
+  },
+  "go_release": {
+    "macos": {
+      "unit_cases": 7,
+      "unit_seconds": 0.729,
+      "native_cli": "darwin/arm64",
+      "cross_build_only": "darwin/amd64",
+      "artifact_id": 15631783297
+    },
+    "linux": {
+      "unit_cases": 7,
+      "unit_seconds": 0.502,
+      "native_cli": "linux/amd64",
+      "cross_build_only": "linux/arm64",
+      "artifact_id": 15633095669
+    },
+    "both": "Actual server and Agent Go builds, verified build info, extracted archive inventory/checksums/executable mode, native version CLI, receipt and two tar archives uploaded"
+  },
+  "limits": "No production installation or notarization. Real model inference remains local. Security retirement fix after this commit requires its own CI."
+}

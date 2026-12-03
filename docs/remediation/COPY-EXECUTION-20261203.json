@@ -1,0 +1,243 @@
+{
+  "date": "2026-12-03",
+  "source_base": "f99de4df8400f82c37113040159ff7d6ca3f8d38",
+  "source_dirty": true,
+  "platform": "darwin/arm64",
+  "hardware": "Apple M2 / 8 GiB",
+  "go": "1.26.11",
+  "mysql": "8.4.13",
+  "race": true,
+  "runs": {
+    "baseline": {
+      "log_sha256": "fbc000767fe7348a1eeeac68ed9b274a02381f07469de1c1ae3b4466e9252fd9",
+      "top_level_passed": 2,
+      "top_level_failed": [
+        "TestWideFolderCopyPreservesTreeAndBoundsExecutionQueries"
+      ],
+      "top_level_skipped": [],
+      "package_seconds": [],
+      "timeout": [],
+      "copy_cost_observations": [
+        "    copy_execution_test.go:197: actual TLS copy rows=274, elapsed=240.012709ms, statements=1406, child SELECTs=281, namespace INSERT/SELECT=275/275"
+      ]
+    },
+    "initial_fix": {
+      "log_sha256": "47e30316278c24f1d6cd8d2d38032e396a6613146c22ec965b84605e7a3ef966",
+      "top_level_passed": 8,
+      "top_level_failed": [],
+      "top_level_skipped": [],
+      "package_seconds": [
+        "7.813"
+      ],
+      "timeout": [],
+      "copy_cost_observations": [
+        "    copy_execution_test.go:197: actual TLS copy rows=274, elapsed=121.180125ms, statements=587, child SELECTs=8, namespace INSERT/SELECT=2/2"
+      ]
+    },
+    "final_copy_focus": {
+      "log_sha256": "e75c184cfa7721a07fbcba24d5066923ee7bf9cb0921992db8c63060c080b47e",
+      "top_level_passed": 6,
+      "top_level_failed": [],
+      "top_level_skipped": [],
+      "package_seconds": [
+        "6.373"
+      ],
+      "timeout": [],
+      "copy_cost_observations": [
+        "    copy_execution_test.go:338: actual TLS copy rows=274, elapsed=123.915083ms, statements=587, child SELECTs=8, namespace INSERT/SELECT=2/2"
+      ]
+    },
+    "first_full_timeout": {
+      "log_sha256": "0f13dc92488aba02b1fc6347d104318468a30b84de47398f89ea25a8d80a2afd",
+      "top_level_passed": 375,
+      "top_level_failed": [],
+      "top_level_skipped": [
+        "TestMacOSClientLiveAISearch",
+        "TestMacOSNativeLargeFile",
+        "TestMacOSNativeUIFixture"
+      ],
+      "package_seconds": [],
+      "timeout": [
+        "10m0s"
+      ],
+      "copy_cost_observations": [
+        "    copy_execution_test.go:338: actual TLS copy rows=274, elapsed=121.981541ms, statements=587, child SELECTs=8, namespace INSERT/SELECT=2/2"
+      ]
+    },
+    "units": {
+      "log_sha256": "e653a03955724f77026f068c228a89734bf7a19d31cda1c3ed233dadd5da2798",
+      "top_level_passed": 0,
+      "top_level_failed": [],
+      "top_level_skipped": [],
+      "package_seconds": [
+        "1.798",
+        "1.375"
+      ],
+      "timeout": [],
+      "copy_cost_observations": []
+    },
+    "vet": {
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "top_level_passed": 0,
+      "top_level_failed": [],
+      "top_level_skipped": [],
+      "package_seconds": [],
+      "timeout": [],
+      "copy_cost_observations": []
+    },
+    "build": {
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "top_level_passed": 0,
+      "top_level_failed": [],
+      "top_level_skipped": [],
+      "package_seconds": [],
+      "timeout": [],
+      "copy_cost_observations": []
+    },
+    "swift_focusfix": {
+      "log_sha256": "10edbdc4fa6a8077f5c30a5d64cfa3443aa3428606c1e65914112d466bd95ffa",
+      "top_level_passed": 0,
+      "top_level_failed": [],
+      "top_level_skipped": [],
+      "package_seconds": [],
+      "timeout": [],
+      "copy_cost_observations": []
+    },
+    "failed_release_focusfix": {
+      "log_sha256": "0ad8e816590b2f8bcb141628964e9692206a41bebd4c1ec26c5127d700ba5253",
+      "package_seconds": [],
+      "terminal_exit": 65
+    },
+    "failed_harness_focusfix": {
+      "log_sha256": "dea16938adc63ee2e191b525c6744fced9fc33cf899a5df03240748ec0cdc50b",
+      "package_seconds": [],
+      "terminal_exit": 1
+    },
+    "final_release": {
+      "log_sha256": "263fbae3d478020435484b664ccc62f50320d823934ba8336942b5a2189af067",
+      "package_seconds": [],
+      "terminal_exit": 0
+    },
+    "final_harness": {
+      "log_sha256": "d7c8a4e099a1c4fbc82a1cd870df7eb25b49e6e5aab0992f0d2039290b78e1cb",
+      "package_seconds": [],
+      "terminal_exit": 0
+    },
+    "final_package": {
+      "log_sha256": "f09a1be0b88c1342e8d214aa4667145109e7b74c29327f89721b04fbd4cab186",
+      "package_seconds": [],
+      "terminal_exit": 0
+    },
+    "final_gui_fixture": {
+      "log_sha256": "9a1be905100ffe8a956e99f3c646f4757cfae4c4f2caa0ac4803e0d1781b0a30",
+      "package_seconds": [
+        "204.305"
+      ],
+      "terminal_exit": 0
+    }
+  },
+  "final_full": {
+    "log_sha256": "ddfd3d99d7b8f9defa715d3ec99ecf7b11de4cf45dc42c79d5f89c7bdec6895c",
+    "top_level_passed": 407,
+    "top_level_failed": [],
+    "top_level_skipped": [
+      "TestMacOSClientLiveAISearch",
+      "TestMacOSNativeLargeFile",
+      "TestMacOSNativeUIFixture"
+    ],
+    "package_seconds": [
+      "603.175"
+    ],
+    "terminal_exit": 0,
+    "watchdog": "15m",
+    "source_inputs": 621,
+    "source_inputs_equal": true
+  },
+  "final_gui_focusfix": {
+    "observed_via": "native CUA accessibility trees and screenshots",
+    "date_utc": "2026-12-03",
+    "private_fixture": "loopback pinned TLS, disposable MySQL/Redis, in-memory session vault",
+    "file_initial_count": 100,
+    "file_after_load_more": 132,
+    "typed_filter": "Page-126",
+    "typing_kept_focus": true,
+    "typing_continued_after_refresh": true,
+    "query_change_cleared_selection": true,
+    "name_sort_direction_change_visible": true,
+    "size_modified_headers_clicked": true,
+    "size_modified_value_order_not_claimed": "folder fixture keys include ties; real API/Core regressions cover these sorts",
+    "photo_page_sizes": [
+      50,
+      50,
+      27
+    ],
+    "photo_final_next_disabled": true,
+    "motion_page_sizes": [
+      50,
+      5
+    ],
+    "motion_final_next_disabled": true,
+    "first_round_previous_and_filters_verified": true,
+    "synthetic_mov_playback_verified": false,
+    "application_quit_normally": true,
+    "fixture_stop_marker_terminal_exit": 0
+  },
+  "new_head_ci": "pending",
+  "scope_limits": [
+    "No production operations or historical data/model deletion",
+    "Synthetic MOV candidates do not verify video playback",
+    "SQL trace excludes untraced transaction control",
+    "Single sample timings are not throughput SLA",
+    "G10/G11 and original Goal remain open; delayed G01/G02 reviews unread"
+  ],
+  "first_gui_focusfix_fixture": {
+    "result": "expired before visible acceptance",
+    "package_seconds": 1219.406,
+    "claim_gui_pass": false
+  },
+  "source_provenance": {
+    "full_suite_inputs_equal": 621,
+    "final_app_build_manifest_count": 621,
+    "final_app_build_manifest_taken": "during build, before terminal result",
+    "final_app_inputs_equal_at_terminal": true,
+    "only_source_change_after_full_suite": [
+      "cloudnest_macos/App/FileBrowserView.swift"
+    ],
+    "go_core_tests_and_runners_unchanged_after_full_suite": true,
+    "manifest_scope": "rg-visible Go Swift C headers SQL modules and two backend/network runners; not all compiler dependencies"
+  },
+  "copy_cost": {
+    "nodes": 274,
+    "baseline": {
+      "statements": 1406,
+      "child_selects": 281,
+      "namespace_inserts": 275,
+      "namespace_selects": 275,
+      "elapsed_ms": 240.012709
+    },
+    "fixed": {
+      "statements": 587,
+      "child_selects": 8,
+      "namespace_inserts": 2,
+      "namespace_selects": 2,
+      "elapsed_ms": 123.915083
+    }
+  },
+  "swift_tests": {
+    "registered": 122,
+    "skipped": 30,
+    "actually_passed": 92,
+    "seconds": 0.148
+  },
+  "release": {
+    "architectures": [
+      "arm64",
+      "x86_64"
+    ],
+    "strict_signature_verified": true,
+    "actual_archive_round_trip": true,
+    "rejection_cases": 7,
+    "developer_ad_hoc_signature": true,
+    "commercial_notarization_claimed": false
+  }
+}

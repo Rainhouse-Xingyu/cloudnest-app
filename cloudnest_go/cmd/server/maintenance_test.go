@@ -3,11 +3,17 @@ package main
 import (
 	"strings"
 	"testing"
+
+	"cloudenest_go/internal/store"
 )
 
 func TestMaintenanceRejectsAmbiguousTargetsAndPasswordArguments(t *testing.T) {
 	for _, args := range [][]string{
+		{"plan-model-schema", "extra"},
+		{"plan-model-migrations", "extra"}, {"apply-model-migrations", "extra"},
+		{"audit-schema", "extra"},
 		{"plan-mysql-time", "extra"},
+		{"apply-mysql-time", "extra"}, {"rollback-mysql-time", "extra"},
 		{"audit-mysql-time", "extra"},
 		{"reconcile-frp-reservation", "0"}, {"reconcile-frp-reservation", "1", "CHG-42"}, {"reconcile-frp-reservation", "1", "--confirm-decommissioned", ""}, {"reconcile-frp-reservation", "1", "--confirm-decommissioned", "invalid\nreference"},
 		{"audit-frp-configs", "extra"}, {"encrypt-frp-configs", "extra"}, {"reset-password"}, {"reset-password", "1"}, {"reset-password", "0", "alice"},
@@ -27,6 +33,21 @@ func TestMaintenanceRejectsAmbiguousTargetsAndPasswordArguments(t *testing.T) {
 	cmd, recognized, err := parseMaintenanceArgs([]string{"reset-password", "42", "Alice"})
 	if err != nil || !recognized || cmd.userID != 42 || cmd.username != "Alice" {
 		t.Fatal("exact target lost")
+	}
+}
+
+func TestTimestampExecutionStdinIsBoundedAndStrict(t *testing.T) {
+	for _, raw := range []string{"", "{} {}", "{} null", `{"unknown":"private-fixture"}`, `{"plan":{"cells":[{"row_id":1.5}]}}`, strings.Repeat(" ", (1<<20)+1)} {
+		var request store.MySQLTimeApplyRequest
+		if err := readMySQLTimeExecution(strings.NewReader(raw), &request); err == nil || strings.Contains(err.Error(), "private-fixture") {
+			t.Fatal("unsafe timestamp input accepted or echoed")
+		}
+	}
+	for _, kind := range []string{"apply-mysql-time", "rollback-mysql-time"} {
+		command, recognized, err := parseMaintenanceArgs([]string{kind})
+		if err != nil || !recognized || command.kind != kind {
+			t.Fatal("timestamp command unavailable", err)
+		}
 	}
 }
 

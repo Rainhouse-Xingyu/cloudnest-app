@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-03",
+  "source_base": "d34bfa5c9804b71a084dc5adc076d916e75bf7ba",
+  "source_dirty": true,
+  "platform": "darwin/arm64",
+  "hardware": "Apple M2 / 8 GiB",
+  "go": "go1.26.11",
+  "mysql": "8.4.13",
+  "race": true,
+  "source_pins": 622,
+  "source_pins_unchanged": true,
+  "scope": "Production SQL logger plus new tests; full run precedes the later native telemetry test/fixture-only change, which is validated separately",
+  "original_failure": {
+    "log_sha256": "62a322edad33a1e04a3fe8ff094a5807e2598d6b3a71774cfe7fb9c02f010e37",
+    "top_level_passed": 0,
+    "top_level_failed": 1,
+    "top_level_skipped": [],
+    "package_seconds": []
+  },
+  "fixed_real_mysql": {
+    "log_sha256": "e866b34947051766b996cdac78ea2d4ab43add3a9e03a6c7b057203b6038cdf1",
+    "top_level_passed": 1,
+    "top_level_failed": 0,
+    "top_level_skipped": [],
+    "package_seconds": [
+      4.62
+    ]
+  },
+  "focused_unit_race": {
+    "log_sha256": "e84201355462e0894a15fffec0f3b5175cd2fd3efd271bdd380b3d897909dd66",
+    "top_level_passed": 0,
+    "top_level_failed": 0,
+    "top_level_skipped": [],
+    "package_seconds": []
+  },
+  "all_units": {
+    "log_sha256": "e219e1ff5accf41a91f6d58c554869318aef94dc636233d153e0551bed753ee5",
+    "top_level_passed": 0,
+    "top_level_failed": 0,
+    "top_level_skipped": [],
+    "package_seconds": []
+  },
+  "mod_verify": {
+    "log_sha256": "b4537ed75f533f993f371954de47e42a793b8e5b0587577de7e27fb3e50696bd",
+    "top_level_passed": 0,
+    "top_level_failed": 0,
+    "top_level_skipped": [],
+    "package_seconds": []
+  },
+  "vet": {
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "top_level_passed": 0,
+    "top_level_failed": 0,
+    "top_level_skipped": [],
+    "package_seconds": []
+  },
+  "build": {
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "top_level_passed": 0,
+    "top_level_failed": 0,
+    "top_level_skipped": [],
+    "package_seconds": []
+  },
+  "full_integration": {
+    "log_sha256": "6eb8c52e6addb9b181d592cd6b7a1e42f8b2cce3535780d1b98ad8f3b3f3485e",
+    "top_level_passed": 388,
+    "top_level_failed": 0,
+    "top_level_skipped": [
+      "TestMacOSClientLiveAISearch",
+      "TestMacOSNativeLargeFile",
+      "TestMacOSNativeUIFixture"
+    ],
+    "package_seconds": [
+      511.024
+    ]
+  },
+  "real_proof": {
+    "actual_driver_error": 1062,
+    "driver_message_contains_bound_canary": true,
+    "original_stderr_leaked_canary": true,
+    "fixed_stderr_no_canary": true,
+    "actual_sleep_query_seconds": 1.05,
+    "fixed_duplicate_and_slow_json_records": true,
+    "isolated_child_owns_logger_stderr": true,
+    "parent_did_not_replace_global_stderr": true
+  },
+  "unit_scenarios": [
+    "Messages/arguments/SQL/driver/wrapped errors are not formatted",
+    "Stringer/Error that panic if called are not invoked",
+    "UTC and fixed schema; levels/error codes/SQLSTATE classifications",
+    "96 concurrent records stay whole"
+  ],
+  "ci": "Pending new exact head; prior d34 PR12 passed but push telemetry test failed, retained in FILE-BROWSER-COMPILE-CI-20261203.json",
+  "limits": [
+    "No claim all process/library/CLI stderr is sanitized",
+    "Normal successful queries not logged at default Warn; no aggregate metrics claim",
+    "Underlying errors returned to business callers unchanged",
+    "No SQL migration or production data/service changes",
+    "No model changes/downloads; no GUI acceptance; deferred reviews unread; no merges"
+  ],
+  "production_sha256": {
+    "cloudnest_go/internal/store/mysql.go": "5903d0dcf990b390eb5ce2ad81e9a57493ee570f1fcf4335453e4f60a3e80740",
+    "cloudnest_go/internal/store/mysql_log.go": "273f474d91aead9b5001864683dedf90aabddc3b43cda69e4fadb4461d3f3128"
+  }
+}

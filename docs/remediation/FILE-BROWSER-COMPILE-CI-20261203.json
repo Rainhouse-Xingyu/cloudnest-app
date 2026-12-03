@@ -1,0 +1,153 @@
+{
+  "verified_utc": "2026-12-03 05:56:24 UTC",
+  "commit": "d34bfa5c9804b71a084dc5adc076d916e75bf7ba",
+  "checkout_merge_commit": "5e669bc5828af7c5a3dc0ebba8ec627449a612a0",
+  "pr_all_green": true,
+  "push_all_green": false,
+  "backend_run": 47043992985,
+  "native_run": 47043992975,
+  "push_runs": [
+    {
+      "id": 47043984243,
+      "conclusion": "success"
+    },
+    {
+      "id": 47043984677,
+      "conclusion": "failure"
+    }
+  ],
+  "jobs": [
+    {
+      "id": 144039097542,
+      "name": "pdf-native",
+      "conclusion": "success",
+      "raw_log_characters": 54868
+    },
+    {
+      "id": 144039097771,
+      "name": "workspace-upgrade",
+      "conclusion": "success",
+      "raw_log_characters": 40861
+    },
+    {
+      "id": 144039097799,
+      "name": "build-test",
+      "conclusion": "success",
+      "raw_log_characters": 1182736
+    },
+    {
+      "id": 144039097823,
+      "name": "agent-native",
+      "conclusion": "success",
+      "raw_log_characters": 36272
+    },
+    {
+      "id": 144039097827,
+      "name": "agent-keychain",
+      "conclusion": "success",
+      "raw_log_characters": 21009
+    },
+    {
+      "id": 144039097830,
+      "name": "Server and Agent release (macos-latest)",
+      "conclusion": "success",
+      "raw_log_characters": 26786
+    },
+    {
+      "id": 144039097843,
+      "name": "heif-native",
+      "conclusion": "success",
+      "raw_log_characters": 53380
+    },
+    {
+      "id": 144039097858,
+      "name": "vulnerabilities",
+      "conclusion": "success",
+      "raw_log_characters": 20316
+    },
+    {
+      "id": 144039097865,
+      "name": "Server and Agent release (ubuntu-latest)",
+      "conclusion": "success",
+      "raw_log_characters": 24446
+    },
+    {
+      "id": 144039097885,
+      "name": "model-schema-baseline",
+      "conclusion": "success",
+      "raw_log_characters": 95052
+    },
+    {
+      "id": 144039097754,
+      "name": "macOS client (macos-26)",
+      "conclusion": "success",
+      "raw_log_characters": 482467
+    },
+    {
+      "id": 144039098019,
+      "name": "macOS client (xcode-27)",
+      "conclusion": "success",
+      "raw_log_characters": 481065
+    }
+  ],
+  "backend": {
+    "full_seconds": 413.944,
+    "network_seconds": 97.805,
+    "ai_seconds": 81.076,
+    "ai_top_level_passed": 50,
+    "ai_skipped": 0,
+    "final_checks_seconds": [
+      0.006,
+      0.006,
+      0.006
+    ]
+  },
+  "native": {
+    "macos26": {
+      "full_seconds": 190.746,
+      "non_utc_seconds": 14.871,
+      "release": "success",
+      "harness": "success",
+      "actual_archive_and_seven_refusals": "success"
+    },
+    "xcode27": {
+      "full_seconds": 222.614,
+      "non_utc_seconds": 10.611,
+      "release": "success",
+      "harness": "success",
+      "actual_archive_and_seven_refusals": "success"
+    }
+  },
+  "push_failure": {
+    "job": 144039070459,
+    "test": "realBackendTransferTelemetry",
+    "case_seconds": 12.205,
+    "errors": [
+      {
+        "line": 96,
+        "actual_confirmed": 0,
+        "expected_confirmed": 4194304
+      },
+      {
+        "line": 104,
+        "actual_confirmed": 0,
+        "expected_confirmed": 4194304
+      },
+      {
+        "line": 105,
+        "actual_body_bytes": 98304,
+        "maximum_expected": 32768
+      }
+    ],
+    "path": "cloudnest_macos/Tests/RealBackendTelemetryTests.swift",
+    "stage": "real backend integration; subsequent release/harness/archive skipped on push macos26",
+    "cause_analysis": "Body accounting occurs before awaited disk append/fsync/journal. Crossing4MiB does not prove first durable checkpoint; pause can validly retain0 and restart0, bypassing the fixture's4MiB-range gate.",
+    "followup": "Gate initial stream at4MiB+32KiB and explicitly wait for durable checkpoint, preserve strict assertions and final SHA256; new source verification pending"
+  },
+  "limits": [
+    "Original43db Xcode26 compiler failure preserved separately",
+    "D34 PR12 success does not hide same-head push telemetry failure",
+    "Receipt precedes SQL logger production change and telemetry fixture repair",
+    "No GUI acceptance while desktop unavailable; no deferred reviews/merges"
+  ]
+}

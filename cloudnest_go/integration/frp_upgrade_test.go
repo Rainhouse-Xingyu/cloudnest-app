@@ -41,6 +41,19 @@ func TestFRPUpgradeFromPreLedgerRelease(t *testing.T) {
 		c := exec.CommandContext(t.Context(), bin, args...)
 		c.Dir = work
 		c.Env = []string{"PATH=" + os.Getenv("PATH"), "MYSQL_DSN=" + cfg.MySQLDSN, "JWT_SECRET=" + cfg.JWTSecret, "CLOUDNEST_FRP_KEY_FILE=" + cfg.FRPKeyFile}
+		if bin == after && len(args) == 1 && args[0] == "migrate" {
+			planner := exec.CommandContext(t.Context(), bin, "plan-model-migrations")
+			planner.Dir, planner.Env = work, c.Env
+			var plan, diagnostics bytes.Buffer
+			planner.Stdout, planner.Stderr = &plan, &diagnostics
+			if err := planner.Run(); err != nil {
+				t.Fatalf("FRP model upgrade plan failed: %v %s", err, diagnostics.String())
+			}
+			if _, err := store.DecodeModelMigrationPlan(bytes.NewReader(plan.Bytes())); err != nil {
+				t.Fatal(err)
+			}
+			c.Stdin = bytes.NewReader(plan.Bytes())
+		}
 		output, err := c.CombinedOutput()
 		if err != nil {
 			t.Fatalf("maintenance %s failed: %v\n%s", args[0], err, output)

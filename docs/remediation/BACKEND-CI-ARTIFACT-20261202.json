@@ -1,0 +1,68 @@
+{
+  "verified_utc": "2026-12-02",
+  "download": {
+    "artifact_id": 15631783297,
+    "run_id": 46927952546,
+    "head_sha": "892e3b51928e19956822d6056819a6aed920526f",
+    "sha256": "cfc024272c8753434724acc5b5a7a61984cbfb77da75fa4ffbe7a24cc5e608b5",
+    "bytes": 29678375
+  },
+  "manifest": {
+    "before_commit": "6e2c8792b343f41348bc728f6eb2accab51a010b",
+    "after_commit": "5c0091c71e86ea291f8f89cee20ee1570387a661",
+    "before_archive_sha256": "d993c09d17f7b9a4325578f5dddbd76cd675d23bdea774d32c5c312aff023953",
+    "before_binary_sha256": "fc18a13a17a479c1bf10ef7c221bc26a286bedd2b3b1068dc16b265f3bcac428",
+    "after_binary_sha256": "01e1ee87f20b04c032c55c9e58e2b020f302df455dfecbf99f2682c520deca3d",
+    "go_version": "go version go1.26.11 darwin/arm64",
+    "after_source_dirty": false,
+    "after_source_snapshot_sha256": "55533315dbc5eb1fe997f84fbb0b3cb3938f0c062ec8643f49e3b63ce1c28b3b",
+    "ci_head": "892e3b51928e19956822d6056819a6aed920526f",
+    "ci_run_id": 46927952546,
+    "ci_artifact_id": 15631783297,
+    "ci_artifact_sha256": "cfc024272c8753434724acc5b5a7a61984cbfb77da75fa4ffbe7a24cc5e608b5",
+    "matched_compiled_inputs": 409
+  },
+  "release_index": {
+    "version": "ci-5c0091c71e86ea291f8f89cee20ee1570387a661",
+    "commit": "5c0091c71e86ea291f8f89cee20ee1570387a661",
+    "source_dirty": false,
+    "build_utc": "2026-12-02T16:42:35Z",
+    "toolchain": "go version go1.26.11 darwin/arm64",
+    "source_snapshot_sha256": "55533315dbc5eb1fe997f84fbb0b3cb3938f0c062ec8643f49e3b63ce1c28b3b",
+    "archives": [
+      {
+        "file": "cloudnest_ci-5c0091c71e86ea291f8f89cee20ee1570387a661_darwin_amd64.tar.gz",
+        "bytes": 15602048,
+        "sha256": "582a39b8f2268136da5ffa713413e51dafd70f967e5f41cd42b0962cf9cc4ea5",
+        "target": "darwin/amd64",
+        "archive_verified": true,
+        "native_cli_smoke": false
+      },
+      {
+        "file": "cloudnest_ci-5c0091c71e86ea291f8f89cee20ee1570387a661_darwin_arm64.tar.gz",
+        "bytes": 14270844,
+        "sha256": "61a08a1e95463bc366bd8a2e9f1061402d50e69b7efe47c974d2a01a383b3847",
+        "target": "darwin/arm64",
+        "archive_verified": true,
+        "native_cli_smoke": true
+      }
+    ]
+  },
+  "actual_published_server": {
+    "case_seconds": 12.85,
+    "package_seconds": 15.621,
+    "report_sha256": "b42e6928d6877d9d74e3b4c105d094d7dc1629ce672903a5df883313df3749c9",
+    "log_sha256": "ab3e427b6648e53b0b723c5acb4c7907d60c14b5c64583b9d3d04d4a5ad29f61",
+    "passed": true
+  },
+  "frozen_files": 604,
+  "fingerprints_unchanged": true,
+  "scope": "Actual downloaded CI artifact, no local rebuild of after binary; private TLS/MySQL/Redis and fixed legacy binary. CI checkout merge differs from PR head; 409 Go/module/embedded-migration source-selection hashes matched.",
+  "limits": [
+    "No production or public FRPS change",
+    "No model inference or model modification",
+    "Does not validate later security retirement source",
+    "Same DATA_DIR offline backup, not portable relocation or power-loss proof"
+  ],
+  "source_input_scope": "Release-source selection, not the actual compiler dependency graph: 409 Go/module/embedded-migration entries include 182 _test.go files; whole SOURCE receipt contains 644 entries. Legacy compiled field names do not mean every entry enters the server binary."
+}

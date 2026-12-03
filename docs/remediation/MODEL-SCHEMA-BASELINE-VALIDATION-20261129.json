@@ -1,0 +1,261 @@
+{
+  "utc": "2026-11-29T01:11:32.218883+00:00",
+  "source_base": "70ff4f2801ccccb10f64897617db823ef294f22b",
+  "migration_engine_complete": false,
+  "migrate_behavior_unchanged": true,
+  "frozen_catalog": {
+    "version": "20261129_01_model_baseline",
+    "statements_sha256": "f8688bc481665ae4c37d958f202aff421c6c241950b0dc7b1e85017c73cc9a85",
+    "artifact": {
+      "path": "/Users/xingyuzhao/.codex/worktrees/g08-macos-files/cloudnest/cloudnest_go/internal/store/migrations/20261129_01_model_baseline.json",
+      "bytes": 28744,
+      "sha256": "61c5fe2abea9eae091f467abcf324834dd6f4d5203bfa04c6bd9b47a42532aac"
+    },
+    "counts": {
+      "tables": 38,
+      "triggers": 5,
+      "procedures": 1,
+      "seed_statements": 3
+    },
+    "source_report": {
+      "path": "/tmp/cloudnest-model-schema-catalog-final-20261129.json",
+      "bytes": 235120,
+      "sha256": "e1926baf4fe60aa0dc6b65a603147c0a19225c8b6284e02d0bcb094da2ef01af"
+    },
+    "original_model_source_hashes": {
+      "../go.mod": "548d0ed9eb9aa96c374be38eab9199f908970eb031d0de0b1a4fa17470ce2999",
+      "../go.sum": "ed011c719e2dc200fd0adcd84e7c504b36321fa949a1e53e9d77b070e1e181c3",
+      "../internal/store/agent_schema.go": "4ebebedafff68b96210fbb8f4dc2301103f5bac9d06d56d92fb6df259d67ae5f",
+      "../internal/store/ai_index_schema.go": "dc85d8ee3b9cf58a397703be86ec1dad01ba9294eecf641268706a2bb87e4bd5",
+      "../internal/store/file_name_audit.go": "2f9ec849f0d3b95115b094daecfb134200ab2e3da0e8a532744d601aca795f41",
+      "../internal/store/file_name_migration.go": "3e208304f4784ba0e70ce0f9958178bdfcf440f8ffc8c6e0a476c0a09a323cb5",
+      "../internal/store/frp_mapping_schema.go": "aab3605087614379bb8594c27b314b57415869fbf30962f7dececc6c784cc531",
+      "../internal/store/frp_reservation_schema.go": "c5f61a538aafa663f0f028923593c9aafcb52f98a5bf304f96efa35616b3fd4d",
+      "../internal/store/frp_server_schema.go": "6dc14addaaed611748dfdcd429f2a6c4f1fd91ac1a026edba8cd1564a4ab341e",
+      "../internal/store/live_photo_schema.go": "d62689802b587b0bd8fd26438984e5499a244ac69585b6223973683f484a34f3",
+      "../internal/store/migrations/20261129_01_model_baseline.json": "61c5fe2abea9eae091f467abcf324834dd6f4d5203bfa04c6bd9b47a42532aac",
+      "../internal/store/model_schema_catalog.go": "3b581305d216b443231f7b6d2c3bac313f86180b27fae92f9c68553868dc0510",
+      "../internal/store/mysql.go": "84a2e62f4e193abf545a1fbe4f0b75e045495c6ed50a381853918e4fbf6313c3",
+      "../internal/store/mysql_time.go": "f129322095b976488bdbad967a6552007beeaff7036b3bc654b63675ca903cff",
+      "../internal/store/mysql_time_audit.go": "849fcf63b517894420e0be1b26593d1a835529d8e48b84103f8ac6d77413eb55",
+      "../internal/store/mysql_time_plan.go": "6f90bf048d0f60648fed6cf36e3c624101cf5f6c4e441753d5ea43fb25fcb800",
+      "../internal/store/quota_schema.go": "68b8d2c21e93e592060ee87c58d3342530c1cb063ea2d4e8385ed3fe8048c1d0",
+      "../internal/store/redis.go": "7f6f791980cd28dedf3ff8cd98925a0efeb15096819159b828b9644fe51f441c",
+      "../internal/store/schema_audit.go": "b042164934b3e9fad17d86e5a4f4c29a32ef460d00029dec1eeea55275ad742b",
+      "../internal/store/share_schema.go": "9859e1f742e88cfee1d5891e65f550ffb038b115ceeba1ae16be8e8b3df03c90",
+      "../internal/store/storage_gc_schema.go": "b9522dfc422e55862aa37bcb3a06a37e808d155c557e1d7b05e101b7285d6a26",
+      "../internal/store/storage_lease_schema.go": "1afeb233ffc6c05aef97bdabed1618eb60e3379c67375d40db9f6ce9ea047da8",
+      "../internal/store/storage_reference_audit.go": "74f9993df3712bf7c48acc1f03190af85d2ed030d699c20a925bf1b15ecd9eb8",
+      "../internal/store/storage_reference_migration.go": "aea4e3685502201e2601da538955898301b999aa471a65606ceb87db1c34c307",
+      "../internal/store/transfer_schema.go": "fc90184421de7377b4b9bb935f8e42603ffc0570bb6bc492ad301c355a7b36ab",
+      "../internal/store/upload_chunk_schema.go": "13c612e2f50e225a4ec5f1b40aabdc5ac4e0f0832553c1ec3d4913f1df91da36",
+      "../internal/store/upload_result_schema.go": "6fab2a9ddb22cf38ece8d742469d5fd1ff4578b4b098cd8c245ce11306a297e8",
+      "../internal/store/version_upload_schema.go": "90838232f8d6e8c9ba4e30eb3a3cdcab847c9043b120d86063c688b78860f931",
+      "../internal/store/workspace_schema.go": "fd5d4f371f17396b5e4fbc2ab4e39ed82fb95208ec3498c582c4d7081f81695c",
+      "../model/agent_binding.go": "3e9f2f2637a61597b7c29a6e4e25596509b0c35d955b964f9c94f6e35ae8dc27",
+      "../model/agent_command.go": "f15254accdd4d89c331040f0b40035c8a071df393fa2011dd4ca298ae18d2f9d",
+      "../model/ai_index.go": "ec7497aa4422bd3e3457a33da990bf55a4e2db2eca0aea7b9a1aca090db84370",
+      "../model/command_time.go": "1124bd0922708bffbdb24b698aaa3fff041be7b2db165f7670660fccc7015aa2",
+      "../model/frp_mapping_pool.go": "6a370827b047c07e5f3a2b2b5ce3e2aab1767ae5a657be9c0774c584b89f8ad2",
+      "../model/frp_reservation.go": "b7126a1a0449c91b71a74f7e4cd38600ac331c9f2744bd6f11a28c9992aefaf1",
+      "../model/frp_server.go": "1b38890cd296dedf494e99188c18ea7e97d777de9f447d43a1f8e773921515c1",
+      "../model/models.go": "abbedd16e3380dc4993fdda054452a583223ef5ccf2911c5e50e19300247e8e2",
+      "../model/transfer.go": "3d6af18484ec24edb536e633d1e24fa1df3c3346503478c53bf551d831b266e2",
+      "schema_catalog_export_test.go": "e9de397ffb7f882c307a070fc5617739694621c5d1ed89d229077db9b51a0821"
+    }
+  },
+  "actual_cases": [
+    {
+      "name": "TestModelSchemaCatalogExport",
+      "case_seconds": 0.34,
+      "package_seconds": 3.12
+    },
+    {
+      "name": "TestModelSchemaCatalogReplayAndRealAPI",
+      "case_seconds": 1.72,
+      "package_seconds": 3.397
+    }
+  ],
+  "actual_schema_sha256": "eb4bc68b93d324c78f76211fda41c1f0ecdf39f9845aeef61abf40dcc0b080b9",
+  "source_runtime_pin_count": 582,
+  "source_runtime_pins_unchanged": true,
+  "go_validation": {
+    "full_check_and_unit_race": "passed",
+    "tagged_integration_vet": "passed",
+    "frozen_catalog_mutation_and_independent_copy_unit_tests": "passed",
+    "followup_delta": "Only opt-in exporter provenance was extended to hash embedded JSON after full ordinary Go checks; final actual exporter/replay compiled that source."
+  },
+  "code_sha256": {
+    "cloudnest_go/integration/schema_catalog_export_test.go": "e9de397ffb7f882c307a070fc5617739694621c5d1ed89d229077db9b51a0821",
+    "cloudnest_go/integration/schema_catalog_replay_test.go": "14f77435ea4c682c3578edbd2315008b23ecac46b41f7c0937486dc4de46cfb0",
+    "cloudnest_go/internal/store/model_schema_catalog.go": "3b581305d216b443231f7b6d2c3bac313f86180b27fae92f9c68553868dc0510",
+    "cloudnest_go/internal/store/model_schema_catalog_test.go": "a6111115484af873b3aa8c3cea6af5b2ccca41b551f6d56bfd6d21edc28b33bd",
+    "cloudnest_go/internal/store/migrations/20261129_01_model_baseline.json": "61c5fe2abea9eae091f467abcf324834dd6f4d5203bfa04c6bd9b47a42532aac",
+    ".github/workflows/backend.yml": "b8732d5e3d399fcb715d2f98eb7bdefafd74654c48d9a4e597722463228fc51c",
+    "scripts/test-integration.sh": "89bf40bfec43907529b9b144ba10a74b1edac649bdaad3d269306213638a16c5",
+    "scripts/test-ai-search.sh": "302b8132a1503e5962241846beccce99d1e17d6fb2b21c7b3df69d7d7d1638d1"
+  },
+  "prototype_attempts": [
+    {
+      "stage": "first export",
+      "case_seconds": 0.22,
+      "package_seconds": 1.973,
+      "result": "failure",
+      "reason": "Assumed no baseline FKs; actual dependency caused intentional refusal. Added topological ordering and retained FK enforcement."
+    },
+    {
+      "stage": "ordered export",
+      "case_seconds": 0.33,
+      "package_seconds": 3.119,
+      "result": "pass"
+    },
+    {
+      "stage": "private pinned SQL replay",
+      "case_seconds": 1.61,
+      "package_seconds": 4.404,
+      "result": "pass"
+    },
+    {
+      "stage": "compiled pinned SQL replay",
+      "case_seconds": 1.6,
+      "package_seconds": 4.317,
+      "result": "pass"
+    }
+  ],
+  "prior_schema_audit_commit_ci": {
+    "commit": "70ff4f2801ccccb10f64897617db823ef294f22b",
+    "all_green": false,
+    "backend_run": 46208378168,
+    "native_run": 46208378193,
+    "backend": {
+      "job": 141176200913,
+      "conclusion": "cancelled",
+      "started_at": "2026-11-29T00:51:13Z",
+      "completed_at": "2026-11-29T01:06:18Z",
+      "annotation_source": "https://api.github.com/repos/Rainhouse-Xingyu/cloudnest-app/check-runs/141176200913/annotations",
+      "annotations": [
+        "The job has exceeded the maximum execution time of 15m0s",
+        "The operation was canceled."
+      ],
+      "full_integration_seconds": 507.38,
+      "schema_audit_top_level_pass": 6,
+      "network_seconds": 97.876,
+      "ai_seconds": 123.322,
+      "ai_top_level_pass": 50,
+      "ai_top_level_fail": 0,
+      "ai_skipped": 0,
+      "final_opt_in_compile_checks": "skipped after platform cancellation"
+    },
+    "workspace_upgrade": {
+      "job": 141176201148,
+      "conclusion": "success",
+      "case_seconds": 21.73,
+      "package_seconds": 22.759,
+      "sql_bytes": 61966,
+      "sql_sha256": "cb534213a54038ebc28c79782f90e81a2c0f459896d5331b23bcb3a93dabba97"
+    },
+    "native": [
+      {
+        "job": 141176200867,
+        "platform": "macOS26",
+        "conclusion": "success",
+        "full_seconds": 165.515,
+        "non_utc_seconds": 9.515
+      },
+      {
+        "job": 141176201051,
+        "platform": "Xcode27",
+        "conclusion": "success",
+        "full_seconds": 243.394,
+        "non_utc_seconds": 10.576
+      }
+    ],
+    "other_success_jobs": [
+      141176201089,
+      141176201095,
+      141176201110,
+      141176201131
+    ],
+    "raw_acceptance_logs_read": [
+      141176200913,
+      141176201148,
+      141176200867,
+      141176201051
+    ]
+  },
+  "ci_change": {
+    "backend_job_minutes_before": 15,
+    "backend_job_minutes_after": 20,
+    "ai_suite_minutes": 3,
+    "full_integration_suite_minutes": 10,
+    "per_case_security_deadlines_changed": false,
+    "new_job": "model-schema-baseline, two fresh disposable databases; frozen compiled SQL only"
+  },
+  "this_commit_ci": "Pending publication and exact-SHA validation; prior cancellation is not success.",
+  "artifacts": [
+    {
+      "path": "/tmp/cloudnest-model-schema-catalog-initial-20261129.log",
+      "bytes": 4895,
+      "sha256": "eb1bb0d8d2c7c97c11d353dfd43c4487eac6faf58b04a9c72d40827cf6768954"
+    },
+    {
+      "path": "/tmp/cloudnest-model-schema-catalog-v2-20261129.log",
+      "bytes": 1723,
+      "sha256": "1d5b7679fb1b126ae46cec76cff79ce6f2d1881bf1ebd8ad213e63dea62ac567"
+    },
+    {
+      "path": "/tmp/cloudnest-model-schema-catalog-v2-20261129.json",
+      "bytes": 234867,
+      "sha256": "39e9db1b0fb4d716e3fb3102efe5bbc3688fd2491b4f0de6b939f0dcba0f957a"
+    },
+    {
+      "path": "/tmp/cloudnest-model-schema-replay-initial-20261129.log",
+      "bytes": 16177,
+      "sha256": "fd112626999717970617b146733403eeb61a24d3e72ae7e358588aa00c4be1e5"
+    },
+    {
+      "path": "/tmp/cloudnest-model-schema-replay-compiled-20261129.log",
+      "bytes": 16178,
+      "sha256": "cb976e69e0c828e67ce2bce3a556971ef5f82c90e8b89888fcd77f60b182130b"
+    },
+    {
+      "path": "/tmp/cloudnest-model-schema-catalog-unit-initial-20261129.log",
+      "bytes": 41,
+      "sha256": "39974219c798dfe4a1197b158e1b8c1bf9bdaace724fbac750b53aaf329c7c99"
+    },
+    {
+      "path": "/tmp/cloudnest-model-schema-go-final-20261129.log",
+      "bytes": 1500,
+      "sha256": "a84e35694d0c99a9c0f6a2bc9afe874e12766949121a01772bd211eaa68f9c8e"
+    },
+    {
+      "path": "/tmp/cloudnest-model-schema-catalog-final-20261129.log",
+      "bytes": 1723,
+      "sha256": "4941aa3fe1e943cefe70b5ff61e635c95e287f5dfbbfc4d962f5c3549105c2d7"
+    },
+    {
+      "path": "/tmp/cloudnest-model-schema-replay-final-20261129.log",
+      "bytes": 16175,
+      "sha256": "385aa108166b2c5be6000160a336cd3571480c53cdff1f83c1e738cd3833997e"
+    },
+    {
+      "path": "/tmp/cloudnest-model-schema-source-final-20261129.json",
+      "bytes": 72612,
+      "sha256": "d3b565cb585d67842ba048562955051c23997cce00808739f7b0672084da3c8e"
+    },
+    {
+      "path": "/tmp/cloudnest-model-schema-source-final-after-20261129.json",
+      "bytes": 72612,
+      "sha256": "d3b565cb585d67842ba048562955051c23997cce00808739f7b0672084da3c8e"
+    }
+  ],
+  "limitations": [
+    "Fresh synthetic databases only; no historical database was adopted.",
+    "Frozen SQL catalog is not a complete migration engine, version ledger or rollback plan.",
+    "Ordinary migrate still uses explicit AutoMigrate.",
+    "Audit visibility and DDL ABA limits still apply.",
+    "Index scheduling was checked; no real inference claimed by these schema cases.",
+    "Incident identity/key recovery, remaining G10 and all G11 remain open.",
+    "No production database changed, historical project data deleted, formal G01/G02 review read or PR merged."
+  ]
+}

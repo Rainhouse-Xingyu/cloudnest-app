@@ -314,6 +314,11 @@ func (h *AIHandler) writeAIErr(c *gin.Context, err error) {
 	if err == nil {
 		return
 	}
+	if errors.Is(err, contract.ErrVerificationBusy) {
+		c.Header("Retry-After", "1")
+		c.JSON(http.StatusServiceUnavailable, gin.H{"error": "content verification busy; retry later"})
+		return
+	}
 	if errors.Is(err, context.DeadlineExceeded) {
 		c.JSON(http.StatusServiceUnavailable, gin.H{"error": "AI operation timed out"})
 		return

@@ -37,33 +37,64 @@ func collectFileTree(tx *gorm.DB, rootIDs []int64, rootDeleted int8, includeDele
 		if id <= 0 {
 			return nil, contract.ErrInvalidInput
 		}
-		var root model.File
-		if err := query.First(&root, "id = ? AND is_deleted = ?", id, rootDeleted).Error; err != nil {
-			return nil, err
-		}
-		seen[id] = true
+	}
+	var roots []model.File
+	if err := query.Where("id IN ? AND is_deleted = ?", ids, rootDeleted).Order("id").Find(&roots).Error; err != nil {
+		return nil, err
+	}
+	if len(roots) != len(ids) {
+		return nil, gorm.ErrRecordNotFound
+	}
+	for _, root := range roots {
+		seen[root.ID] = true
 		nodes = append(nodes, fileTreeNode{File: root})
 	}
-	for i := 0; i < len(nodes); i++ {
-		node := nodes[i]
-		q := query.Where("parent_id = ?", node.File.ID)
+	// Read one breadth-first frontier per query, including non-folder parents:
+	// their unexpected children must still be detected as corrupt metadata.
+	for start, end := 0, len(nodes); start < end; {
+		parents := make([]int64, 0, end-start)
+		rank := make(map[int64]int, end-start)
+		for index := start; index < end; index++ {
+			id := nodes[index].File.ID
+			parents = append(parents, id)
+			rank[id] = index
+		}
+		q := query.Where("parent_id IN ?", parents)
 		if !includeDeleted {
 			q = q.Where("is_deleted = 0")
 		}
 		var children []model.File
-		if err := q.Order("id").Limit(maxFileTreeNodes - len(nodes) + 1).Find(&children).Error; err != nil {
+		if err := q.Order("parent_id, id").Limit(maxFileTreeNodes - len(nodes) + 1).Find(&children).Error; err != nil {
 			return nil, err
 		}
-		if len(children) > 0 && (node.File.IsFolder != 1 || node.Depth+1 >= maxFileTreeDepth) {
+		if len(children) > maxFileTreeNodes-len(nodes) {
 			return nil, contract.ErrConflict
 		}
+		// Numeric SQL ordering makes locks deterministic; restore the original
+		// parent-first traversal order even when historical IDs interleave.
+		sort.Slice(children, func(i, j int) bool {
+			a, b := rank[children[i].ParentID], rank[children[j].ParentID]
+			if a != b {
+				return a < b
+			}
+			return children[i].ID < children[j].ID
+		})
 		for _, child := range children {
+			index, ok := rank[child.ParentID]
+			if !ok {
+				return nil, contract.ErrConflict
+			}
+			node := nodes[index]
+			if node.File.IsFolder != 1 || node.Depth+1 >= maxFileTreeDepth {
+				return nil, contract.ErrConflict
+			}
 			if seen[child.ID] || len(nodes) >= maxFileTreeNodes {
 				return nil, contract.ErrConflict
 			}
 			seen[child.ID] = true
 			nodes = append(nodes, fileTreeNode{File: child, Depth: node.Depth + 1})
 		}
+		start, end = end, len(nodes)
 	}
 	return nodes, nil
 }

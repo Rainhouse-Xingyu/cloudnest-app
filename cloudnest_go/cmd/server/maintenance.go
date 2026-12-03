@@ -27,7 +27,7 @@ func parseMaintenanceArgs(args []string) (maintenanceCommand, bool, error) {
 		return maintenanceCommand{}, false, nil
 	}
 	switch args[0] {
-	case "plan-mysql-time", "audit-mysql-time", "audit-frp-configs", "encrypt-frp-configs", "migrate", "bootstrap-admin", "audit-file-names", "migrate-file-names", "audit-storage-references", "migrate-storage-references", "gc-storage", "prune-read-leases", "audit-transfers", "reconcile-transfers":
+	case "apply-mysql-time", "rollback-mysql-time", "plan-model-migrations", "apply-model-migrations", "plan-model-schema", "audit-schema", "plan-mysql-time", "audit-mysql-time", "audit-frp-configs", "encrypt-frp-configs", "migrate", "bootstrap-admin", "audit-file-names", "migrate-file-names", "audit-storage-references", "migrate-storage-references", "gc-storage", "prune-read-leases", "audit-transfers", "reconcile-transfers":
 		if len(args) != 1 {
 			return maintenanceCommand{}, true, errors.New("maintenance command does not accept extra arguments")
 		}
@@ -89,6 +89,24 @@ func readMySQLTimePlanRequest(input io.Reader) (store.MySQLTimePlanRequest, erro
 		return store.MySQLTimePlanRequest{}, invalid
 	}
 	return request, nil
+}
+
+func readMySQLTimeExecution(input io.Reader, target any) error {
+	const limit = 1 << 20
+	invalid := errors.New("timestamp execution requires one strict JSON document of at most 1 MiB on private stdin")
+	raw, err := io.ReadAll(io.LimitReader(input, limit+1))
+	if err != nil || len(raw) > limit {
+		return invalid
+	}
+	decoder := json.NewDecoder(bytes.NewReader(raw))
+	decoder.DisallowUnknownFields()
+	if err := decoder.Decode(target); err != nil {
+		return invalid
+	}
+	if err := decoder.Decode(new(any)); err != io.EOF {
+		return invalid
+	}
+	return nil
 }
 
 func readResetPassword(input io.Reader) (string, error) {

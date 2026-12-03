@@ -120,6 +120,15 @@ def run():
 CREATE DATABASE cloudnest_test;
 CREATE USER 'cloudnest_test'@'127.0.0.1' IDENTIFIED BY 'cloudnest-disposable-test';
 GRANT ALL PRIVILEGES ON cloudnest_test.* TO 'cloudnest_test'@'127.0.0.1';
+-- Match the disposable Linux operator's global FK inventory visibility for GC.
+-- These accounts exist only in the new private mysqld spawned above.
+GRANT PROCESS ON *.* TO 'cloudnest_test'@'127.0.0.1';
+CREATE USER 'cloudnest_gc_limited'@'127.0.0.1' IDENTIFIED BY 'cloudnest-disposable-test';
+GRANT SELECT ON cloudnest_test.* TO 'cloudnest_gc_limited'@'127.0.0.1';
+CREATE USER 'cloudnest_agent_runtime'@'127.0.0.1' IDENTIFIED BY 'cloudnest-disposable-test';
+GRANT SELECT,INSERT,UPDATE,DELETE,EXECUTE ON cloudnest_test.* TO 'cloudnest_agent_runtime'@'127.0.0.1';
+CREATE USER 'cloudnest_schema_reader'@'127.0.0.1' IDENTIFIED BY 'cloudnest-disposable-test';
+GRANT SELECT,EXECUTE,SHOW VIEW ON cloudnest_test.* TO 'cloudnest_schema_reader'@'127.0.0.1';
 """, text=True, check=True)
                 environment = dict(os.environ,
                     CLOUDNEST_TEST_DISPOSABLE='1', CLOUDNEST_TEST_SWIFT='1',
@@ -131,8 +140,8 @@ GRANT ALL PRIVILEGES ON cloudnest_test.* TO 'cloudnest_test'@'127.0.0.1';
                     environment['CLOUDNEST_NATIVE_LARGE_FILE'] = '1'
                     if arguments.report:
                         environment['CLOUDNEST_NATIVE_LARGE_FILE_REPORT'] = str(arguments.report.resolve())
-                test = '^TestMacOSNativeLargeFile$' if arguments.large_file else ('^TestMacOSNativeUIFixture$' if ui_fixture else (arguments.test_filter or '^(TestMacOSClientSession|TestMacOSClientFRPRead|TestMacOSClientWorkspaceAccess|TestMacOSClientFileCollaboration|TestMacOSClientShares|TestMacOSClientSettings|TestMacOSClientAudit|TestMacOSClientPhotos|TestMacOSPublicShareReceiver|TestMacOSNativePeerBudgetsStayIndependent|TestMacOSNativeUIInterruptsActualHTTP)$'))
-                timeout = '15m' if arguments.large_file else ('25m' if ui_fixture else '10m')
+                test = '^TestMacOSNativeLargeFile$' if arguments.large_file else ('^TestMacOSNativeUIFixture$' if ui_fixture else (arguments.test_filter or '^(TestMacOSClientSession|TestMacOSClientFRPRead|TestMacOSClientWorkspaceAccess|TestMacOSClientFileCollaboration|TestMacOSClientShares|TestMacOSClientSettings|TestMacOSClientAudit|TestMacOSClientPhotos|TestMacOSClientSearchPages|TestMacOSPublicShareReceiver|TestMacOSNativePeerBudgetsStayIndependent|TestMacOSNativeUIInterruptsActualHTTP)$'))
+                timeout = '25m' if ui_fixture else '15m'
                 command = ['go', 'test', f'-tags={arguments.go_tags}', '-count=1', f'-timeout={timeout}', '-v',
                            './integration', '-run', test]
                 if arguments.large_file:

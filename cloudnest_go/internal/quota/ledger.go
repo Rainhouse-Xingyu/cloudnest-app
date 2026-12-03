@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"math"
+	"sort"
 	"strconv"
 	"strings"
 
@@ -29,21 +30,36 @@ func LockPolicy(tx *gorm.DB, write bool) error {
 // Begin must precede namespace/task/file locks in every content mutation. The
 // shared policy lock permits independent users to allocate concurrently.
 func Begin(tx *gorm.DB, uid int64) error {
-	if uid <= 0 {
+	return BeginUsers(tx, uid)
+}
+
+// Version uploads allocate task metadata for both their initiator and target
+// owner. Acquire all user locks in one order before any namespace/task locks.
+func BeginUsers(tx *gorm.DB, users ...int64) error {
+	ids := append([]int64(nil), users...)
+	sort.Slice(ids, func(i, j int) bool { return ids[i] < ids[j] })
+	if len(ids) == 0 || ids[0] <= 0 {
 		return contract.ErrForbidden
 	}
 	if err := LockPolicy(tx, false); err != nil {
 		return err
 	}
-	row := model.UserStorageLedger{UserID: uid}
-	if err := tx.Clauses(clause.OnConflict{DoNothing: true}).Create(&row).Error; err != nil {
-		return err
-	}
-	if err := tx.Clauses(clause.Locking{Strength: "UPDATE"}).First(&row, "user_id=?", uid).Error; err != nil {
-		return err
-	}
-	if row.Revision == math.MaxUint64 {
-		return contract.ErrQuotaAccounting
+	var previous int64
+	for _, uid := range ids {
+		if uid == previous {
+			continue
+		}
+		previous = uid
+		row := model.UserStorageLedger{UserID: uid}
+		if err := tx.Clauses(clause.OnConflict{DoNothing: true}).Create(&row).Error; err != nil {
+			return err
+		}
+		if err := tx.Clauses(clause.Locking{Strength: "UPDATE"}).First(&row, "user_id=?", uid).Error; err != nil {
+			return err
+		}
+		if row.Revision == math.MaxUint64 {
+			return contract.ErrQuotaAccounting
+		}
 	}
 	return nil
 }

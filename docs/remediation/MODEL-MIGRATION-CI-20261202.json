@@ -1,0 +1,109 @@
+{
+  "verified_utc": "2026-12-02",
+  "actions_utc": "2026-11-30",
+  "commit": "2d9bc93484c1dd9c3d3d75e15c736bb851e33bcf",
+  "all_green": true,
+  "raw_logs_read": 9,
+  "backend_run": 46372760540,
+  "native_run": 46372760547,
+  "jobs": [
+    {
+      "id": 141693197930,
+      "name": "model-schema-baseline",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141693198132,
+      "name": "heif-native",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141693198156,
+      "name": "vulnerabilities",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141693198157,
+      "name": "agent-keychain",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141693198233,
+      "name": "agent-native",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141693198278,
+      "name": "build-test",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141693198313,
+      "name": "workspace-upgrade",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141693198135,
+      "name": "macOS client (xcode-27)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141693198344,
+      "name": "macOS client (macos-26)",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "main": {
+    "id": 141693198278,
+    "integration_seconds": 518.348,
+    "network_seconds": 98.69,
+    "ai_seconds": 125.513,
+    "ai_cases": 50,
+    "ai_skipped": 0,
+    "performance_compile_seconds": 0.008,
+    "evaluation_pagination_seconds": 0.008
+  },
+  "models": {
+    "id": 141693197930,
+    "cases": 23,
+    "case_seconds": 24.4,
+    "package_seconds": 25.421,
+    "baseline_sha": "f8688bc481665ae4c37d958f202aff421c6c241950b0dc7b1e85017c73cc9a85",
+    "export_seconds": 0.52,
+    "replay_seconds": 1.8,
+    "original_initializer_seconds": 33.72,
+    "original_initializer_package_seconds": 34.744
+  },
+  "upgrade": {
+    "id": 141693198313,
+    "workspace_seconds": 24.29,
+    "frp_seconds": 12.74
+  },
+  "native": [
+    {
+      "id": 141693198135,
+      "platform": "xcode-27",
+      "full_seconds": 218.538,
+      "non_utc_seconds": 12.478
+    },
+    {
+      "id": 141693198344,
+      "platform": "macos-26",
+      "full_seconds": 146.082,
+      "non_utc_seconds": 11.219
+    }
+  ],
+  "scope": "Exact published migration/collation commit only. Does not claim the later recovery-drill test ran in these jobs.",
+  "goal_complete": false,
+  "deferred_reviews_read": false,
+  "pull_requests_merged": false
+}

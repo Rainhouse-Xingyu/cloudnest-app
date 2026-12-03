@@ -1,0 +1,127 @@
+{
+  "date": "2026-12-03",
+  "source_base": "8d6a4aaf14aa85cc6476308ba68430c103ad002c",
+  "source_dirty": true,
+  "go": "1.26.11",
+  "mysql": "8.4.13",
+  "platform": "darwin/arm64",
+  "hardware": "Apple M2 / 8 GiB",
+  "race": true,
+  "source_pins": {
+    "count": 611,
+    "equal": true,
+    "scope": "rg-visible Go Swift C headers SQL modules and two backend/network runners",
+    "manifest_sha256": "96d036c15cbd2d05f14b09a6440fbfb80b4b489844a80559d85e43e611a3032d"
+  },
+  "runs": {
+    "initial": {
+      "log_sha256": "3a0f418d89f69a1978c164942b7e2efb5abee50701ec1e3a217d86a8c0f5cea5",
+      "passed": 4,
+      "failed": 0,
+      "skipped": [],
+      "package_seconds": [
+        "10.528"
+      ],
+      "cached_unit_packages": 0
+    },
+    "expanded": {
+      "log_sha256": "6bc9417c06dea28b83aba8b7f3cd43ac5d7485300addf875e07c25aa1201fd39",
+      "passed": 6,
+      "failed": 0,
+      "skipped": [],
+      "package_seconds": [
+        "11.905"
+      ],
+      "cached_unit_packages": 0
+    },
+    "restore": {
+      "log_sha256": "66964a60a202f3886c9579405fa52e6d119d75fd257ec17e69e85bfb8546afb4",
+      "passed": 1,
+      "failed": 0,
+      "skipped": [],
+      "package_seconds": [
+        "4.521"
+      ],
+      "cached_unit_packages": 0
+    },
+    "full": {
+      "log_sha256": "5f079c2df9017b6cd33137b2ef9e5d758cce06247305ba45a77d8cc4621b275a",
+      "passed": 398,
+      "failed": 0,
+      "skipped": [
+        "TestMacOSClientLiveAISearch",
+        "TestMacOSNativeLargeFile",
+        "TestMacOSNativeUIFixture"
+      ],
+      "package_seconds": [
+        "533.393"
+      ],
+      "cached_unit_packages": 0
+    },
+    "units": {
+      "log_sha256": "3e2d6f0609ff8546e56c68272c154434c17c9cf3fc00e2615ac679c6adfd9391",
+      "passed": 0,
+      "failed": 0,
+      "skipped": [],
+      "package_seconds": [
+        "1.503",
+        "1.526",
+        "1.421",
+        "2.454",
+        "1.707",
+        "1.500",
+        "1.513",
+        "1.450",
+        "1.430",
+        "2.425",
+        "1.440",
+        "1.489",
+        "2.172",
+        "4.302",
+        "1.498",
+        "2.712",
+        "1.702",
+        "1.508",
+        "1.412",
+        "1.459"
+      ],
+      "cached_unit_packages": 2
+    },
+    "vet": {
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": 0,
+      "failed": 0,
+      "skipped": [],
+      "package_seconds": [],
+      "cached_unit_packages": 0
+    },
+    "build": {
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": 0,
+      "failed": 0,
+      "skipped": [],
+      "package_seconds": [],
+      "cached_unit_packages": 0
+    }
+  },
+  "supplemental_hashes": {
+    ".github/workflows/backend.yml": "37a3cc130c5c9b1327854657d7a3fa7b3ab7aa58697a3aaa0a82a972c18811ed",
+    "cloudnest_go/internal/store/migrations/20261129_01_model_baseline.json": "61c5fe2abea9eae091f467abcf324834dd6f4d5203bfa04c6bd9b47a42532aac",
+    "cloudnest_go/internal/store/migrations/20261021_00_legacy_models.json": "2351eb8d41f01ff88c616c5013dd253062abc9c4bb03b70c8c5f815fd62f0280"
+  },
+  "supplemental_provenance": "Recorded during, not before, full run; not claimed as before/after pins. No further source/workflow/catalog edits occurred.",
+  "sql_snapshots": {
+    "before": "56a105a6a646c23cd3db862c8eec59528fc8e53e43efa921340521894d883cd2",
+    "applied": "53104ade100d5581705c0eac36865dcf2ec29b8e924e60830df0a45ee9d23cee"
+  },
+  "limits": [
+    "No production database/history/FRPS/model changes",
+    "GUI remains pending because user cannot unlock",
+    "Initial 4-case and expanded 6-case runs preceded final audit-content verification/protected-marker test",
+    "Final source verified by full 398-case suite and actual private SQL restore",
+    "Index generations/outbox verified; no model reindex claimed",
+    "Local MySQL errmsg.sys missing diagnostic retained",
+    "Backup/stopped-writer evidence are operator assertions; actual production provenance is not inferred",
+    "Receipt integrity requires retained original request and trusted database journal; no cryptographic signer or whole-row version history"
+  ]
+}

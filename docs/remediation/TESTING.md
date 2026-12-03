@@ -1,5 +1,17 @@
 # 测试执行
 
+父提交2b7423b的12项PR原始日志及两条push工作流全部成功：Linux完整410项零跳过/失败634.180s，网络98.595s、AI50项123.651s；双平台原生/Release及全部专项通过，见[收据](VERIFICATION-IO-CI-20261203.json)。新增DMG按后续精确提交独立验收。
+
+2026-12-03（UTC）：[macOS安装镜像](MACOS-DMG.md)新增实际只读DMG校验、挂载App与私有Applications复制的完整清单/严格签名核对，五项拒绝/未挂载设备清理通过。首轮macOS27弃用警告污染plist失败已保留，stdout/stderr分离后真实复验通过。macOS26/27 CI接入同一实际镜像测试，新提交单独验收；没有启动正式入口、替换真实Applications、访问会话钥匙串或进行Apple公证。G10/G11继续，指定Review未读、PR未合并。
+
+2026-12-03（UTC）：数量配额提交 `c00f291` 的全部12项PR原始日志及两条push工作流核实成功，Linux完整406项零跳过/失败（620.999s）、网络2项98.829s、AI50项零跳过121.203s；双平台原生/Release/实际归档和专项恢复通过，见[收据](METADATA-QUOTAS-CI-20261203.json)。后续[共享校验I/O准入](VERIFICATION-IO.md)已先复现缺口，新增四项真实TLS回归及相关单元race通过；最终完整race回归422项通过/3项既有跳过（613.964s），629项范围输入一致；Go全单元race/tagged-vet/build及仓库检查通过，本机darwin/arm64实际发布包/CLI已通过，443项Go/模块/迁移选集匹配；新源码提交后单独核验CI，不以父提交CI代替。G10/G11继续，指定正式Review未读、PR未合并。
+
+2026-12-02 G10目录树：[同一真实273目录场景](BATCHED-TREE-READS.md)子项SELECT由546降为6，首轮跨进程0计数无效已分开保留。七项专项含缺失根/错误父子/10001节点拒绝、权限/循环/深度/并发通过；Go全单元race/vet/build及完整普通integration标签回归381项顶层通过、三项模型/GiB/人工GUI opt-in跳过，包495.894s，608项指纹相同。新CI独立核实，不关闭普通列表分页与搜索规模。
+
+2026-12-02 G10日志：[真实TLS泄漏与404字节误计](HTTP-ACCESS-LOGS.md)先复现后修复；六请求状态/模板/UTC/字节、Go全单元race/vet/build通过，实际Agent/FRP/运维/分享审计/Swift回归66项通过、三项opt-in跳过（217.511s），607项指纹一致。本批新CI另核对；前批旧JWT执行停用4794da8的[12项CI原始日志](FRP-LEGACY-CI-20261202.json)全通过。
+
+2026-12-02 G10：[旧FRP执行身份收口](FRP-LEGACY-RETIREMENT.md)新增真实TLS用户JWT三接口拒绝及历史保留复现；先失败后修复，专项11.391s、52项Agent/FRP扩展45.349s、全单元race/vet/build通过。完整普通回归379项通过/三项opt-in跳过（512.457s），605项指纹一致；新CI见[本批账本](FRP-LEGACY-RETIREMENT-20261202.json)。另已核实892e3b5的12项CI及[直接运行CI发布包的旧版升级恢复](BACKEND-CI-ARTIFACT-20261202.json)。
+
 从仓库根目录运行：
 
 ```sh
@@ -698,3 +710,60 @@ After changing only the new-install visual model fallback, the three real-model 
 Generation/summary follow-up: seven unsafe-provider protocol cases and all three actual SQL/source/grant/recycle races failed before changes. Shared bounded provider and atomic summary publication now reject those states without partial metadata/history or provider text. Go check/full unit race passed; final50 AI cases passed68.174s, zero skips; full native11 top-level cases passed164.026s, zero skips, photos14.58s/fixed-version4/3/1. Prior cancellation fake-server shutdown failure62.841s/stack, test compile failure and old Office preflight failure66.475s are retained with repairs described, not hidden.
 
 Actual old4B summary failed120.65s/package121.841s (HTTP502 at2m; assistant unexecuted). With unchanged555 source fingerprints, explicit2B Instruct summary/assistant passed5.48s/package8.527s, checking backup/restore facts, guide code, digest/source SHA/history/lease. Only then was the new-install generation default changed; no model override rerun passed4.98s/package7.914s. Existing settings/models retained. 180 two-second read-only samples preserve a roughly10s startup gap caused by an initial sampler CLI usage error. Two later aisearch-only legacy model fixtures were pinned explicitly and covered by final50, not attributed to the earlier compiled model/native suites. [Implementation](AI-GENERATION.md), [model records](AI-GENERATION-MODELS-20261128.json), [final validation](AI-GENERATION-VALIDATION-20261128.json). New exact commit CI is checked after publication; long-document quality and full G10/G11 remain open.
+
+2026-11-29 UTC: dce05f2's native/backend CI all green; actual logs verified macOS26 full168.196s/nonUTC12.260s/photos28.93s, Xcode27 full237.589s/nonUTC12.037s/photos66.83s; backend full494.248s/network97.862s/filteredAI101.908s. Audit found the old AI family selector omitted Summary/Generation integration. This G10 batch changes it to all ^TestAI under aisearch, keeping the3m watchdog; remote inclusion must be verified on the new commit, not attributed to those old green runs.
+
+Actual pre-root workspace6e2c879/current dce05f2 upgrade and offline recovery passed18.91s/package21.834s on private MySQL8.4.13. Old TLS creates real users/workspace/member/uploads/versions/grant; explicit legacy file tags are SQL-only fixture setup. Four old/new/recovered/re-upgraded server phases preserve owner versions1/2 and granted reader version1, denying ungranted member. Corrupt SQL refused before execution; staged physical copy, checked business records and complete specified schema metadata fingerprints match. Actual new startup refuses the earlier version-upload-binding migration gate, without changing schema. First unused import, missing mysqldump and over-specific root-error assertions remain recorded. Private official client bottle version8.4.13.1 was hash-verified/relocated, actual client8.4.13. No production DB, environment or service changed. [Scope/repro](WORKSPACE-UPGRADE-RECOVERY.md), [raw run](WORKSPACE-UPGRADE-RECOVERY-20261129.json), [sources/logs/runtime ledger](WORKSPACE-UPGRADE-VALIDATION-20261129.json). New Linux8.0 job is pending exact-SHA CI; this does not complete all G10/G11 or incident credential recovery.
+
+
+2026-11-30 model migration execution: production Go source a36a325 (later documentation only) passed 21 actual MySQL cases in 21.05s/package23.741s, including process SIGKILL, DDL/checkpoint gap, transactional FRP history rollback, two frozen legacy catalogs, independent FK/ledger recovery, rejected plans/journals, production CLI, restricted reader and actual upload/download bytes. All595 source/runtime/catalog fingerprints matched before/after. Go check/full unit race/tagged vet, repository and shell checks passed. Earlier reference-fixture six-case10.017s and catalog export0.32s/replay1.60s have separately recorded source scope. Same-source actual workspace four-phase recovery passed22.79s/package24.518s; pre-ledger FRP50ac977 upgrade passed12.56s/package14.300s. Both used the same new binary hash. The original cbad initializer export is explicitly distinguished from actual recent-binary rehearsals. First fixture failures are retained. New commit CI remains pending; fc4f3eb previous CI is all green with50 AI tests/zero skips, without proving the new commit. [Protocol](MODEL-MIGRATIONS.md), [machine ledger](MODEL-MIGRATIONS-VALIDATION-20261130.json).
+
+
+2026-11-30 collation follow-up: cb37ac6 main integration FAILED508.240s with nine real CLI/startup failures at file.filename; subsequent network/AI/final checks were skipped. The other six backend jobs and both native platforms completed successfully; exact job records are in [the new ledger](MODEL-MIGRATION-COLLATION-20261130.json). A two-existing-test order reproduced4.701s/package failure; two new focused regressions failed before the fix. Canonicalization removes only redundant column charset/collation equal to the table defaults; precisely known binary filename adoption retains comparison and fingerprints the actual definition. Final23 migration cases passed26.32s/package28.089s,12 affected/privilege cases48.302s. Actual original initializer/current CLI13.86s/package15.592s, old FRP13.03s/package15.783s, workspace recovery23.12s/package24.838s all passed on production source6a11395; all three new binaries have identical hash.596 fingerprints were stable for each recorded suite; the core23 run preceded only a private-runner test-account grant change. First original fixture GET/admin404 and private Mac operator missing PROCESS failures are preserved with their repairs. New commit CI remains pending.
+
+
+2026-12-03（UTC）：[普通文件列表分页](FILE-LISTING-PAGES.md)已接入服务端全目录筛选/排序与原生增量加载，真实127个API目录TLS/Core联调和全量387项后端回归通过（528.786s），619项源码/运行时指纹相同。普通Swift118注册/89实际/29跳过、双架构Release/严格签名/harness和归档七类拒绝通过。GUI因cgWindowNotFound且用户目前不能保持桌面可见而待补，独立夹具已停止；新CI单独核对。搜索OFFSET/规模、其他G10及全部G11继续，延后Review未读、PR未合并。
+
+
+2026-12-03 分页CI补记：43db2f9后端十项/Xcode27通过，但Xcode26.6两个架构的FileBrowserView.swift:103表达式类型检查超时，PR/push两次一致，后续harness/打包跳过；真实Core联调通过不替代Release。已拆分Table/分页栏/预览/错误视图表达式，保留原绑定与操作，精确新CI独立验收。见[失败票据](FILE-LISTING-PAGES-CI-20261203.json)；GUI按用户要求待桌面可用，继续不依赖屏幕的工作。
+
+
+2026-12-03（UTC）：[SQL错误日志](SQL-LOG-PRIVACY.md)已实际复现参数化仍通过驱动Message回显绑定值，改为固定JSON保留代码/耗时/行数；Go全单元race/vet/build/模块校验及388项完整回归通过（511.024s），622项指纹一致。d34bfa5的12项PR CI含Xcode26/27 Release/归档均通过，但同head push遥测测试把网络进度误当持久检查点而失败，原失败保留；[独立关口与明确持久等待](NATIVE-TELEMETRY-CHECKPOINT.md)修复后3轮专项及完整11项原生联调通过（158.866s），产品源码未因该测试修复改变。新CI独立核对；GUI按用户要求待桌面可用，G10/G11继续，延后Review未读、PR未合并。
+
+
+2026-12-03（UTC）：新增[管理员运行指标与只读监控告警](RUNTIME-METRICS.md)：固定规模HTTP计数/耗时桶、Go运行时和SQL/Redis池统计，RequireAdmin与认证前500ms预算；真实授权/撤权/隐私/SQL池等待用例通过。实际监控命令在一次性TLS服务上验证依赖故障与池压力的连续告警/恢复、不可信TLS/重定向拒绝及真实堆阈值。Go并发/panic/流中止、Python文件/协议与发布保护通过；完整回归/网络/实际发布与新CI独立核对，不以旧head成功代替。本批不操作生产库/服务，GUI按用户要求延后，整个G10/G11继续。
+
+
+运行指标本批最终本地验证：全Go单元race/vet/build/tagged-vet、392项完整integration（522.601s、三项opt-in跳过）、两项慢下载网络（102.854s）通过。626项Go/Swift/运行时选集和另5项Python/工作流输入前后相同；实际本机原生服务器/Agent发布包及包内监控摘要/帮助命令通过。日志/源码范围见[RUNTIME-METRICS机器账本](RUNTIME-METRICS-20261203.json)，新CI按实际提交核对。
+
+
+### 历史时间执行与离线恢复
+
+普通 integration 包含 `^TestMySQLTimeExecution` 的真实 CLI、事务审计、混合时区、NULL/微秒、并发及 SIGKILL 两种边界测试。子进程执行同一 store 事务；观察钩子只在真实 SQL 完成后阻塞，不替换数据库或业务函数。默认不运行模型/公网 FRPS/GUI。
+
+SQL 恢复专项必须独占全新空数据库，不能与其他夹具放在一次运行中。Docker（标记为测试的容器）使用：
+
+```sh
+./scripts/test-integration.sh -tags=integration,legacyupgrade,timeexecutionrestore -run '^TestMySQLTimeExecutionBackupRestore$' -timeout=3m
+```
+
+macOS 使用现有私有 MySQL/Redis 路径变量，再提供 `CLOUDNEST_TEST_MYSQL_CLIENT_PREFIX`（其中 bin/mysql、bin/mysqldump），运行：
+
+```sh
+python3 scripts/test-macos-backend.py --go-tags integration,legacyupgrade,timeexecutionrestore --filter '^TestMySQLTimeExecutionBackupRestore$'
+```
+
+专项先检查 `disposableConfig` 且数据库无表，再创建夹具；实际备份为私有目录 0600 文件，恢复前核对摘要。只恢复本次新建库的两份 SQL 快照，物理文件/Redis保留；不把它当成完整生产灾后凭据恢复。此专项已接入 Linux 模型结构 CI 的独立临时容器步骤。
+
+
+### 文件搜索和原生媒体游标
+
+`python3 scripts/test-macos-backend.py --filter '^TestSearch|^TestMediaSearch|^TestMacOSClientSearchPages$'` 使用新的私有 MySQL/Redis，执行真实 TLS 10001 行完整游标遍历/EXPLAIN、当前授权与锚点变化、认证池等待期限，以及独立 Swift Core 的127张JPEG/55个动态候选分页。动态候选是模拟MOV字节，不据此声明播放。Go上传/当前权限/真实缩略图由实际后端完成，URLProtocol只用于畸形契约/降级/有界历史状态测试。
+
+默认原生脚本已将 `TestMacOSClientSearchPages` 加入原有11项验收，因此两平台原生CI也会执行。普通Go全量仍为 `--filter '^Test'`；GUI明确保留待测，不以harness编译代替。旧分页过10000结果或offset返回413，新协商过滤时间必须带时区；完整兼容差异见[搜索协议](SEARCH-PAGES.md)。
+
+
+2026-12-03（UTC）：[目录复制执行与分页 GUI](COPY-EXECUTION.md)复用锁定树和每批256项命名空间锁，274节点实际SQL由1406降至587、子项读取281降至8；完整race回归407通过/3既有跳过（603.175s）。首轮10分钟总超时和一次SwiftUI编译失败均保留；macOS外层容量对齐15分钟，业务期限/断言不变。用户解锁后的最终GUI验证逐字筛选持续聚焦、旧选择清理、100→132增量加载和照片50/50/27、候选50/5；后者合成MOV不证明播放。Universal Release/严格签名/实际归档及七类拒绝通过，私有服务正常关闭。父提交f99de4d全部12项PR原始日志和两条push工作流成功，新提交CI另核对。FILE-009剩余扫描/索引和逐节点成本、其他G10及全部G11继续，延后Review未读、PR未合并。
+
+
+2026-12-03（UTC）：[文件、版本与上传记录数量配额](METADATA-QUOTAS.md)增加四种按用户的有限默认/管理员CAS策略，覆盖目录/空间根/复制/完成/版本及取消记录，空文件和历史/暂停不能绕过。跨账户任务同时计入发起者与目标所有者；插入后数量锁使取消可绕过迟到初始化的账本锁，原围栏测试不变。首轮416通过/1失败的632.452s保留，修复后完整418通过/3既有跳过（611.782s）；后续限额响应头与客户端提示已再过专项及完整原生12项（192.095s）。Swift126注册/96实际/30跳过、双架构Release/签名/harness/归档七类拒绝和最终GUI上限1保留4项/拒绝新增、上调后5项通过。最终626项范围输入一致，新CI另核对；父442b4e9的12项PR及两条push全成功。审计/命名空间与其他历史治理、聚合IO、G10其他项及全部G11仍开放，延后Review未读、PR未合并。

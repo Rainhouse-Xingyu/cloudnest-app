@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-03",
+  "source_base": "d34bfa5c9804b71a084dc5adc076d916e75bf7ba",
+  "source_dirty": true,
+  "platform": "darwin/arm64",
+  "race": true,
+  "source_pin_count": 622,
+  "source_pins_unchanged": true,
+  "original_ci_failure_receipt": "FILE-BROWSER-COMPILE-CI-20261203.json",
+  "runs": {
+    "first": {
+      "log_sha256": "8816893e77ae9978926d90f808ab1980d946702329cbc9c96b95a365c19b6fe0",
+      "top_level_passed": 1,
+      "top_level_failed": 0,
+      "top_level_skipped": 0,
+      "package_seconds": [
+        29.546
+      ],
+      "telemetry_case_seconds": [
+        9.664
+      ]
+    },
+    "repeat2": {
+      "log_sha256": "b6a9b9e5fa9ce85abda84268be12ee52734525a573578951b496fdcf5da39dda",
+      "top_level_passed": 1,
+      "top_level_failed": 0,
+      "top_level_skipped": 0,
+      "package_seconds": [
+        20.778
+      ],
+      "telemetry_case_seconds": [
+        9.635
+      ]
+    },
+    "repeat3": {
+      "log_sha256": "7e11b1af46383a603ec57e3e4ac570d7c81018c2273406b6bd6803c31a46de98",
+      "top_level_passed": 1,
+      "top_level_failed": 0,
+      "top_level_skipped": 0,
+      "package_seconds": [
+        20.507
+      ],
+      "telemetry_case_seconds": [
+        9.585
+      ]
+    },
+    "full-native": {
+      "log_sha256": "697a9c226cd061820c5cdb3e357c19bbf4a9555469ed830e311d8be9719fe150",
+      "top_level_passed": 11,
+      "top_level_failed": 0,
+      "top_level_skipped": 0,
+      "package_seconds": [
+        158.866
+      ],
+      "telemetry_case_seconds": [
+        9.598
+      ]
+    },
+    "vet": {
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "top_level_passed": 0,
+      "top_level_failed": 0,
+      "top_level_skipped": 0,
+      "package_seconds": [],
+      "telemetry_case_seconds": []
+    }
+  },
+  "scope_since_sql_full_suite": {
+    "changed_inputs": [
+      "cloudnest_go/integration/macos_client_test.go",
+      "cloudnest_macos/Tests/RealBackendTelemetryTests.swift"
+    ],
+    "production_inputs_identical": true,
+    "sql_full_top_level_passed": 388,
+    "sql_full_seconds": 511.024
+  },
+  "contracts_preserved": {
+    "confirmed_bytes_before_pause": 4194304,
+    "confirmed_bytes_after_reopen": 4194304,
+    "resumed_body_max": 32768,
+    "final_sha256_matches_payload": true,
+    "payload_bytes": 9437357,
+    "production_transfer_or_telemetry_changed": false
+  },
+  "scheduling": {
+    "initial_prefix": 4227072,
+    "initial_then_pause": "wait for actual durable record after body threshold; no second checkpoint possible before cancellation",
+    "resumed_prefix": 32768,
+    "gates": "separate initial/resumed; cancellation releases initial wait; explicit authenticated test-only gate release completes resumed transfer"
+  },
+  "ci": "Pending exact new commit; original PR green/push failure retained, no rerun used to erase it",
+  "limits": [
+    "Real backend protocol/disk test, not GUI click acceptance",
+    "Bounded polling waits for durable state, no fixed delay or relaxed assertion",
+    "Source full511.024s precedes two test-only changes; final11-case native suite covers them",
+    "No production data/service/models changed; no deferred review reads or merges"
+  ]
+}

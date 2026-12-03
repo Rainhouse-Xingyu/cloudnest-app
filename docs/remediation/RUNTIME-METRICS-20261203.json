@@ -1,0 +1,204 @@
+{
+  "date": "2026-12-03",
+  "source_base": "37806d5a9925b378a0140554b04e9fc604b2898a",
+  "source_dirty": true,
+  "platform": "darwin/arm64",
+  "hardware": "Apple M2 / 8 GiB",
+  "go": "go1.26.11",
+  "mysql": "8.4.13",
+  "race": true,
+  "source_pin_count": 626,
+  "source_pins_equal": true,
+  "separate_python_and_workflow_inputs": {
+    "scripts/monitor-cloudnest.py": "9ee1fc33a216b4c77b0c26773f5bef5ff4c3dd8ac640851f8a3c4da7a8b4c82d",
+    "cloudnest_go/scripts/release.py": "025239eb6a399583b5595deb62e5d0cc616fec21f6cfacd88df6561b2ea41d8d",
+    "cloudnest_go/scripts/test_monitor.py": "f6a53490000f7870962c1d74e92c14a8c02069cf556d2ead80cbeccf7b199496",
+    "cloudnest_go/scripts/test_release.py": "236437db08ad172eb67afff440705b698695ac235021ff1a32eb37e9f50275c7",
+    ".github/workflows/backend.yml": "9cd2a2dcd4e22f4788cf2201b975b26dedb7b6288c5250d34af7c78c7395bde6"
+  },
+  "separate_pins_equal": true,
+  "runs": {
+    "missing_endpoint_reproduction": {
+      "log_sha256": "a0f7ecd1a778e39de22b69e66925c7e19077ca9330d5d06c80726c87c2c90a1b",
+      "top_level_passed": 0,
+      "top_level_failed": 2,
+      "top_level_skipped": [],
+      "package_seconds": []
+    },
+    "first_metrics_implementation": {
+      "log_sha256": "c33b842f601ac7bf72c4b731189dc3bdabc56d8466aac3b602e1f1978a9f6407",
+      "top_level_passed": 2,
+      "top_level_failed": 0,
+      "top_level_skipped": [],
+      "package_seconds": [
+        4.282
+      ]
+    },
+    "counter_units": {
+      "log_sha256": "48fef429c56ddf011bca2cc197f09db259bb78402a34f3408a86ed11d2f95705",
+      "top_level_passed": 0,
+      "top_level_failed": 0,
+      "top_level_skipped": [],
+      "package_seconds": []
+    },
+    "first_monitor_path_failure": {
+      "log_sha256": "f867956108fb1e3926beb1bccee1ba251fdb946d335de31eb78eb195272a8918",
+      "top_level_passed": 0,
+      "top_level_failed": 2,
+      "top_level_skipped": [],
+      "package_seconds": []
+    },
+    "real_monitor_fault_and_recovery": {
+      "log_sha256": "ccf7b50d74bb362fb75ed9d6493bf65b1a14e94996c5f513f7a5b7a5bbd93ba9",
+      "top_level_passed": 2,
+      "top_level_failed": 0,
+      "top_level_skipped": [],
+      "package_seconds": [
+        15.575
+      ]
+    },
+    "python_protocol_units": {
+      "log_sha256": "d094b1bd2c8318c96097f80c50da282add5b2972970a77046de8db6c8935f6ca",
+      "top_level_passed": 0,
+      "top_level_failed": 0,
+      "top_level_skipped": [],
+      "package_seconds": []
+    },
+    "release_unit_missing_go_path_failure": {
+      "log_sha256": "09490b701fbdbb41115fd35ee1a3e9dcfd0387b0302c51d91abfbe8cc011fe94",
+      "top_level_passed": 0,
+      "top_level_failed": 0,
+      "top_level_skipped": [],
+      "package_seconds": []
+    },
+    "release_guards_fixed_environment": {
+      "log_sha256": "f02a9e6abe2fa9d368417ab52fbbf517c5f0d552c10beae376d95faf281593a3",
+      "top_level_passed": 0,
+      "top_level_failed": 0,
+      "top_level_skipped": [],
+      "package_seconds": []
+    },
+    "all_unit_race": {
+      "log_sha256": "37e67580c06ddd81b22874d01e191c596433484ff996381e97a2ad54eba1bdfa",
+      "top_level_passed": 0,
+      "top_level_failed": 0,
+      "top_level_skipped": [],
+      "package_seconds": []
+    },
+    "vet": {
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "top_level_passed": 0,
+      "top_level_failed": 0,
+      "top_level_skipped": [],
+      "package_seconds": []
+    },
+    "tagged_vet": {
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "top_level_passed": 0,
+      "top_level_failed": 0,
+      "top_level_skipped": [],
+      "package_seconds": []
+    },
+    "build": {
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "top_level_passed": 0,
+      "top_level_failed": 0,
+      "top_level_skipped": [],
+      "package_seconds": []
+    },
+    "full_integration": {
+      "log_sha256": "20708ad74b3fe458df3b3f3b7957d2de12eee2fe57738587b98dc7c1e241e592",
+      "top_level_passed": 392,
+      "top_level_failed": 0,
+      "top_level_skipped": [
+        "TestMacOSClientLiveAISearch",
+        "TestMacOSNativeLargeFile",
+        "TestMacOSNativeUIFixture"
+      ],
+      "package_seconds": [
+        522.601
+      ]
+    },
+    "network": {
+      "log_sha256": "0a196f9537d8b943180553fc24df1263aa82d97df0808775fb5e6b7ce8e89ed6",
+      "top_level_passed": 2,
+      "top_level_failed": 0,
+      "top_level_skipped": [],
+      "package_seconds": [
+        102.854
+      ]
+    },
+    "actual_native_release": {
+      "log_sha256": "787147bcfce7a4e2ac757dd339f1b817a8b836dab9012bd4c9bed9c45225a7f4",
+      "top_level_passed": 0,
+      "top_level_failed": 0,
+      "top_level_skipped": [],
+      "package_seconds": []
+    }
+  },
+  "metrics": {
+    "route": "GET /api/admin/metrics",
+    "administrator_current_role_required": true,
+    "custom_path_grant_still403": true,
+    "role_revocation_still403": true,
+    "real_sql_pool_wait_returns503_approximately_milliseconds": 502,
+    "runtime_and_pool_numbers_actual": true,
+    "counter_label_cardinality": "fixed6 status classes,13 duration buckets; no paths/methods/identities",
+    "panic500_and_abort_rethrow": true,
+    "concurrent_tls_inflight_test_requests": 16
+  },
+  "monitor": {
+    "actual_ca_tls_and_admin_session": true,
+    "dependency_unavailable_recovery_seconds": 7.44,
+    "pool_pressure_recovery_seconds": 4.93,
+    "actual_redirect_followed": false,
+    "untrusted_tls_refused": true,
+    "real_heap_threshold_firing": true,
+    "private_credential_file_guards": [
+      "regular owned file",
+      "group/other permission refusal",
+      "nofollow",
+      "nonblocking FIFO refusal",
+      "size/header-injection/ASCII bounds"
+    ],
+    "external_notifications": false,
+    "service_install_restart_or_mutation": false
+  },
+  "release": {
+    "index": {
+      "version": "g10-runtime-observability",
+      "commit": "37806d5a9925b378a0140554b04e9fc604b2898a",
+      "source_dirty": true,
+      "build_utc": "2026-12-03T06:54:35Z",
+      "toolchain": "go version go1.26.11 darwin/arm64",
+      "source_snapshot_sha256": "266a2f7542df87360df9c3130256927d0c1814732d2ea1da563ca33ed73481a8",
+      "archives": [
+        {
+          "file": "cloudnest_g10-runtime-observability_darwin_arm64.tar.gz",
+          "bytes": 14292010,
+          "sha256": "7c143f98c8b71c72ee79ceda2644a16cb714711b8d1b2fd2d4fedbb74f4265c2",
+          "target": "darwin/arm64",
+          "archive_verified": true,
+          "native_cli_smoke": true
+        }
+      ]
+    },
+    "monitor_source_sha256": "9ee1fc33a216b4c77b0c26773f5bef5ff4c3dd8ac640851f8a3c4da7a8b4c82d",
+    "packaged_monitor_matches_source_and_SOURCE": true,
+    "packaged_monitor_native_help_executed": true,
+    "server_and_agent_native_versions_executed": true,
+    "inputs_count": 686,
+    "scope": "Actual local dirty native artifact built before this machine ledger/final documentation additions; not a GitHub head artifact. SOURCE includes tests/docs/monitor as release inputs, not all compiler dependencies."
+  },
+  "ci": "Pending new exact commit; prior37806d5 all12 PR jobs and both push workflows succeeded in SQL-TELEMETRY-CI-20261203.json",
+  "limits": [
+    "HTTP response bytes/statuses are not proof of complete client transfers",
+    "Pool available means statistics available, not readiness",
+    "Go heap/mappings exclude RSS/Ollama/databases/cgo coverage",
+    "Collectors do not query dependencies; normal auth still requires them and can503",
+    "CLI timeout is I/O timeout, not absolute DNS/OS wall-clock SLA",
+    "CLI local JSON only; external delivery/rotation/multi-instance aggregation not configured",
+    "No GUI acceptance while desktop unavailable; no models/production/history changes",
+    "Deferred reviews unread, no merges, G10/G11 still active"
+  ]
+}

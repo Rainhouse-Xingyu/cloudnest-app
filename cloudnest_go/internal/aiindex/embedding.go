@@ -42,7 +42,15 @@ func NewOllama(base, model string) (*Ollama, error) {
 
 func (o *Ollama) Model() string { return o.model }
 
-func (o *Ollama) request(ctx context.Context, method, path string, body any, output any) error {
+func (o *Ollama) request(ctx context.Context, method, path string, body any, output any) (result error) {
+	// Cancellation may coincide with a clean EOF (including an empty HTTP 200)
+	// rather than a transport read error. Preserve it at the response handoff;
+	// callers must not publish success or classify cancellation as bad model data.
+	defer func() {
+		if err := ctx.Err(); err != nil {
+			result = err
+		}
+	}()
 	var encoded []byte
 	var err error
 	if body != nil {

@@ -3,6 +3,7 @@ package contract
 import (
 	"context"
 
+	"cloudenest_go/internal/filepage"
 	"cloudenest_go/model"
 )
 
@@ -76,10 +77,12 @@ type UploadCommit struct {
 // FileRepository 定义 File 模块核心查询访问接口。
 type FileRepository interface {
 	SearchFiles(ctx context.Context, uid int64, q FileSearchQuery) ([]model.File, int64, error)
+	SearchFilePage(context.Context, int64, filepage.SearchQuery, filepage.Checkpoint) (filepage.Result, error)
 	ResolveValidShare(ctx context.Context, code string) (model.Share, model.File, error)
 	AdmitShareDownload(ctx context.Context, share model.Share, file model.File) error
 	CollectBatchDownloadEntries(ctx context.Context, uid int64, fileIDs []int64) ([]BatchDownloadEntry, error)
 	ListFiles(ctx context.Context, uid int64, parentID int64) ([]model.File, error)
+	ListFilePage(context.Context, int64, filepage.Query, filepage.Checkpoint) (filepage.Result, error)
 	ListRecycleBin(ctx context.Context, uid int64) ([]model.File, error)
 	CanAccessFile(ctx context.Context, userID int64, fileID int64, requireWrite bool) (bool, error)
 	GetActiveFileByID(ctx context.Context, fileID int64) (model.File, error)

@@ -12,6 +12,7 @@ import (
 	"testing"
 
 	"cloudenest_go/internal/app"
+	"cloudenest_go/internal/config"
 	"cloudenest_go/model"
 )
 
@@ -27,21 +28,24 @@ func TestAITextLiveHEIFUsesPixelsAndRealSemanticSearch(t *testing.T) {
 	f.cfg.ImageHEIFHelper = helper
 	f.cfg.AIOllamaBaseURL = "http://127.0.0.1:11434"
 	f.cfg.AIEmbeddingModel = "qwen3-embedding:0.6b"
-	f.cfg.AIOCRModel = "qwen3-vl:4b"
+	f.cfg.AIOCRModel = strings.TrimSpace(os.Getenv("CLOUDNEST_TEST_IMAGE_VISION_MODEL"))
+	if f.cfg.AIOCRModel == "" {
+		f.cfg.AIOCRModel = config.DefaultVisionModel
+	}
 	f.router = fixtureRouter(app.NewContainer(f.cfg, f.db, f.rdb).NewRouter())
 	b, err := os.ReadFile("../internal/imageprep/testdata/invoice-synthetic.heic")
 	if err != nil {
 		t.Fatal(err)
 	}
 	file := f.upload(t, f.alice, "snapshot.heic", b)
-	if worked, err := textWorker(t, f, f.cfg.AIOllamaBaseURL).Step(context.Background()); !worked || err != nil {
+	if worked, err := textWorkerWithVision(t, f, f.cfg.AIOllamaBaseURL, f.cfg.AIOCRModel).Step(context.Background()); !worked || err != nil {
 		t.Fatal(worked, err)
 	}
 	var doc model.AIIndexDocument
 	if err := f.db.First(&doc, "file_id=?", file.ID).Error; err != nil {
 		t.Fatal(err)
 	}
-	if doc.ExtractionKind != "image" || !doc.HasOCR || doc.VisionModel != "qwen3-vl:4b" || len(doc.VisionDigest) != 64 || doc.CapturedAtLocal != nil {
+	if doc.ExtractionKind != "image" || !doc.HasOCR || doc.VisionModel != f.cfg.AIOCRModel || len(doc.VisionDigest) != 64 || doc.CapturedAtLocal != nil {
 		t.Fatal("invalid provenance", doc)
 	}
 	var chunks []model.AIIndexChunk

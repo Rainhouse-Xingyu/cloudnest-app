@@ -1,0 +1,125 @@
+{
+  "verified_utc": "2026-12-02",
+  "commit": "77f9d4fa39aa09e4b6ad6785bb56219a650ce049",
+  "checkout_merge_commit": "648f9bd37a915601f4ea24e1f84191e2fc53d3b7",
+  "all_green": true,
+  "raw_logs_verified": 12,
+  "backend_run": 46995218148,
+  "native_run": 46995218153,
+  "jobs": [
+    {
+      "id": 143872663163,
+      "name": "agent-keychain",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143872663491,
+      "name": "build-test",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143872663588,
+      "name": "pdf-native",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143872663589,
+      "name": "agent-native",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143872663591,
+      "name": "workspace-upgrade",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143872663629,
+      "name": "heif-native",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143872663690,
+      "name": "Server and Agent release (ubuntu-latest)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143872663707,
+      "name": "vulnerabilities",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143872663729,
+      "name": "model-schema-baseline",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143872663742,
+      "name": "Server and Agent release (macos-latest)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143872663796,
+      "name": "macOS client (xcode-27)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143872664155,
+      "name": "macOS client (macos-26)",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "backend": {
+    "full_seconds": 561.23,
+    "network_seconds": 98.67,
+    "ai_protocol_seconds": 120.694,
+    "ai_top_level_cases": 50,
+    "ai_skipped": 0,
+    "performance_compile_seconds": 0.007,
+    "evaluation_pagination_seconds": 0.006,
+    "model_load_compile_seconds": 0.006
+  },
+  "http_access": {
+    "scope": "Real TLS default-unit test ran as part of all Go units; share audit and API coverage in full backend and native integrations",
+    "privacy": "Unknown routes and arbitrary methods use bounded categories; registered paths are templates; current UTC and real response-body byte checks pass"
+  },
+  "native": {
+    "xcode27": {
+      "full_seconds": 242.589,
+      "non_utc_seconds": 14.24
+    },
+    "macos26": {
+      "full_seconds": 141.103,
+      "non_utc_seconds": 8.722
+    },
+    "both": "Universal Release, strict signing, isolated UI harness, actual archive round trip and seven rejection cases; artifacts uploaded"
+  },
+  "go_release": {
+    "linux": {
+      "unit_methods": 7,
+      "unit_seconds": 0.331,
+      "native_cli": "linux/amd64",
+      "cross_build": "linux/arm64",
+      "artifact_id": 15666062917
+    },
+    "macos": {
+      "unit_methods": 7,
+      "unit_seconds": 0.605,
+      "native_cli": "darwin/arm64",
+      "cross_build": "darwin/amd64",
+      "artifact_id": 15666023067
+    }
+  },
+  "limits": "Access-log commit only; later batched tree source needs its own CI. Real model inference remains local; no production or notarization claim."
+}

@@ -1,0 +1,102 @@
+{
+  "verified_utc": "2026-12-02",
+  "commit": "ad85b7feb0d8ccffee6e872b6282e6f0d32fda83",
+  "all_green": true,
+  "raw_logs_verified": 10,
+  "backend_run": 46869092816,
+  "native_run": 46869092738,
+  "jobs": [
+    {
+      "id": 143418188349,
+      "name": "model-schema-baseline",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143418188708,
+      "name": "agent-native",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143418188713,
+      "name": "agent-keychain",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143418188861,
+      "name": "workspace-upgrade",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143418188882,
+      "name": "build-test",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143418188951,
+      "name": "pdf-native",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143418189002,
+      "name": "heif-native",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143418189106,
+      "name": "vulnerabilities",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143418186322,
+      "name": "macOS client (xcode-27)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143418186665,
+      "name": "macOS client (macos-26)",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "backend": {
+    "full_seconds": 387.605,
+    "network_seconds": 97.594,
+    "ai_seconds": 90.323,
+    "ai_top_level_cases": 50,
+    "ai_skipped": 0,
+    "final_performance_compile_seconds": 0.005,
+    "final_evaluation_pagination_seconds": 0.006
+  },
+  "new_operational_cases": {
+    "sql_pool_saturation_seconds": 3.17,
+    "redis_blackhole_seconds": 0.97
+  },
+  "pdf": {
+    "actual_render_repeat": 50,
+    "repeat_package_seconds": 7.259,
+    "full_package_seconds": 1.477,
+    "new_privacy_case": "passed",
+    "root_cause_reproduced": false
+  },
+  "native": {
+    "xcode27": {
+      "full_seconds": 232.692,
+      "non_utc_seconds": 17.15
+    },
+    "macos26": {
+      "full_seconds": 190.435,
+      "non_utc_seconds": 13.549
+    },
+    "both": "Release, strict signing, harness and packaging completed"
+  },
+  "limits": "Instrumentation-only commit. Green CI and 50 successful native render repetitions do not prove the cause of the earlier Linux PDF failure. Does not include subsequent Linux native prlimit launch."
+}

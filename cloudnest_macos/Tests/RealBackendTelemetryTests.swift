@@ -24,6 +24,18 @@ private enum TelemetryTestError: Error { case timeout, failed(String) }
     throw TelemetryTestError.timeout
 }
 
+@MainActor private func waitForDurableDownload(_ manager: TransferManager, _ id: UUID, minimum: Int64) async throws {
+    let deadline = ContinuousClock.now.advanced(by: .seconds(90))
+    while ContinuousClock.now < deadline {
+        if let job = manager.records[id] {
+            if job.phase == .failed { throw TelemetryTestError.failed(job.error ?? "unknown download failure") }
+            if job.confirmedBytes >= minimum { return }
+        }
+        try await Task.sleep(for: .milliseconds(5))
+    }
+    throw TelemetryTestError.timeout
+}
+
 extension RealBackendTests {
 @Test(.enabled(if: ProcessInfo.processInfo.environment["CLOUDNEST_SWIFT_ORIGIN"] != nil &&
                ProcessInfo.processInfo.environment["CLOUDNEST_SWIFT_RESTRICTED"] == "0"))
@@ -93,6 +105,10 @@ extension RealBackendTests {
     let target = root.appending(path: "downloaded.bin")
     let download = try await manager.enqueueDownload(file, destination: target)
     _ = try await waitForBody(manager, download, minimum: 4 * 1024 * 1024 + 1)
+    // A callback may cross 4 MiB before append/fsync/journal completes. The
+    // fixture holds at 4 MiB + 32 KiB, so wait for actual durable progress
+    // without permitting a second checkpoint or completing the whole stream.
+    try await waitForDurableDownload(manager, download, minimum: blockBytes)
     #expect(manager.records[download]?.confirmedBytes == blockBytes)
     await manager.pause(download)
     #expect(manager.activity(download) == nil)

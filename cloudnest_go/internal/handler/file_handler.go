@@ -18,6 +18,7 @@ import (
 
 	"cloudenest_go/internal/blob"
 	"cloudenest_go/internal/config"
+	"cloudenest_go/internal/filepage"
 	"cloudenest_go/internal/middleware"
 	"cloudenest_go/internal/service"
 	"cloudenest_go/internal/service/contract"
@@ -109,6 +110,9 @@ const (
 )
 
 func (h *FileHandler) List(c *gin.Context) {
+	if h.tryFilePage(c, false) {
+		return
+	}
 	uid := c.GetInt64(middleware.ContextUserIDKey)
 	parentID, err := parseInt64WithDefault(c.Query("parent_id"), 0)
 	if err != nil || parentID < 0 {
@@ -118,6 +122,10 @@ func (h *FileHandler) List(c *gin.Context) {
 
 	rows, err := h.Svc.ListFiles(c.Request.Context(), uid, parentID)
 	if err != nil {
+		if errors.Is(err, filepage.ErrRequiresPagination) || c.Request.Context().Err() != nil {
+			writeFilePageError(c, err)
+			return
+		}
 		if errors.Is(err, service.ErrFilePermissionDenied) {
 			c.JSON(http.StatusForbidden, gin.H{"error": "permission denied"})
 			return
@@ -731,6 +739,10 @@ func (h *FileHandler) Thumbnail(c *gin.Context) {
 
 // SearchFiles 按名称/类型/时间进行检索和筛选，支持分页。
 func (h *FileHandler) SearchFiles(c *gin.Context) {
+	c.Header("Cache-Control", "no-store")
+	if h.trySearchPage(c) {
+		return
+	}
 	uid := c.GetInt64(middleware.ContextUserIDKey)
 
 	var q FileSearchQuery
@@ -774,7 +786,7 @@ func (h *FileHandler) SearchFiles(c *gin.Context) {
 			c.JSON(http.StatusBadRequest, gin.H{"error": "invalid end_time"})
 			return
 		}
-		c.JSON(http.StatusInternalServerError, gin.H{"error": "db error"})
+		writeSearchPageError(c, err)
 		return
 	}
 
@@ -1187,10 +1199,17 @@ func (h *FileHandler) Copy(c *gin.Context) {
 
 // RecycleBin 列出当前用户回收站中的文件和文件夹。
 func (h *FileHandler) RecycleBin(c *gin.Context) {
+	if h.tryFilePage(c, true) {
+		return
+	}
 	uid := c.GetInt64(middleware.ContextUserIDKey)
 
 	rows, err := h.Svc.ListRecycleBin(c.Request.Context(), uid)
 	if err != nil {
+		if errors.Is(err, filepage.ErrRequiresPagination) || c.Request.Context().Err() != nil {
+			writeFilePageError(c, err)
+			return
+		}
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "db error"})
 		return
 	}
@@ -1508,8 +1527,17 @@ func parseFlexibleTime(raw string) (time.Time, error) {
 }
 
 func writeFileMutationError(c *gin.Context, err error, fallback string) {
+	var quantity *contract.MetadataQuotaError
+	if errors.As(err, &quantity) {
+		c.Header("X-CloudNest-Quota-Resource", string(quantity.Resource))
+		c.JSON(http.StatusInsufficientStorage, gin.H{"error": "metadata quantity quota exceeded", "code": "metadata_quota_exceeded", "resource": quantity.Resource})
+		return
+	}
 	status, message := http.StatusInternalServerError, fallback
 	switch {
+	case errors.Is(err, contract.ErrVerificationBusy):
+		c.Header("Retry-After", "1")
+		status, message = http.StatusServiceUnavailable, "content verification busy; retry later"
 	case errors.Is(err, contract.ErrRatePolicy):
 		status, message = http.StatusServiceUnavailable, "transfer rate policy unavailable"
 	case errors.Is(err, contract.ErrTransferSpace):
@@ -1544,7 +1572,7 @@ func writeFileMutationError(c *gin.Context, err error, fallback string) {
 }
 
 func isUploadContractError(err error) bool {
-	return errors.Is(err, contract.ErrForbidden) || errors.Is(err, contract.ErrConflict) || errors.Is(err, contract.ErrInvalidInput) || errors.Is(err, contract.ErrQuotaExceeded) || errors.Is(err, contract.ErrQuotaAccounting) || errors.Is(err, contract.ErrUploadContract) || errors.Is(err, contract.ErrUploadReceipt) || errors.Is(err, contract.ErrUploadReceiptMissing)
+	return errors.Is(err, contract.ErrForbidden) || errors.Is(err, contract.ErrConflict) || errors.Is(err, contract.ErrInvalidInput) || errors.Is(err, contract.ErrQuotaExceeded) || errors.Is(err, contract.ErrMetadataQuotaExceeded) || errors.Is(err, contract.ErrQuotaAccounting) || errors.Is(err, contract.ErrUploadContract) || errors.Is(err, contract.ErrUploadReceipt) || errors.Is(err, contract.ErrUploadReceiptMissing)
 }
 func (h *FileHandler) CancelUpload(c *gin.Context) {
 	c.Request.Body = http.MaxBytesReader(c.Writer, c.Request.Body, 16<<10)

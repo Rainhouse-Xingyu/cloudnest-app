@@ -47,12 +47,7 @@ func Helper(args []string) (bool, int) {
 		return true, 126
 	}
 	env := []string{"LC_ALL=C", "HOME=/nonexistent", "TMPDIR=/nonexistent"}
-	// Construct argv before reducing the address-space limit, then immediately
-	// exec the native parser. Never apply limits to the serving process.
-	if setLimits() != nil {
-		return true, 126
-	}
-	if unix.Exec(args[1], argv, env) != nil {
+	if execTool(args[1], argv, env) != nil {
 		return true, 126
 	}
 	return true, 126
@@ -78,23 +73,6 @@ func toolArgs(mode, page string) ([]string, error) {
 		return []string{"pdftoppm", "-f", page, "-l", page, "-singlefile", "-scale-to", "1600", "-png", "/dev/fd/3"}, nil
 	}
 	return nil, ErrInvalid
-}
-
-func setLimits() error {
-	for _, x := range []struct {
-		resource int
-		value    uint64
-	}{{unix.RLIMIT_CPU, 15}, {unix.RLIMIT_NOFILE, 64}, {unix.RLIMIT_CORE, 0}, {unix.RLIMIT_FSIZE, 0}} {
-		var old unix.Rlimit
-		if err := unix.Getrlimit(x.resource, &old); err != nil {
-			return err
-		}
-		v := min(x.value, old.Max)
-		if err := unix.Setrlimit(x.resource, &unix.Rlimit{Cur: v, Max: v}); err != nil {
-			return err
-		}
-	}
-	return platformMemoryLimit()
 }
 
 type boundedOutput struct {
@@ -128,17 +106,19 @@ func run(ctx context.Context, dir string, in *os.File, mode string, page, maxOut
 	if err != nil || !st.Mode().IsRegular() || st.Mode().Perm()&0111 == 0 {
 		return nil, ErrUnavailable
 	}
-	self, err := os.Executable()
-	if err != nil {
-		return nil, ErrUnavailable
-	}
 	if _, err = in.Seek(0, io.SeekStart); err != nil {
+		return nil, ErrInvalid
+	}
+	if source, err := in.Stat(); err != nil || !source.Mode().IsRegular() {
 		return nil, ErrInvalid
 	}
 	op, cancel := context.WithTimeout(ctx, 20*time.Second)
 	defer cancel()
-	cmd := exec.CommandContext(op, self, helperFlag, path, mode, strconv.Itoa(page))
-	cmd.Env = []string{"LC_ALL=C"}
+	cmd, err := toolCommand(op, path, argv, mode, page)
+	if err != nil {
+		return nil, ErrUnavailable
+	}
+	cmd.Env = []string{"LC_ALL=C", "HOME=/nonexistent", "TMPDIR=/nonexistent"}
 	cmd.Dir = "/"
 	cmd.ExtraFiles = []*os.File{in}
 	cmd.SysProcAttr = &syscall.SysProcAttr{Setpgid: true}
@@ -172,10 +152,17 @@ func run(ctx context.Context, dir string, in *os.File, mode string, page, maxOut
 	}
 	if err != nil {
 		var exit *exec.ExitError
+		failure := &toolFailure{cause: ErrInvalid, Stage: mode + "_process", ExitCode: -1, StdoutBytes: out.buffer.Len(), StderrBytes: diagnostic.buffer.Len(), RuntimeMemoryMarker: allocationMarker(diagnostic.buffer.Bytes())}
 		if errors.As(err, &exit) && exit.ExitCode() == 126 {
-			return nil, ErrUnavailable
+			failure.cause = ErrUnavailable
 		}
-		return nil, ErrInvalid
+		if exit != nil {
+			failure.ExitCode = exit.ExitCode()
+			if status, ok := exit.Sys().(syscall.WaitStatus); ok && status.Signaled() {
+				failure.Signal = int(status.Signal())
+			}
+		}
+		return nil, failure
 	}
 	return out.buffer.Bytes(), nil
 }

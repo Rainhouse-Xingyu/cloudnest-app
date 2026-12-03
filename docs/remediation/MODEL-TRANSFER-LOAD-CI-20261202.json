@@ -1,0 +1,98 @@
+{
+  "verified_utc": "2026-12-02T15:19:00Z",
+  "commit": "dec1e8000f663fc2340d19ff7041dbb04d26cabd",
+  "all_green": true,
+  "backend_run": 46876904998,
+  "native_run": 46876904824,
+  "raw_logs_verified": 10,
+  "jobs": [
+    {
+      "id": 143445361422,
+      "name": "pdf-native",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143445361693,
+      "name": "model-schema-baseline",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143445361744,
+      "name": "build-test",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143445361797,
+      "name": "agent-native",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143445361831,
+      "name": "agent-keychain",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143445361837,
+      "name": "heif-native",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143445361966,
+      "name": "vulnerabilities",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143445362870,
+      "name": "workspace-upgrade",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143445359287,
+      "name": "macOS client (xcode-27)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143445359855,
+      "name": "macOS client (macos-26)",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "backend": {
+    "full_seconds": 432.23,
+    "network_seconds": 98.021,
+    "ai_seconds": 102.71,
+    "ai_top_level_cases": 50,
+    "ai_skipped": 0,
+    "performance_compile_seconds": 0.006,
+    "evaluation_pagination_seconds": 0.006,
+    "model_load_compile_seconds": 0.006
+  },
+  "native_pdf": {
+    "render_repeat": 50,
+    "repeat_package_seconds": 6.036,
+    "full_package_seconds": 1.392,
+    "kernel_as_and_fd_test_seconds": 0.01
+  },
+  "native": {
+    "xcode27": {
+      "full_seconds": 237.704,
+      "non_utc_seconds": 19.709
+    },
+    "macos26": {
+      "full_seconds": 191.481,
+      "non_utc_seconds": 13.709
+    },
+    "both": "Universal Release, strict signing, UI harness and packaging completed"
+  },
+  "limits": "Actual Ollama mixed-load inference was local, not executed in CI; does not establish the exact historical pre-diagnostic PDF failure cause."
+}

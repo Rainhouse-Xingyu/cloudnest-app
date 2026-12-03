@@ -4,7 +4,7 @@
 
 自动配对支持 JPG、JPEG、HEIC、HEIF 和 MOV，按同目录和同名主干识别。个人根目录按所有者隔离。该规则依据扩展名与名称，实际媒体内容识别和 macOS 播放在原生客户端阶段验收。
 
-显式运行 `cloudnest migrate` 安装 `uq_live_photo_image_v1` 与 `uq_live_photo_video_v1`，普通启动只校验。升级前应备份并停止旧实例。若历史数据把同一文件用于多条绑定或同时用于两种角色，迁移会拒绝并保留历史记录。人工核对冲突可使用以下只读查询。
+按[基础模型版本迁移](MODEL-MIGRATIONS.md)审核并应用计划，安装 `uq_live_photo_image_v1` 与 `uq_live_photo_video_v1`，普通启动只校验。升级前应备份并停止旧实例。若历史数据把同一文件用于多条绑定或同时用于两种角色，迁移会拒绝并保留历史记录。人工核对冲突可使用以下只读查询。
 
 ```sql
 SELECT file_id, COUNT(*) AS references_count

@@ -1,0 +1,196 @@
+{
+  "verified_utc": "2026-12-03 05:34:22 UTC",
+  "commit": "43db2f931df8912e044da99e8fd829e9f4f3d6a7",
+  "checkout_merge_commit": "3d435ca03a14e5bf586d38258ae4818a96a6acde",
+  "all_green": false,
+  "raw_logs_read": 12,
+  "backend_run": 47013002307,
+  "native_run": 47013002208,
+  "push_runs": [
+    {
+      "id": 47012992786,
+      "conclusion": "success"
+    },
+    {
+      "id": 47012992811,
+      "conclusion": "failure"
+    }
+  ],
+  "jobs": [
+    {
+      "id": 143935359713,
+      "name": "agent-native",
+      "conclusion": "success",
+      "steps": [],
+      "raw_log_characters": 36269
+    },
+    {
+      "id": 143935360123,
+      "name": "Server and Agent release (macos-latest)",
+      "conclusion": "success",
+      "steps": [],
+      "raw_log_characters": 26786
+    },
+    {
+      "id": 143935360124,
+      "name": "agent-keychain",
+      "conclusion": "success",
+      "steps": [],
+      "raw_log_characters": 21161
+    },
+    {
+      "id": 143935360189,
+      "name": "heif-native",
+      "conclusion": "success",
+      "steps": [],
+      "raw_log_characters": 53388
+    },
+    {
+      "id": 143935360328,
+      "name": "build-test",
+      "conclusion": "success",
+      "steps": [],
+      "raw_log_characters": 1183106
+    },
+    {
+      "id": 143935360351,
+      "name": "Server and Agent release (ubuntu-latest)",
+      "conclusion": "success",
+      "steps": [],
+      "raw_log_characters": 24444
+    },
+    {
+      "id": 143935360363,
+      "name": "model-schema-baseline",
+      "conclusion": "success",
+      "steps": [],
+      "raw_log_characters": 95378
+    },
+    {
+      "id": 143935360369,
+      "name": "vulnerabilities",
+      "conclusion": "success",
+      "steps": [],
+      "raw_log_characters": 20316
+    },
+    {
+      "id": 143935360370,
+      "name": "pdf-native",
+      "conclusion": "success",
+      "steps": [],
+      "raw_log_characters": 55123
+    },
+    {
+      "id": 143935360398,
+      "name": "workspace-upgrade",
+      "conclusion": "success",
+      "steps": [],
+      "raw_log_characters": 40575
+    },
+    {
+      "id": 143935358476,
+      "name": "macOS client (macos-26)",
+      "conclusion": "failure",
+      "steps": [
+        {
+          "name": "Build and verify the release app",
+          "conclusion": "failure"
+        },
+        {
+          "name": "Build the isolated native UI harness",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Package the verified app for native UI testing",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Post Run actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16",
+          "conclusion": "skipped"
+        }
+      ],
+      "raw_log_characters": 563889
+    },
+    {
+      "id": 143935359124,
+      "name": "macOS client (xcode-27)",
+      "conclusion": "success",
+      "steps": [],
+      "raw_log_characters": 481630
+    }
+  ],
+  "failure": {
+    "job": 143935358476,
+    "push_job": 143935328448,
+    "path": "cloudnest_macos/App/FileBrowserView.swift",
+    "line": 103,
+    "error": "the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions",
+    "toolchain": "Xcode26.6 / MacOSX26.5.sdk",
+    "architectures": [
+      "arm64",
+      "x86_64"
+    ],
+    "core_tests": "passed on both native runners; actual realBackendFilePagination passed",
+    "release_harness_archive": "macos-26 release failed; harness/archive skipped; Xcode27 completed all"
+  },
+  "backend": {
+    "integration_seconds": 393.377,
+    "network_seconds": 97.633,
+    "ai_seconds": 78.79,
+    "final_checks_seconds": [
+      0.006,
+      0.006,
+      0.006
+    ]
+  },
+  "native": {
+    "macos26": {
+      "full_seconds": 201.119,
+      "non_utc_seconds": 17.521,
+      "release": "failed"
+    },
+    "xcode27": {
+      "integration_results": [
+        "2026-12-03T01:45:57.0854310Z ok  \tcloudenest_go/integration\t241.120s",
+        "2026-12-03T01:46:26.2238230Z ok  \tcloudenest_go/integration\t16.446s"
+      ],
+      "release": "passed",
+      "archive": "passed"
+    }
+  },
+  "limits": [
+    "All green is false; eleven passed and one failed",
+    "No GUI acceptance while desktop unavailable",
+    "Local Xcode27 build does not prove Xcode26 compatibility",
+    "Raw failure retained; next source must rerun both native toolchains",
+    "No production changes/deferred review reads/merges"
+  ],
+  "local_view_split": {
+    "source_base": "43db2f931df8912e044da99e8fd829e9f4f3d6a7",
+    "source_dirty": true,
+    "changed_production_file": "cloudnest_macos/App/FileBrowserView.swift",
+    "file_sha256": "8d9a0e6e3a52384d1039438d4735092b3df5e1b95aecec46ce45f15a5c959fb0",
+    "scope": "Extract original Table/footer/preview/errors into separate opaque view builder expressions; same state/bindings/actions/order",
+    "toolchain": "Local Xcode27.2 / Swift6.4.2; Xcode26 unavailable locally",
+    "source_pin_count": 619,
+    "source_pins_equal": true,
+    "swift_registered": 118,
+    "swift_executed": 89,
+    "swift_opt_in_skipped": 29,
+    "swift_seconds": 0.122,
+    "universal_release": "passed arm64/x86_64; strict ad-hoc signature verified",
+    "harness": "compiled and strictly verified; not launched",
+    "archive": "actual round trip and seven rejection cases passed",
+    "log_sha256": {
+      "swift": "82d7a6597516851c9dc983a69351380676cc17eb9fdd328ad2aa5616298660d9",
+      "release": "ad6d6fb99ce20fc3224c12c04850a19add3937bd505918bae37ea197e0c06f85",
+      "harness": "95c4bfa10c6c47a4d40de859be80d604be4cbf94da9404ef84b923fe61347e28",
+      "package": "f09a1be0b88c1342e8d214aa4667145109e7b74c29327f89721b04fbd4cab186"
+    },
+    "ci": "pending new exact commit; not proved by original Xcode27 success"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "verified_utc": "2026-12-02",
+  "source_base": "50774c5fffd90f05b979a3944cd115ccd034bfbe",
+  "hardware": {
+    "cpu": "Apple M2",
+    "physical_bytes": 8589934592,
+    "macos": "27.2.1",
+    "build": "26B131",
+    "note": "Read from current host, not copied from earlier M1 records"
+  },
+  "go_version": "go1.26.11",
+  "race": true,
+  "test_sha256": "68782c81e313cb51ae43e3e90ab295f20eb89d93a9bb944685666c1ff547f5a4",
+  "runner_sha256": "d7c6c8a3a991f5715612dc46a2558aa0525d2e815e5e5dc7fb39ba045f8ac216",
+  "receipt_sha256": "32ed9835c8c7aec6db962c13b8d2463805280e8885344ff0e9afd8b292d23c41",
+  "source_pin_count": 604,
+  "source_pins_equal": true,
+  "pin_before_sha256": "a674a2001c96bcf44619b2a3b1ebd8eda531b6e499e9444a819e5ca0fc217986",
+  "pin_after_sha256": "a674a2001c96bcf44619b2a3b1ebd8eda531b6e499e9444a819e5ca0fc217986",
+  "rounds": [
+    {
+      "round": "first",
+      "passed": true,
+      "case_seconds": 19.05,
+      "package_seconds": 21.789,
+      "receipt_sha256": "5ff8362685333324c0fce5f95bd3f04ad6d96a795f01ca4fa376b2ab4df53c4d",
+      "log_sha256": "af12b2a42da7564b8e9892b06f28eb64d95c9e9071eec77f634e9facacc352c6",
+      "scope": "Functional overlap, bytes/source/history/ACL and resume passed; no connection tracer yet."
+    },
+    {
+      "round": "final",
+      "passed": false,
+      "case_seconds": 18.99,
+      "package_seconds": 20.658,
+      "receipt_sha256": "38b83ab680c52185b5cdb2dfa8c79e0f70c606410a5c8f1d54d26be50f591335",
+      "log_sha256": "4235777f25aac5750f713e05d1e85502cde998b9ee2c740bd5ae0c3a80b7c9f3",
+      "failure": "Tracer attached to shared context also counted final Ollama metadata connection (2). No product code change; preserve failed test and receipt."
+    },
+    {
+      "round": "corrected",
+      "passed": true,
+      "case_seconds": 19.02,
+      "package_seconds": 21.822,
+      "receipt_sha256": "32ed9835c8c7aec6db962c13b8d2463805280e8885344ff0e9afd8b292d23c41",
+      "log_sha256": "3249a17f33ee16bb77cee08ad8d4ead1e69a4d3b6fadf015f9579d1739aa2254",
+      "scope": "Trace attached only to CloudNest requests, including resume. Strict single connection assertion passed; inference/data assertions retained."
+    }
+  ],
+  "checks": {
+    "tagged_vet": "passed",
+    "shell_syntax": "passed",
+    "build_inference_overlap": false,
+    "model_downloaded": false,
+    "model_deleted": false
+  },
+  "ci": "New CI compiles this opt-in tag only; actual model load acceptance is local, not claimed for CI.",
+  "limits": [
+    "Warm newly uploaded files; no cold disk or large-scale throughput claim",
+    "No background index worker in this case",
+    "Peak process RSS includes driver and server; excludes Ollama/MySQL/Redis",
+    "Per-stream rates; no global or cross-instance fairness claim"
+  ]
+}

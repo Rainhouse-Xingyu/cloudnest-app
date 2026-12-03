@@ -1,0 +1,32 @@
+{
+  "after_jwt_rotation_before_owner_revoke": {
+    "agent_credential": 200,
+    "anonymous_share": 200
+  },
+  "after_unsafe_restore_status": {
+    "agent_credential": 200,
+    "anonymous_share": 200,
+    "user_session": 200
+  },
+  "go_version": "go1.26.11",
+  "limits": [
+    "Synthetic private SQL snapshot, physical files and Redis deliberately retained",
+    "All servers bound to loopback; no public production recovery or live tunnel shutdown claimed",
+    "No real Keychain migration or FRPS credential/certificate rotation in this case",
+    "Owner credentials available in fixture; real recovery must retain isolation until owner verification and ACL/share review finish"
+  ],
+  "passed": true,
+  "preserved_security_snapshot_sha256": "a888048d04cc5f8f9277d273153dde08e99ae3160926ccfd84ba69edf63cd9a7",
+  "remediated": [
+    "fresh JWT signing secret rejects both old user sessions despite retained Redis",
+    "owner reauthentication revokes restored active and pending Agent identities",
+    "old anonymous share revoked before public exposure",
+    "new Agent enrollment and heartbeat accepted, old credential denied",
+    "historical uncertain hold retained",
+    "wrong historical encryption key fails closed; retained key decrypts unchanged ciphertext",
+    "file bytes, cross-user denial and fresh upload verified over real loopback TLS"
+  ],
+  "schema": 1,
+  "sql_bytes": 59105,
+  "sql_sha256": "22455eb2630d65bb4e9f89434d18705b2b435465c87f2d8254137403f504eab3"
+}

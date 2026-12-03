@@ -1,6 +1,6 @@
 # 活动文件名唯一约束迁移
 
-版本：`20261022_01_file_active_names`。命令：`cloudnest migrate-file-names`。这是 G02 的首个独立版本化迁移；基础 `migrate` 仍是显式 GORM AutoMigrate，其他模型的版本化升级尚待后续阶段。
+版本：`20261022_01_file_active_names`。命令：`cloudnest migrate-file-names`。这是 G02 的首个独立版本化迁移；基础模型现使用[版本 2 计划与执行](MODEL-MIGRATIONS.md)，不再调用生产 AutoMigrate。
 
 本轮只在 disposable MySQL 8.0/Redis 和临时文件上执行。真实数据库迁移、历史冲突修复及上线需单独审核与授权，本轮未执行。
 
@@ -24,7 +24,7 @@
 
 1. 停止所有业务写实例，备份数据库及用户文件，并在备份副本演练。大表 DDL 的耗时和锁定应专项测量，本迁移不承诺在线零阻塞。
 2. 用 `./cloudnest audit-file-names` 运行[只读预检](FILE-NAME-AUDIT.md)，审查完整结果。任何历史重名或标量异常都会使迁移拒绝继续，不自动改名、移动、删除或“修复”数据。
-3. 需要基础结构升级时显式运行 `./cloudnest migrate`，再审计一次。基础 AutoMigrate 仍需检查真实结构差异。
+3. 需要基础结构升级时先生成、审核并应用[基础模型版本计划](MODEL-MIGRATIONS.md)，再审计一次。
 4. 显式运行 `./cloudnest migrate-file-names`。新库也需要基础 migrate 后再执行本命令。
 5. 重新运行只读审计并启动新程序。启动只验证结构和版本，不自动迁移；缺少/篡改约束或 ledger 时在创建数据目录、连接 Redis和监听 HTTP 前退出。
 

@@ -125,8 +125,15 @@ func TestMacOSClientSession(t *testing.T) {
 				copyNativeReceipt(w, receipt)
 				return
 			}
-			if strings.HasSuffix(r.URL.Path, "/download") && strings.HasPrefix(r.Header.Get("Range"), "bytes=4194304-") {
-				f.router.ServeHTTP(&nativeTelemetryWriter{ResponseWriter: w, gate: gateFor(marker + ":download"), context: r.Context()}, r)
+			if strings.HasSuffix(r.URL.Path, "/download") {
+				// Bound the initial stream just beyond its first disk checkpoint.
+				// Network delivery alone cannot prove that checkpoint is durable.
+				prefix, key := 32<<10, marker+":download"
+				if r.Header.Get("Range") == "" || strings.HasPrefix(r.Header.Get("Range"), "bytes=0-") {
+					prefix += 4 << 20
+					key = marker + ":download-first"
+				}
+				f.router.ServeHTTP(&nativeTelemetryWriter{ResponseWriter: w, gate: gateFor(key), context: r.Context(), prefix: prefix}, r)
 				return
 			}
 		}
@@ -276,12 +283,13 @@ type nativeTelemetryWriter struct {
 	gate    *nativeTelemetryGate
 	context context.Context
 	sent    int
+	prefix  int
 }
 
 func (w *nativeTelemetryWriter) Unwrap() http.ResponseWriter { return w.ResponseWriter }
 func (w *nativeTelemetryWriter) Flush()                      { http.NewResponseController(w.ResponseWriter).Flush() }
 func (w *nativeTelemetryWriter) Write(p []byte) (int, error) {
-	const prefix = 32 << 10
+	prefix := w.prefix
 	n := 0
 	if w.sent < prefix {
 		count := min(len(p), prefix-w.sent)

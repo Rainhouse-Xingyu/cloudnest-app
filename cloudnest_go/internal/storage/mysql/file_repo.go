@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"cloudenest_go/internal/blob"
+	"cloudenest_go/internal/filepage"
 	"cloudenest_go/internal/indexqueue"
 	"cloudenest_go/internal/quota"
 	"cloudenest_go/internal/service/contract"
@@ -45,6 +46,9 @@ func (r *FileRepo) SearchFiles(ctx context.Context, uid int64, q contract.FileSe
 	}
 	if q.MediaKind != "" && q.MediaKind != "image" && q.MediaKind != "live_photo_motion" || q.ParentID < 0 || q.Page > int(^uint(0)>>1)/q.Limit {
 		return nil, 0, contract.ErrInvalidInput
+	}
+	if (q.Page-1)*q.Limit >= filepage.LegacyLimit {
+		return nil, 0, filepage.ErrRequiresPagination
 	}
 
 	dbq := r.db.WithContext(ctx).
@@ -87,8 +91,12 @@ func (r *FileRepo) SearchFiles(ctx context.Context, uid int64, q contract.FileSe
 	}
 
 	var total int64
-	if err := r.db.WithContext(ctx).Table("(?) as t", dbq).Count(&total).Error; err != nil {
+	countQuery := dbq.Session(&gorm.Session{}).Select("f.id").Limit(filepage.LegacyLimit + 1)
+	if err := r.db.WithContext(ctx).Table("(?) as t", countQuery).Count(&total).Error; err != nil {
 		return nil, 0, err
+	}
+	if total > filepage.LegacyLimit {
+		return nil, 0, filepage.ErrRequiresPagination
 	}
 
 	offset := (q.Page - 1) * q.Limit
@@ -107,7 +115,10 @@ func (r *FileRepo) ListFiles(ctx context.Context, uid int64, parentID int64) ([]
 	if parentID == 0 {
 		q = q.Where("NOT EXISTS (SELECT 1 FROM workspace w WHERE w.root_file_id=f.id)")
 	}
-	err := fileAccessScope(q, "f", uid, false).Order("f.is_folder DESC, f.filename ASC").Find(&rows).Error
+	err := fileAccessScope(q, "f", uid, false).Order("f.is_folder DESC, f.filename ASC").Limit(filepage.LegacyLimit + 1).Find(&rows).Error
+	if err == nil && len(rows) > filepage.LegacyLimit {
+		return nil, filepage.ErrRequiresPagination
+	}
 	return rows, err
 }
 
@@ -115,8 +126,11 @@ func (r *FileRepo) ListRecycleBin(ctx context.Context, uid int64) ([]model.File,
 	var rows []model.File
 	q := r.db.WithContext(ctx).Table("file f").Select("f.*").Where("f.is_deleted=1").
 		Where("f.user_id=? OR EXISTS (SELECT 1 FROM workspace w WHERE w.id=f.workspace_id AND w.root_file_id IS NOT NULL)", uid)
-	if err := fileAccessScope(q, "f", uid, true).Order("f.update_time DESC").Find(&rows).Error; err != nil {
+	if err := fileAccessScope(q, "f", uid, true).Order("f.update_time DESC").Limit(filepage.LegacyLimit + 1).Find(&rows).Error; err != nil {
 		return nil, err
+	}
+	if len(rows) > filepage.LegacyLimit {
+		return nil, filepage.ErrRequiresPagination
 	}
 	return rows, nil
 }
@@ -208,6 +222,9 @@ func (r *FileRepo) GetTransferRateSettings(ctx context.Context, uid int64) ([]mo
 func (r *FileRepo) CreateFolderRecord(ctx context.Context, uid int64, name string, parentID int64, clientIP string) (model.File, error) {
 	var folder model.File
 	err := fileMetadataTransaction(ctx, r.db, func(tx *gorm.DB) error {
+		if err := quota.Begin(tx, uid); err != nil {
+			return err
+		}
 		if err := lockFileNamespaces(tx, fileNamespaceKey(uid, parentID)); err != nil {
 			return err
 		}
@@ -227,6 +244,9 @@ func (r *FileRepo) CreateFolderRecord(ctx context.Context, uid int64, name strin
 			folder.WorkspaceID = &ws.ID
 		}
 		if err := tx.Create(&folder).Error; err != nil {
+			return err
+		}
+		if err := quota.CheckMetadata(tx, uid, contract.FileEntries); err != nil {
 			return err
 		}
 		return writeFileAudit(tx, uid, &folder.ID, "create_folder", fmt.Sprintf("parent_id=%d", parentID), clientIP)
@@ -416,7 +436,13 @@ func (r *FileRepo) CopyFiles(ctx context.Context, uid int64, fileIDs []int64, ta
 		if err != nil {
 			return err
 		}
-		traversal := copyTraversal{remaining: 10000, path: map[int64]bool{}}
+		traversal := copyTraversal{remaining: maxFileTreeNodes, path: map[int64]bool{}, children: make(map[int64][]model.File)}
+		// lockFileTree has already re-read the complete closure under namespace
+		// and row locks. Its parent groups retain ascending child ID order. Do
+		// not query every folder again while cloning that same protected tree.
+		for _, node := range nodes {
+			traversal.children[node.File.ParentID] = append(traversal.children[node.File.ParentID], node.File)
+		}
 		for _, id := range uniqueInt64ForFileRepo(fileIDs) {
 			if id <= 0 {
 				return contract.ErrInvalidInput
@@ -445,6 +471,16 @@ func (r *FileRepo) CopyFiles(ctx context.Context, uid int64, fileIDs []int64, ta
 				return err
 			}
 			newIDs = append(newIDs, copiedID)
+		}
+		resources := []contract.MetadataResource{contract.FileEntries}
+		for _, node := range nodes {
+			if node.File.IsFolder == 0 {
+				resources = append(resources, contract.FileVersions)
+				break
+			}
+		}
+		if err := quota.CheckMetadata(tx, uid, resources...); err != nil {
+			return err
 		}
 		if err := quota.Refresh(tx, uid, true); err != nil {
 			return err
@@ -633,7 +669,7 @@ func (r *FileRepo) CreateUploadTask(ctx context.Context, task model.UploadTask, 
 	}
 	uid := *task.UserID
 	return fileMetadataTransaction(ctx, r.db, func(tx *gorm.DB) error {
-		if err := quota.Begin(tx, owner); err != nil {
+		if err := quota.BeginUsers(tx, owner, uid); err != nil {
 			return err
 		}
 		if replay != nil {
@@ -680,6 +716,17 @@ func (r *FileRepo) CreateUploadTask(ctx context.Context, task model.UploadTask, 
 		}
 		if err := tx.Model(&attempt).Update("expires_at", gorm.Expr("DATE_ADD(UTC_TIMESTAMP(6),INTERVAL 24 HOUR)")).Error; err != nil {
 			return err
+		}
+		if err := lockUploadQuantityNamespaces(tx, owner, uid); err != nil {
+			return err
+		}
+		if err := quota.CheckMetadata(tx, owner, contract.RetainedUploadTasks, contract.ActiveUploadTasks); err != nil {
+			return err
+		}
+		if uid != owner {
+			if err := quota.CheckMetadata(tx, uid, contract.RetainedUploadTasks, contract.ActiveUploadTasks); err != nil {
+				return err
+			}
 		}
 		if err := quota.Refresh(tx, owner, true); err != nil {
 			return err
@@ -907,6 +954,13 @@ func (r *FileRepo) CompleteUploadPersist(ctx context.Context, uid int64, parentI
 			}
 		}
 		if err := tx.Create(&model.OperationLog{UserID: &uid, FileID: &createdFile.ID, Action: "upload_complete", Status: "success", Detail: fmt.Sprintf("upload_id=%s", uploadID), ClientIP: clientIP}).Error; err != nil {
+			return err
+		}
+		resources := []contract.MetadataResource{contract.FileVersions}
+		if currentTask.ContractVersion == 1 {
+			resources = append(resources, contract.FileEntries)
+		}
+		if err := quota.CheckMetadata(tx, quotaOwner, resources...); err != nil {
 			return err
 		}
 		// Read DB defaults before persisting the exact original response. The
@@ -1239,6 +1293,7 @@ func isDescendantFolderForFileRepo(ctx context.Context, db *gorm.DB, candidateID
 type copyTraversal struct {
 	remaining int
 	path      map[int64]bool
+	children  map[int64][]model.File
 }
 
 func copyNodeForFileRepo(tx *gorm.DB, newOwnerID int64, src model.File, targetParentID int64, dest model.Workspace, traversal *copyTraversal) (int64, error) {
@@ -1293,11 +1348,7 @@ func copyNodeForFileRepo(tx *gorm.DB, newOwnerID int64, src model.File, targetPa
 		}
 	}
 	if src.IsFolder == 1 {
-		var children []model.File
-		if err := tx.Where("parent_id = ? AND is_deleted = 0", src.ID).Order("id ASC").Find(&children).Error; err != nil {
-			return 0, err
-		}
-		for _, child := range children {
+		for _, child := range traversal.children[src.ID] {
 			if _, err := copyNodeForFileRepo(tx, newOwnerID, child, newNode.ID, dest, traversal); err != nil {
 				return 0, err
 			}
