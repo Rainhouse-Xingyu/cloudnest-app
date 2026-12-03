@@ -57,7 +57,7 @@
 | ENG-001 P1 | 原仓库无 Go 测试，Swift 测试仅模板 | 基线 go test 全部 no test files | G00 加真实测试/CI；后续随修复扩展 | 首批单元/真实 API 回归已通过；全业务覆盖待后续 |
 | ENG-002 P2 | 已跟踪 dist/main/*.o/xcuserdata | `git ls-files`；检查工作树文件仍在 | G00 取消跟踪并 ignore；历史 patch 需独立核对后归档 | 当前产物已取消跟踪 |
 | ENG-003 P2 | file handler 2165 行、service 1193 行；已有契约与仓储可复用 | 逐功能调用链审查和单元边界 | G02–G06 随业务拆模块，不全盘重写 | 待做 |
-| ENG-004 P1 | 无原有 CI/运行监控/备份恢复演练 | 检查 workflows/部署脚本，执行隔离发布演练 | G00 CI；G10 发布/指标/健康检查/备份恢复 | 已有多平台CI/漏洞检查、实际归档发布、[存活/就绪](OPERATIONAL-HEALTH.md)、SQL/文件与独立凭据恢复演练；Xcode26表达式修复的双平台Release已通过；同head push的遥测同步失败已有独立关口修复与完整原生验证，新CI单独核对。访问/SQL日志已有独立脱敏验证；聚合指标/告警、完整安装/公证与部署监控继续 |
+| ENG-004 P1 | 无原有 CI/运行监控/备份恢复演练 | 检查 workflows/部署脚本，执行隔离发布演练 | G00 CI；G10 发布/指标/健康检查/备份恢复 | 已有多平台CI/漏洞检查、实际归档发布、[存活/就绪](OPERATIONAL-HEALTH.md)、SQL/文件与独立凭据恢复演练；Xcode26表达式修复的双平台Release已通过；同head push的遥测同步失败已有独立关口修复与完整原生验证，新CI单独核对。访问/SQL日志已有独立脱敏验证；新增[管理员固定指标/只读监控告警](RUNTIME-METRICS.md)，实际故障与恢复专项通过，完整回归/发布及新CI独立核对。外部投递/日志轮转、多实例聚合和完整安装/公证继续 |
 | MAC-001 P1 | `cloudnest_macos/` 空目录 | 文件清单 | G07–G09 独立原生 SwiftUI/AppKit 应用与 Keychain；无 UIKit 依赖 | G07/G08 原生客户端已接入待审；G09、异常恢复和完整 GUI/资源验收继续 |
 | ENV-001 P2 | iOS target 26.2，Xcode 无相应平台；模拟器仅 18.6 可用 | xcodebuild 返回 70，destination 不可用 | 保留失败证据；macOS 用可用 SDK 独立验证 | 环境阻塞；非代码编译结论 |
 

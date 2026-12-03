@@ -39,7 +39,8 @@ def source_snapshot():
                 or name.startswith('cloudnest_go/internal/store/migrations/')
                 or (name.startswith('cloudnest_go/') and name.endswith('.go'))
                 or name in {'cloudnest_go/go.mod', 'cloudnest_go/go.sum', 'cloudnest_go/.env.example',
-                            'cloudnest_go/scripts/release.py', 'cloudnest_go/scripts/release.sh'}):
+                            'cloudnest_go/scripts/release.py', 'cloudnest_go/scripts/release.sh',
+                            'scripts/monitor-cloudnest.py'}):
             selected.add(name)
     snapshot = {}
     for name in sorted(selected):
@@ -142,6 +143,9 @@ def build(version, output, targets):
                     destination = package / relative
                     destination.parent.mkdir(parents=True, exist_ok=True)
                     shutil.copyfile(REPOSITORY / relative, destination)
+            monitor = package / 'tools/monitor-cloudnest.py'
+            monitor.parent.mkdir()
+            shutil.copyfile(REPOSITORY / 'scripts/monitor-cloudnest.py', monitor)
             template = (GO_ROOT / '.env.example').read_text()
             lines = template.splitlines(keepends=True)
             if sum(line.startswith('AI_GUIDE_DOC_PATH=') for line in lines) != 1:
@@ -153,7 +157,8 @@ def build(version, output, targets):
                 'Configure a private .env from .env.example; no live credentials are included.\n'
                 'Review docs/remediation/MODEL-MIGRATIONS.md before any schema write.\n'
                 'Agent: docs/remediation/FRP-AGENT.md; official frpc is separately verified and installed.\n'
-                'Health: docs/remediation/OPERATIONAL-HEALTH.md. No service is installed or started by extraction.\n')
+                'Health: docs/remediation/OPERATIONAL-HEALTH.md. No service is installed or started by extraction.\n'
+                'Monitor: python3 tools/monitor-cloudnest.py --help (Python3.9+; read-only TLS observations).\n')
             write_json(package / 'SOURCE.json', {'files': snapshot, 'sha256': source_digest})
             write_json(package / 'RELEASE.json', {'version': version, 'commit': commit, 'source_dirty': dirty,
                        'build_utc': timestamp, 'toolchain': toolchain, 'target': target,
@@ -167,8 +172,11 @@ def build(version, output, targets):
             verify_dir = stage / ('verify-' + goos + '-' + goarch)
             verify_dir.mkdir()
             extracted = verify_archive(incomplete, name, verify_dir)
+            if digest(extracted / 'tools/monitor-cloudnest.py') != snapshot['scripts/monitor-cloudnest.py']:
+                raise ValueError('packaged monitor differs from its source input')
             native = target == host_os + '/' + host_arch
             if native:
+                command(['python3', str(extracted / 'tools/monitor-cloudnest.py'), '--help'], cwd=extracted)
                 for binary in ['cloudnest', 'cloudnest-agent']:
                     actual = command([str(extracted / binary), 'version'], cwd=extracted)
                     expected = binary + ' version=' + version + ' commit=' + commit + ' build_time=' + timestamp

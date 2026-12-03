@@ -1,0 +1,149 @@
+{
+  "verified_utc": "2026-12-03 06:21:28 UTC",
+  "commit": "37806d5a9925b378a0140554b04e9fc604b2898a",
+  "tree": "69fc5ff33feb07286ec41a017d1ef521fbee0e5b",
+  "checkout_merge_commit": "e545d1e5f6891cac7aa5770f9bf6aaed267f93cc",
+  "all_green": true,
+  "pr_raw_logs_verified": 12,
+  "backend_run": 47047207050,
+  "native_run": 47047207101,
+  "push_runs": [
+    {
+      "id": 47047201128,
+      "name": "Backend verification",
+      "conclusion": "success"
+    },
+    {
+      "id": 47047201180,
+      "name": "macOS client verification",
+      "conclusion": "success"
+    }
+  ],
+  "jobs": [
+    {
+      "id": 144049838516,
+      "name": "agent-keychain",
+      "conclusion": "success",
+      "log_characters": 21007
+    },
+    {
+      "id": 144049838723,
+      "name": "Server and Agent release (ubuntu-latest)",
+      "conclusion": "success",
+      "log_characters": 24446
+    },
+    {
+      "id": 144049838775,
+      "name": "heif-native",
+      "conclusion": "success",
+      "log_characters": 53454
+    },
+    {
+      "id": 144049838778,
+      "name": "pdf-native",
+      "conclusion": "success",
+      "log_characters": 54867
+    },
+    {
+      "id": 144049838779,
+      "name": "agent-native",
+      "conclusion": "success",
+      "log_characters": 36466
+    },
+    {
+      "id": 144049838855,
+      "name": "Server and Agent release (macos-latest)",
+      "conclusion": "success",
+      "log_characters": 26714
+    },
+    {
+      "id": 144049838873,
+      "name": "vulnerabilities",
+      "conclusion": "success",
+      "log_characters": 20402
+    },
+    {
+      "id": 144049838892,
+      "name": "build-test",
+      "conclusion": "success",
+      "log_characters": 1152523
+    },
+    {
+      "id": 144049838913,
+      "name": "workspace-upgrade",
+      "conclusion": "success",
+      "log_characters": 40652
+    },
+    {
+      "id": 144049838940,
+      "name": "model-schema-baseline",
+      "conclusion": "success",
+      "log_characters": 95137
+    },
+    {
+      "id": 144049838594,
+      "name": "macOS client (macos-26)",
+      "conclusion": "success",
+      "log_characters": 483416
+    },
+    {
+      "id": 144049838890,
+      "name": "macOS client (xcode-27)",
+      "conclusion": "success",
+      "log_characters": 482324
+    }
+  ],
+  "backend": {
+    "full_seconds": 421.767,
+    "full": {
+      "passed": 377,
+      "skipped": 0,
+      "failed": 0
+    },
+    "network_seconds": 97.644,
+    "ai_seconds": 91.228,
+    "ai": {
+      "passed": 50,
+      "skipped": 0,
+      "failed": 0
+    },
+    "final_checks_seconds": [
+      0.006,
+      0.006,
+      0.006
+    ],
+    "real_mysql_log_privacy_seconds": 2.54
+  },
+  "native": {
+    "macos26": {
+      "full_seconds": 154.273,
+      "non_utc_seconds": 8.714,
+      "actual_telemetry_seconds": 9.936,
+      "release": true,
+      "harness": true,
+      "actual_archive_and_seven_refusals": true
+    },
+    "xcode27": {
+      "full_seconds": 243.733,
+      "non_utc_seconds": 13.915,
+      "actual_telemetry_seconds": 9.886,
+      "release": true,
+      "harness": true,
+      "actual_archive_and_seven_refusals": true
+    },
+    "push_macos26": {
+      "job": 144049822671,
+      "actual_telemetry_seconds": 9.814,
+      "release": true,
+      "actual_archive_and_seven_refusals": true
+    }
+  },
+  "limits": [
+    "G10/G11 unfinished; no Goal completion claim",
+    "No GUI acceptance while desktop unavailable",
+    "Real AI model load is a separate opt-in; CI50 is protocol/SQL/source coverage",
+    "Original43db compiler and d34 push-telemetry failures preserved in committed receipts",
+    "Receipt saved locally for next substantive batch, avoiding receipt-only CI loops",
+    "No production/model/history changes, no deferred reviews read, no merges"
+  ]
+}
