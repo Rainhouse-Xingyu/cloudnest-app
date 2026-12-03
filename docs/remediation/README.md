@@ -1,5 +1,7 @@
 # CloudNest 整改工作台
 
+2026-12-03：[历史时间执行与回滚](MYSQL-TIMESTAMPS.md)新增独立请求、事务原值核对、审计绑定回执及重取、逆向 CAS 和索引代次。真实 SIGKILL、审计失败与两种 SQL 快照恢复已在临时库验证；完整回归/新 CI 单独核对。上一运行指标提交 8d6a4aa 的 12 项 PR CI 原始日志和两项 push 工作流全部通过（[收据](RUNTIME-METRICS-CI-20261203.json)）。当前桌面不可解锁，分页 GUI 待测；总 Goal、G11 和延后 Review 约束保持不变。
+
 2026-12-02 树查询：[273节点真实TLS移动](BATCHED-TREE-READS.md)子项SELECT由546降为6，七项专项及完整普通integration标签回归381项顶层通过、三项模型/GiB/人工GUI opt-in跳过，包495.894s，608项指纹相同。上一访问日志提交77f9d4f的12项CI/原始日志全部通过（[收据](HTTP-ACCESS-LOGS-CI-20261202.json)）。新树源码CI独立核对，FILE-009普通列表分页/搜索规模及G10/G11继续。
 
 2026-12-02 身份收口：[旧FRP用户JWT执行路径](FRP-LEGACY-RETIREMENT.md)在未登记设备上真实复现三接口200/队列和状态改变，已停用并保留旧数据；专项与扩展回归通过，完整普通回归379项通过/三项opt-in跳过（512.457s）；4794da8全部12项CI与原始日志也通过（[收据](FRP-LEGACY-CI-20261202.json)）。892e3b5的12项CI原始日志全绿（[收据](BACKEND-RELEASE-CI-20261202.json)），其实际CI发布包后端也完成旧版TLS升级和SQL/文件恢复（[实测](BACKEND-CI-ARTIFACT-20261202.json)）。G10/G11与延后Review约束保持不变。

@@ -729,3 +729,22 @@ Actual pre-root workspace6e2c879/current dce05f2 upgrade and offline recovery pa
 
 
 运行指标本批最终本地验证：全Go单元race/vet/build/tagged-vet、392项完整integration（522.601s、三项opt-in跳过）、两项慢下载网络（102.854s）通过。626项Go/Swift/运行时选集和另5项Python/工作流输入前后相同；实际本机原生服务器/Agent发布包及包内监控摘要/帮助命令通过。日志/源码范围见[RUNTIME-METRICS机器账本](RUNTIME-METRICS-20261203.json)，新CI按实际提交核对。
+
+
+### 历史时间执行与离线恢复
+
+普通 integration 包含 `^TestMySQLTimeExecution` 的真实 CLI、事务审计、混合时区、NULL/微秒、并发及 SIGKILL 两种边界测试。子进程执行同一 store 事务；观察钩子只在真实 SQL 完成后阻塞，不替换数据库或业务函数。默认不运行模型/公网 FRPS/GUI。
+
+SQL 恢复专项必须独占全新空数据库，不能与其他夹具放在一次运行中。Docker（标记为测试的容器）使用：
+
+```sh
+./scripts/test-integration.sh -tags=integration,legacyupgrade,timeexecutionrestore -run '^TestMySQLTimeExecutionBackupRestore$' -timeout=3m
+```
+
+macOS 使用现有私有 MySQL/Redis 路径变量，再提供 `CLOUDNEST_TEST_MYSQL_CLIENT_PREFIX`（其中 bin/mysql、bin/mysqldump），运行：
+
+```sh
+python3 scripts/test-macos-backend.py --go-tags integration,legacyupgrade,timeexecutionrestore --filter '^TestMySQLTimeExecutionBackupRestore$'
+```
+
+专项先检查 `disposableConfig` 且数据库无表，再创建夹具；实际备份为私有目录 0600 文件，恢复前核对摘要。只恢复本次新建库的两份 SQL 快照，物理文件/Redis保留；不把它当成完整生产灾后凭据恢复。此专项已接入 Linux 模型结构 CI 的独立临时容器步骤。

@@ -115,7 +115,7 @@ FRP-004 后续进展：Agent 0.3.0 的 `forget_config` 已提供排他队列、�
 
 TIME-001 P2（新连接修复，历史迁移进行中）：2026-11-20 原生 UI 的临时 MySQL 实例为 `time_zone=SYSTEM`、`system_time_zone=MST`，`NOW()` 比 `UTC_TIMESTAMP()` 少 7 小时。`CURRENT_TIMESTAMP` 生成的文件 create_time/update_time 存为本地朴素值，`loc=UTC` 连接再按 UTC 解读，导致客户端再次减去 7 小时。本机原生文件面板显示 23:39，而列表对应时间显示 16:39；SQL 原值及实测见 G08-MACOS-FILES。NewMySQL 现保留 DSN loc 并为每条物理连接设置匹配的固定 session time_zone，冲突/DST 配置拒绝；-07:00 临时 MySQL 的连接池/列表默认时间/固定东八区及 Agent 跨时区租约已回归。历史值没有转换；来源明确的迁移工具与副本演练仍待完成，不能关闭本项，见 [时间协议](MYSQL-TIMESTAMPS.md)。
 
-TIME-001 后续：只读 `audit-mysql-time` 已在 68d4c8b 双平台与完整后端 CI 通过；本批增加 `plan-mysql-time`，以明确单元格、原时区及证据形成绑定库身份/原值/目标值/UTC 时刻和 SHA-256 的计划。混合来源、夏令时缺失/重复与偏移、微秒/NULL/零日期、TIMESTAMP 和主键类型等已有回归。没有执行历史 UPDATE；事务应用、回执、CAS 回滚及副本恢复演练仍待完成，不能据只读规划关闭本项。
+TIME-001 后续：只读 `audit-mysql-time` 已在 68d4c8b 双平台与完整后端 CI 通过；本批增加 `plan-mysql-time`，以明确单元格、原时区及证据形成绑定库身份/原值/目标值/UTC 时刻和 SHA-256 的计划。混合来源、夏令时缺失/重复与偏移、微秒/NULL/零日期、TIMESTAMP 和主键类型等已有回归。后续已补显式事务应用、审计绑定回执恢复、逐值 CAS 回滚及同事务索引代次；真实 SIGKILL 前后、审计失败、并发与原/已执行 SQL 快照恢复均已在隔离库演练。生产历史值未更改；最终完整回归和精确提交 CI 单独核对，来源证明/实际部署迁移仍由部署方审查。详见[执行与恢复边界](MYSQL-TIMESTAMPS.md)。
 
 MAC-002 P2（版本界面接入待审）：原生客户端此前仅在 Inspector 显示当前版本数字，未调用历史列表/历史下载/追加恢复。现有三项真实 API、授权快照基线、固定历史下载/降级拒绝和恢复确认已通过双平台 CI 及解锁后的 GUI，见 [版本界面](MACOS-VERSIONS.md)。真实速度与确认进度分离、暂停恢复也已通过 GUI/CI。后续 [本地版本上传](VERSION-UPLOADS.md) 已实现并通过 Core/Go、14 项真实 API race 和队列持久化回归；新上传 GUI/固定下载与双向分页已通过实际验收，837affd 双平台及完整后端 CI 全通过；后续 Finder 双文件拖入/回读、批量复制下载/回收恢复与深浅色已实测，较窄主窗口及其他 GUI/资源验收仍开放，不能据本批关闭 G08。
 

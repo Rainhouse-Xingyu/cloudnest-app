@@ -78,6 +78,8 @@ jobs:
         run: ./scripts/test-integration.sh -tags=integration,schemacatalog -run '^TestModelSchemaPlanEmptyDatabaseBindsTargetAndStaysEmpty$' -timeout=3m
       - name: Verify versioned model upgrades, rejected plans, SIGKILL and resume
         run: ./scripts/test-integration.sh -tags=integration,modelmigration -run '^TestVersionedModelMigration$' -timeout=3m
+      - name: Restore original and applied timestamp snapshots with database-bound receipts
+        run: ./scripts/test-integration.sh -tags=integration,legacyupgrade,timeexecutionrestore -run '^TestMySQLTimeExecutionBackupRestore$' -timeout=3m
       - name: Export current model schema from an empty disposable database
         env:
           CLOUDNEST_TEST_SCHEMA_CATALOG_EXPORT: ${{ runner.temp }}/cloudnest-model-schema.json

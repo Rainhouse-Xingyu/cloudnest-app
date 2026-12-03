@@ -58,7 +58,8 @@ func main() {
 		log.Fatalf("启动参数错误: %v", err)
 	}
 	modelPlanCommand := maintenance.kind == "plan-model-migrations" || maintenance.kind == "apply-model-migrations" || maintenance.kind == "migrate"
-	databaseOnly := modelPlanCommand || maintenance.kind == "plan-model-schema" || maintenance.kind == "audit-schema" || maintenance.kind == "plan-mysql-time" || maintenance.kind == "audit-mysql-time" || maintenance.kind == "reconcile-frp-reservation" || maintenance.kind == "audit-frp-configs" || maintenance.kind == "encrypt-frp-configs" || maintenance.kind == "audit-file-names" || maintenance.kind == "migrate-file-names" || maintenance.kind == "audit-storage-references" || maintenance.kind == "migrate-storage-references" || maintenance.kind == "gc-storage" || maintenance.kind == "prune-read-leases" || maintenance.kind == "audit-transfers" || maintenance.kind == "reconcile-transfers" || maintenance.kind == "set-transfer-limit"
+	timeExecutionCommand := maintenance.kind == "apply-mysql-time" || maintenance.kind == "rollback-mysql-time"
+	databaseOnly := timeExecutionCommand || modelPlanCommand || maintenance.kind == "plan-model-schema" || maintenance.kind == "audit-schema" || maintenance.kind == "plan-mysql-time" || maintenance.kind == "audit-mysql-time" || maintenance.kind == "reconcile-frp-reservation" || maintenance.kind == "audit-frp-configs" || maintenance.kind == "encrypt-frp-configs" || maintenance.kind == "audit-file-names" || maintenance.kind == "migrate-file-names" || maintenance.kind == "audit-storage-references" || maintenance.kind == "migrate-storage-references" || maintenance.kind == "gc-storage" || maintenance.kind == "prune-read-leases" || maintenance.kind == "audit-transfers" || maintenance.kind == "reconcile-transfers" || maintenance.kind == "set-transfer-limit"
 	if databaseOnly {
 		err = cfg.ValidateDatabase()
 	} else {
@@ -90,6 +91,22 @@ func main() {
 		}
 		resetPassword, err = readResetPassword(os.Stdin)
 		if err != nil {
+			log.Fatal(err)
+		}
+	}
+
+	var timeApplyRequest store.MySQLTimeApplyRequest
+	var timeReceipt store.MySQLTimeReceipt
+	if timeExecutionCommand {
+		info, statErr := os.Stdin.Stat()
+		if statErr != nil || info.Mode()&os.ModeCharDevice != 0 {
+			log.Fatal("timestamp execution requires a reviewed request/receipt on private stdin")
+		}
+		var target any = &timeApplyRequest
+		if maintenance.kind == "rollback-mysql-time" {
+			target = &timeReceipt
+		}
+		if err := readMySQLTimeExecution(os.Stdin, target); err != nil {
 			log.Fatal(err)
 		}
 	}
@@ -172,6 +189,21 @@ func main() {
 				encoder.SetIndent("", "  ")
 				err = encoder.Encode(report)
 			}
+		case "apply-mysql-time", "rollback-mysql-time":
+			ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
+			defer cancel()
+			var receipt store.MySQLTimeReceipt
+			if maintenance.kind == "apply-mysql-time" {
+				receipt, err = store.ApplyMySQLTime(ctx, db, cfg.MySQLDSN, timeApplyRequest)
+			} else {
+				receipt, err = store.RollbackMySQLTime(ctx, db, cfg.MySQLDSN, timeReceipt)
+			}
+			if err == nil {
+				encoder := json.NewEncoder(os.Stdout)
+				encoder.SetIndent("", "  ")
+				err = encoder.Encode(receipt)
+			}
+
 		case "plan-mysql-time":
 			ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
 			defer cancel()
@@ -482,6 +514,8 @@ func printUsage() {
 	fmt.Println("  cloudnest version")
 	fmt.Println("  cloudnest reset-password <用户ID> <精确用户名>   从标准输入读取新密码并撤销该用户全部会话")
 	fmt.Println("  cloudnest audit-mysql-time      只读 JSON 时间字段盘点；超过 1000 列标记截断并非零退出")
+	fmt.Println("  cloudnest apply-mysql-time      从私有 stdin 应用带备份/停写证据的逐值请求，输出事务回执")
+	fmt.Println("  cloudnest rollback-mysql-time   从私有 stdin 核对应用回执，以逐值 CAS 撤回本批转换")
 	fmt.Println("  cloudnest plan-mysql-time       从私有 stdin 读取来源清单，输出只读逐值时间计划；最多 200 项，不执行修复")
 	fmt.Println("  cloudnest audit-file-names      只读 JSON 名称冲突审计；发现问题时非零退出，不修改数据")
 	fmt.Println("  cloudnest migrate-file-names    审计通过后显式安装版本化活动文件名唯一约束（先备份并停旧实例）")
