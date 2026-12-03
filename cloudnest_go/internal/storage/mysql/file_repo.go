@@ -47,6 +47,9 @@ func (r *FileRepo) SearchFiles(ctx context.Context, uid int64, q contract.FileSe
 	if q.MediaKind != "" && q.MediaKind != "image" && q.MediaKind != "live_photo_motion" || q.ParentID < 0 || q.Page > int(^uint(0)>>1)/q.Limit {
 		return nil, 0, contract.ErrInvalidInput
 	}
+	if (q.Page-1)*q.Limit >= filepage.LegacyLimit {
+		return nil, 0, filepage.ErrRequiresPagination
+	}
 
 	dbq := r.db.WithContext(ctx).
 		Table("file f").
@@ -88,8 +91,12 @@ func (r *FileRepo) SearchFiles(ctx context.Context, uid int64, q contract.FileSe
 	}
 
 	var total int64
-	if err := r.db.WithContext(ctx).Table("(?) as t", dbq).Count(&total).Error; err != nil {
+	countQuery := dbq.Session(&gorm.Session{}).Select("f.id").Limit(filepage.LegacyLimit + 1)
+	if err := r.db.WithContext(ctx).Table("(?) as t", countQuery).Count(&total).Error; err != nil {
 		return nil, 0, err
+	}
+	if total > filepage.LegacyLimit {
+		return nil, 0, filepage.ErrRequiresPagination
 	}
 
 	offset := (q.Page - 1) * q.Limit

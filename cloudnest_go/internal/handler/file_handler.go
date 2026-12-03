@@ -739,6 +739,10 @@ func (h *FileHandler) Thumbnail(c *gin.Context) {
 
 // SearchFiles 按名称/类型/时间进行检索和筛选，支持分页。
 func (h *FileHandler) SearchFiles(c *gin.Context) {
+	c.Header("Cache-Control", "no-store")
+	if h.trySearchPage(c) {
+		return
+	}
 	uid := c.GetInt64(middleware.ContextUserIDKey)
 
 	var q FileSearchQuery
@@ -782,7 +786,7 @@ func (h *FileHandler) SearchFiles(c *gin.Context) {
 			c.JSON(http.StatusBadRequest, gin.H{"error": "invalid end_time"})
 			return
 		}
-		c.JSON(http.StatusInternalServerError, gin.H{"error": "db error"})
+		writeSearchPageError(c, err)
 		return
 	}
 

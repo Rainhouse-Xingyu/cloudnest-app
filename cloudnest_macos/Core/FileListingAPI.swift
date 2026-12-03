@@ -67,7 +67,7 @@ extension ServerAPI {
         return FileListingPage(items: items, nextCursor: nil, mode: .legacy)
     }
 
-    private static func validFileCursor(_ value: String) -> Bool {
+    static func validFileCursor(_ value: String) -> Bool {
         !value.isEmpty && value.utf8.count <= 2048 && value.utf8.allSatisfy {
             (65...90).contains($0) || (97...122).contains($0) || (48...57).contains($0) || $0 == 45 || $0 == 95 || $0 == 46
         }

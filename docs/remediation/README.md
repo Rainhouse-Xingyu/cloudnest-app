@@ -1,5 +1,7 @@
 # CloudNest 整改工作台
 
+2026-12-03：[搜索游标与原生照片分页](SEARCH-PAGES.md)补齐完整筛选范围/用途绑定、插入上界、锚点复核、旧协议明确上限及认证前期限；10001 行真实 TLS 和 127 张 JPEG/55 动态候选的 Core/Go 初轮通过，最终回归/新 CI 单独核对。扫描/索引成本与 GUI 仍开放。上一时间迁移提交 1f034b5 的全部12项 PR CI 原始日志及两条 push 工作流已核实成功（[收据](MYSQL-TIME-EXECUTION-CI-20261203.json)）。G10/G11 和延后 Review 约束保持。
+
 2026-12-03：[历史时间执行与回滚](MYSQL-TIMESTAMPS.md)新增独立请求、事务原值核对、审计绑定回执及重取、逆向 CAS 和索引代次。真实 SIGKILL、审计失败与两种 SQL 快照恢复已在临时库验证；完整回归/新 CI 单独核对。上一运行指标提交 8d6a4aa 的 12 项 PR CI 原始日志和两项 push 工作流全部通过（[收据](RUNTIME-METRICS-CI-20261203.json)）。当前桌面不可解锁，分页 GUI 待测；总 Goal、G11 和延后 Review 约束保持不变。
 
 2026-12-02 树查询：[273节点真实TLS移动](BATCHED-TREE-READS.md)子项SELECT由546降为6，七项专项及完整普通integration标签回归381项顶层通过、三项模型/GiB/人工GUI opt-in跳过，包495.894s，608项指纹相同。上一访问日志提交77f9d4f的12项CI/原始日志全部通过（[收据](HTTP-ACCESS-LOGS-CI-20261202.json)）。新树源码CI独立核对，FILE-009普通列表分页/搜索规模及G10/G11继续。

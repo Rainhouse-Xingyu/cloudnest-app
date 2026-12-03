@@ -25,10 +25,18 @@ type envelope struct {
 }
 
 func NewCodec(secret string) (*Codec, error) {
+	return newCodec(secret, "cloudnest:file-page:v1")
+}
+
+func NewSearchCodec(secret string) (*Codec, error) {
+	return newCodec(secret, "cloudnest:file-search:v1")
+}
+
+func newCodec(secret, purpose string) (*Codec, error) {
 	if len(secret) < 32 {
 		return nil, ErrUnavailable
 	}
-	key, err := sign([]byte(secret), []byte("cloudnest:file-page:v1"))
+	key, err := sign([]byte(secret), []byte(purpose))
 	if err != nil {
 		return nil, ErrUnavailable
 	}

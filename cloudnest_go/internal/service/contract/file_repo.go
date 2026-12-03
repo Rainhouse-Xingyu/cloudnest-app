@@ -77,6 +77,7 @@ type UploadCommit struct {
 // FileRepository 定义 File 模块核心查询访问接口。
 type FileRepository interface {
 	SearchFiles(ctx context.Context, uid int64, q FileSearchQuery) ([]model.File, int64, error)
+	SearchFilePage(context.Context, int64, filepage.SearchQuery, filepage.Checkpoint) (filepage.Result, error)
 	ResolveValidShare(ctx context.Context, code string) (model.Share, model.File, error)
 	AdmitShareDownload(ctx context.Context, share model.Share, file model.File) error
 	CollectBatchDownloadEntries(ctx context.Context, uid int64, fileIDs []int64) ([]BatchDownloadEntry, error)

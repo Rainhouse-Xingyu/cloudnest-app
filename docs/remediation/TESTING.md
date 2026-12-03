@@ -748,3 +748,10 @@ python3 scripts/test-macos-backend.py --go-tags integration,legacyupgrade,timeex
 ```
 
 专项先检查 `disposableConfig` 且数据库无表，再创建夹具；实际备份为私有目录 0600 文件，恢复前核对摘要。只恢复本次新建库的两份 SQL 快照，物理文件/Redis保留；不把它当成完整生产灾后凭据恢复。此专项已接入 Linux 模型结构 CI 的独立临时容器步骤。
+
+
+### 文件搜索和原生媒体游标
+
+`python3 scripts/test-macos-backend.py --filter '^TestSearch|^TestMediaSearch|^TestMacOSClientSearchPages$'` 使用新的私有 MySQL/Redis，执行真实 TLS 10001 行完整游标遍历/EXPLAIN、当前授权与锚点变化、认证池等待期限，以及独立 Swift Core 的127张JPEG/55个动态候选分页。动态候选是模拟MOV字节，不据此声明播放。Go上传/当前权限/真实缩略图由实际后端完成，URLProtocol只用于畸形契约/降级/有界历史状态测试。
+
+默认原生脚本已将 `TestMacOSClientSearchPages` 加入原有11项验收，因此两平台原生CI也会执行。普通Go全量仍为 `--filter '^Test'`；GUI明确保留待测，不以harness编译代替。旧分页过10000结果或offset返回413，新协商过滤时间必须带时区；完整兼容差异见[搜索协议](SEARCH-PAGES.md)。

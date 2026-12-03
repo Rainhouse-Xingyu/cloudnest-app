@@ -12,9 +12,12 @@ struct PhotoQuery: Equatable, Sendable {
 struct PhotoPage: Sendable {
     let query: PhotoQuery
     let page: Int
-    let total: Int64
+    let total: Int64?
     let items: [FileItem]
-    var hasNext: Bool { Int64(page) * 50 < total }
+    let mode: FileListingMode
+    let nextCursor: String?
+    var hasNext: Bool { mode == .keyset ? nextCursor != nil : Int64(page) * 50 < (total ?? 0) }
+    var countDescription: String { total.map { "当前查询 \($0) 项" } ?? "本页 \(items.count) 项" }
 }
 
 enum PhotoContract {
@@ -31,19 +34,9 @@ enum PhotoContract {
 }
 
 extension ServerAPI {
-    func photos(_ origin: ServerOrigin, token: String, query: PhotoQuery, page: Int) async throws -> PhotoPage {
-        struct Response: Decodable {
-            struct Pagination: Decodable { let page: Int; let limit: Int; let total: Int64 }
-            let items: [FileItem]?; let media_kind: String?; let pagination: Pagination
-        }
-        guard page > 0, page <= Int.max / 50 else { throw ServerError.invalidOperation }
-        let response: Response = try await request(origin,"api/files/search",token:token,query:[
-            URLQueryItem(name:"media_kind",value:"image"),URLQueryItem(name:"name",value:query.name),
-            URLQueryItem(name:"page",value:String(page)),URLQueryItem(name:"limit",value:"50")],maximumBytes:256*1024)
-        let rows = response.items ?? [], pagination = response.pagination
-        guard response.media_kind == "image", pagination.page == page, pagination.limit == 50,
-              pagination.total >= rows.count, rows.count <= 50, rows.allSatisfy(PhotoContract.valid),
-              Set(rows.map(\.id)).count == rows.count else { throw ServerError.invalidResponse }
-        return PhotoPage(query:query,page:page,total:pagination.total,items:rows)
+    func photos(_ origin: ServerOrigin, token: String, query: PhotoQuery, page: Int, cursor: String? = nil, mode: FileListingMode? = nil) async throws -> PhotoPage {
+        let result = try await mediaSearchPage(origin,token:token,query:query,media:"image",page:page,cursor:cursor,mode:mode)
+        guard result.items.allSatisfy(PhotoContract.valid) else { throw ServerError.invalidResponse }
+        return PhotoPage(query:query,page:page,total:result.total,items:result.items,mode:result.mode,nextCursor:result.nextCursor)
     }
 }

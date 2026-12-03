@@ -74,7 +74,7 @@ private struct PhotoGalleryContents: View {
     var body: some View {
         VStack(alignment:.leading,spacing:12) {
             if let page = state.page {
-                Text("可读取的照片 · 第 \(page.page) 页 · 当前查询 \(page.total) 项").font(.headline)
+                Text("可读取的照片 · 第 \(page.page) 页 · \(page.countDescription)").font(.headline)
                 Text("每页最多 50 项，按文件名排列；文件或权限变化可能改变后续页面。筛选：\(page.query.name.isEmpty ? "全部名称" : page.query.name)")
                     .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal:false,vertical:true)
                 if page.items.isEmpty { ContentUnavailableView("没有匹配的照片",systemImage:"photo") }
@@ -96,7 +96,7 @@ private struct PhotoGalleryContents: View {
                     }.frame(minHeight:0,maxHeight:.infinity)
                 }
                 HStack {
-                    Button("上一页") { selected = nil; Task { await state.previous() } }.disabled(state.busy || page.page == 1)
+                    Button("上一页") { selected = nil; Task { await state.previous() } }.disabled(state.busy || !state.canPrevious)
                     Button("下一页") { selected = nil; Task { await state.next() } }.disabled(state.busy || !page.hasNext)
                     Spacer()
                 }
@@ -210,10 +210,10 @@ private struct LivePhotoBindingSheet: View {
                     VStack(alignment:.leading) { Text(file.filename); Text(file.size.formatted(.byteCount(style:.file))).font(.caption).foregroundStyle(.secondary) }.tag(file.id)
                 }
                 HStack {
-                    Button("上一页") { if let page = state.page, let query = state.query { selected = nil; Task { await state.load(query,page:page.page-1) } } }.disabled(state.busy || state.locked || (state.page?.page ?? 1) == 1)
-                    Button("下一页") { if let page = state.page, let query = state.query { selected = nil; Task { await state.load(query,page:page.page+1) } } }.disabled(state.busy || state.locked || state.page?.hasNext != true)
+                    Button("上一页") { selected = nil; Task { await state.previous() } }.disabled(state.busy || state.locked || !state.canPrevious)
+                    Button("下一页") { selected = nil; Task { await state.next() } }.disabled(state.busy || state.locked || state.page?.hasNext != true)
                     Spacer()
-                    if let page = state.page { Text("当前查询 \(page.total) 项").font(.caption) }
+                    if let page = state.page { Text(page.countDescription).font(.caption) }
                 }
             }
             if let error = inputError ?? state.error { Text(error).foregroundStyle(.secondary).fixedSize(horizontal:false,vertical:true) }

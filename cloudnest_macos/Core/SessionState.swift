@@ -318,8 +318,8 @@ final class SessionState {
         try await withSession { origin, token in try await api.systemSettings(origin, token: token) }
     }
 
-    func photos(query: PhotoQuery, page: Int) async throws -> PhotoPage {
-        try await withSession { origin, token in try await api.photos(origin,token:token,query:query,page:page) }
+    func photos(query: PhotoQuery, page: Int, cursor: String? = nil, mode: FileListingMode? = nil) async throws -> PhotoPage {
+        try await withSession { origin, token in try await api.photos(origin,token:token,query:query,page:page,cursor:cursor,mode:mode) }
     }
 
     func livePhotos(page: Int) async throws -> LivePhotoPage {
@@ -336,8 +336,8 @@ final class SessionState {
         try requireTransferIdentity(expectedIdentity)
         try await withSession { origin, token in try await api.unbindLivePhoto(origin,token:token,id:id) }
     }
-    func motionCandidates(query: PhotoQuery, page: Int) async throws -> MotionCandidatePage {
-        try await withSession { origin, token in try await api.motionCandidates(origin,token:token,query:query,page:page) }
+    func motionCandidates(query: PhotoQuery, page: Int, cursor: String? = nil, mode: FileListingMode? = nil) async throws -> MotionCandidatePage {
+        try await withSession { origin, token in try await api.motionCandidates(origin,token:token,query:query,page:page,cursor:cursor,mode:mode) }
     }
 
     func photoThumbnail(fileID: Int64) async throws -> Data {
