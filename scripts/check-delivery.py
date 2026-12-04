@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import subprocess
 import xml.etree.ElementTree as E
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -46,5 +47,20 @@ for path in [*DELIVERY.glob('*.md'),ROOT/'docs/remediation/G10-ACCEPTANCE.md']:
     for target in re.findall(r'\]\(([^)]+)\)',path.read_text()):
         if '://' not in target and not target.startswith('#'):
             assert (path.parent/target.split('#')[0]).exists(), 'missing local reference: '+str(path)+' '+target
+api=(DELIVERY/'05-rest-api.md').read_text()
+operations=re.findall(r'^\| (GET|POST|PUT|DELETE) (\S+) \| ([^|\n]+) \| ([^\n]+) \|$',api,re.M)
+keys=[(method,path) for method,path,_,_ in operations]
+routes=json.loads((DELIVERY/'data/routes.json').read_text())
+assert len(keys)==len(set(keys)), 'duplicate REST operation rows'
+assert set(keys)=={(r['method'],r['path']) for r in routes}, 'REST operation rows differ from actual route inventory'
+assert all(request.strip() and response.strip() for _,_,request,response in operations)
+anchors=json.loads((DELIVERY/'data/api-source-anchors.json').read_text())
+visible=subprocess.check_output(['git','ls-files','--cached','--others','--exclude-standard','--','cloudnest_go'],cwd=ROOT,text=True).splitlines()
+selected=[name for name in visible if name.endswith('.go') and not name.endswith('_test.go')]+['cloudnest_go/go.mod','cloudnest_go/go.sum']
+assert anchors['count']==len(anchors['sha256'])
+assert set(selected)==set(anchors['sha256']), 'API source selection changed; review new/deleted files'
+for name,digest in anchors['sha256'].items():
+    assert hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==digest, 'API source changed; review contract: '+name
 print(f'Delivery structures verified: {len(tables)} tables, 310 columns, 107 indexes, 3 physical keys, {relationship_count} logical ER links; source anchors and SVG bounds match.')
+print(f'REST inventory verified: {len(keys)} unique operation rows, request/response descriptions and {len(selected)} unchanged source inputs.')
 print('This does not certify API bodies, semantic quality, complete final materials or unexecuted deployment scenarios.')

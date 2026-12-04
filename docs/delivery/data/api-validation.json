@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "source_head": "a68d39038f1f90607a38df2f964ab2d4bd5b5760",
+  "document_worktree_dirty": true,
+  "api_document_sha256": "dcc97b7decf49ff98c2c14c1f60ea108785a8b7afd6215616f5725bb555fed4f",
+  "guard_script_sha256": "174d98cba34be70072d4657885c09adcb73e879ec2e6a1df3c281e84d5cc882d",
+  "operation_rows": 111,
+  "duplicate_rows": 0,
+  "missing_rows": 0,
+  "extra_rows": 0,
+  "source_inputs": 241,
+  "checks": {
+    "actual_route_registration": "go run ./cmd/contract-inventory --check ../docs/delivery/data/routes.json: Verified 111 documented routes against actual Gin registration",
+    "structure_links_source_guard": "python3 scripts/check-delivery.py passed",
+    "python_syntax": true,
+    "json_and_markdown_fences": true,
+    "git_diff_check": true
+  },
+  "manual_source_checks": [
+    "Actual route/handler receiver identity, not method-name-only matching",
+    "Request DTOs, binding/defaults, sensitive strict bodies, JSON envelopes and shared errors",
+    "File/version/role/share/OCR/runtime nullability and scope",
+    "New server requires present token string and revision zero; existing endpoint immutable",
+    "Completed upload receipt replay is separate from unfinished epoch verification",
+    "Diagnostic rejects upstream bitmaps; runtime heartbeat can include them",
+    "Metadata quota capability negotiation, audit CSV receipts and runtime metrics scopes"
+  ],
+  "behavioral_evidence": "Existing real TLS/MySQL/Redis/native tests and exact commit CI remain separately recorded in foundation-ci.json and G10 acceptance. No new product behavior or fresh GUI/model/public-FRP test is claimed for documentation. New API/guard commit CI still to run.",
+  "limits": [
+    "111 rows with nonempty descriptions and source hashes do not certify every semantic detail.",
+    "241 inputs are tracked/nonignored non-test Go/module sources including fixtures/platform/tagged files, not compiler dependencies.",
+    "No production data/migration/credentials changed, no PR merged, deferred formal reviews unread.",
+    "Full continuous demonstration and whole Goal audit remain open."
+  ]
+}
