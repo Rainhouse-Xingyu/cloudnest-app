@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "app": "/var/folders/vv/f7sdj2_n4fb6q2c3bv933jzw0000gq/T/cloudnest-shipping-entry-20261204-u6clpuvb/private Applications/CloudNest.app",
+  "binary_sha256": "149dc372c3d267f019c7f346420e07b797d7fd7d402442af39a68b34d0da6e47",
+  "entry": "shipping CloudNestApp @main from actual DMG installation copy, not the isolated UI harness",
+  "preflight_session_metadata_status": -25300,
+  "post_exit_session_metadata_status": -25300,
+  "metadata_query": "attributes only with LAContext.interactionNotAllowed; no password/token requested",
+  "before_default_data": {
+    "files": 1,
+    "lock_files": 1,
+    "other_files": 0,
+    "symbolic_links": 0
+  },
+  "after_default_data": [
+    {
+      "path": "transfers",
+      "type": "directory",
+      "bytes": null
+    },
+    {
+      "path": "frp-commands",
+      "type": "directory",
+      "bytes": null
+    },
+    {
+      "path": "transfers/preview-cache-v1",
+      "type": "directory",
+      "bytes": null
+    },
+    {
+      "path": "transfers/.lock",
+      "type": "file",
+      "bytes": 0
+    },
+    {
+      "path": "transfers/preview-cache-v1/.format-v1",
+      "type": "file",
+      "bytes": 32
+    },
+    {
+      "path": "frp-commands/.lock",
+      "type": "file",
+      "bytes": 0
+    }
+  ],
+  "observed": {
+    "login_window_visible": true,
+    "no_account_restored": true,
+    "server_username_tab_to_secure_password": true,
+    "empty_password_login_disabled": true,
+    "anonymous_share_sheet_opened_closed_without_request": true,
+    "cmd_comma_opened_settings_window_unlogged": true,
+    "normal_cmd_q_exit_confirmed": true,
+    "no_shipping_app_process_remains": true,
+    "only_new_default_metadata": "FRP lock and static preview-cache format marker; no task journals or user files"
+  },
+  "build_provenance": {
+    "build_log": "/tmp/cloudnest-g10-metadata-final-release-20261203.log",
+    "App_Core_project_package_diff_c00f291_to_head": "empty"
+  },
+  "limitations": [
+    "No login/password or remote request submitted",
+    "Authenticated operations and real Keychain tests remain separately sourced",
+    "No Developer ID/notarization or Gatekeeper download-quarantine claim"
+  ],
+  "initial_helper_compile_failure": "missing Foundation bridging; separate corrected helper; failed helper did not execute a Keychain query",
+  "intermediate_helper_warning": "legacy noninteractive flag warning preserved; final helper uses modern LAContext",
+  "initial_postcheck_failure": "overly strict no-new-files assertion; expected native PreviewCache.recover creates a static format marker. Verified exact source-defined marker and no task/user payload; product code unchanged",
+  "logs": {
+    "/tmp/cloudnest-g10-session-presence-20261204.log": "ee4709a214fbe6217fb38c58f58b05697b717fa2253d01b90330491efecbc81b",
+    "/tmp/cloudnest-g10-session-presence-fixed-20261204.log": "a1d5d1e2a81b3c3ef9871c5db7e1dd4243a0be294dea5def089b3329f7e30663",
+    "/tmp/cloudnest-g10-session-presence-modern-20261204.log": "a39018eacd4b6c0bf6d88304460eda4061f8055bb7ee17e112b494da4814ad43",
+    "/tmp/cloudnest-g10-session-presence-after-20261204.log": "a39018eacd4b6c0bf6d88304460eda4061f8055bb7ee17e112b494da4814ad43"
+  }
+}

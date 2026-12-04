@@ -1,0 +1,446 @@
+[
+  {
+    "method": "GET",
+    "path": "/api/admin/metrics"
+  },
+  {
+    "method": "POST",
+    "path": "/api/admin/users"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/admin/users/:id/permissions"
+  },
+  {
+    "method": "POST",
+    "path": "/api/agent/commands/:id/config"
+  },
+  {
+    "method": "POST",
+    "path": "/api/agent/commands/:id/renew"
+  },
+  {
+    "method": "POST",
+    "path": "/api/agent/commands/:id/result"
+  },
+  {
+    "method": "POST",
+    "path": "/api/agent/commands/claim"
+  },
+  {
+    "method": "POST",
+    "path": "/api/agent/enroll"
+  },
+  {
+    "method": "POST",
+    "path": "/api/agent/heartbeat"
+  },
+  {
+    "method": "POST",
+    "path": "/api/ai/assistant/ask"
+  },
+  {
+    "method": "POST",
+    "path": "/api/ai/assistant/settings"
+  },
+  {
+    "method": "GET",
+    "path": "/api/ai/index"
+  },
+  {
+    "method": "GET",
+    "path": "/api/ai/index/:id"
+  },
+  {
+    "method": "POST",
+    "path": "/api/ai/index/rebuild"
+  },
+  {
+    "method": "POST",
+    "path": "/api/ai/ocr"
+  },
+  {
+    "method": "GET",
+    "path": "/api/ai/search"
+  },
+  {
+    "method": "POST",
+    "path": "/api/ai/search/nl"
+  },
+  {
+    "method": "POST",
+    "path": "/api/ai/summarize"
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/login"
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/logout"
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/logout-all"
+  },
+  {
+    "method": "GET",
+    "path": "/api/auth/me"
+  },
+  {
+    "method": "GET",
+    "path": "/api/files"
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/files/:id"
+  },
+  {
+    "method": "GET",
+    "path": "/api/files/:id/collaborators"
+  },
+  {
+    "method": "POST",
+    "path": "/api/files/:id/collaborators"
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/files/:id/collaborators/:user_id"
+  },
+  {
+    "method": "GET",
+    "path": "/api/files/:id/download"
+  },
+  {
+    "method": "GET",
+    "path": "/api/files/:id/download-zip"
+  },
+  {
+    "method": "GET",
+    "path": "/api/files/:id/live-photo"
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/files/:id/permanent"
+  },
+  {
+    "method": "GET",
+    "path": "/api/files/:id/preview"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/files/:id/rename"
+  },
+  {
+    "method": "POST",
+    "path": "/api/files/:id/restore"
+  },
+  {
+    "method": "POST",
+    "path": "/api/files/:id/share"
+  },
+  {
+    "method": "GET",
+    "path": "/api/files/:id/stream"
+  },
+  {
+    "method": "GET",
+    "path": "/api/files/:id/thumbnail"
+  },
+  {
+    "method": "GET",
+    "path": "/api/files/:id/versions"
+  },
+  {
+    "method": "POST",
+    "path": "/api/files/:id/versions"
+  },
+  {
+    "method": "GET",
+    "path": "/api/files/:id/versions/:version/download"
+  },
+  {
+    "method": "POST",
+    "path": "/api/files/:id/versions/:version/restore"
+  },
+  {
+    "method": "POST",
+    "path": "/api/files/:id/versions/upload"
+  },
+  {
+    "method": "POST",
+    "path": "/api/files/batch-delete"
+  },
+  {
+    "method": "POST",
+    "path": "/api/files/batch-download"
+  },
+  {
+    "method": "POST",
+    "path": "/api/files/copy"
+  },
+  {
+    "method": "POST",
+    "path": "/api/files/folders"
+  },
+  {
+    "method": "POST",
+    "path": "/api/files/move"
+  },
+  {
+    "method": "GET",
+    "path": "/api/files/recycle-bin"
+  },
+  {
+    "method": "GET",
+    "path": "/api/files/search"
+  },
+  {
+    "method": "POST",
+    "path": "/api/files/upload/cancel"
+  },
+  {
+    "method": "POST",
+    "path": "/api/files/upload/cancel-initialization"
+  },
+  {
+    "method": "POST",
+    "path": "/api/files/upload/chunk"
+  },
+  {
+    "method": "POST",
+    "path": "/api/files/upload/complete"
+  },
+  {
+    "method": "POST",
+    "path": "/api/files/upload/init"
+  },
+  {
+    "method": "POST",
+    "path": "/api/files/upload/pause"
+  },
+  {
+    "method": "GET",
+    "path": "/api/files/upload/progress"
+  },
+  {
+    "method": "POST",
+    "path": "/api/files/upload/resume"
+  },
+  {
+    "method": "POST",
+    "path": "/api/frp/commands/:command_id/result"
+  },
+  {
+    "method": "POST",
+    "path": "/api/frp/configs/:id/rollback"
+  },
+  {
+    "method": "POST",
+    "path": "/api/frp/configs/preview"
+  },
+  {
+    "method": "POST",
+    "path": "/api/frp/configs/save"
+  },
+  {
+    "method": "GET",
+    "path": "/api/frp/devices"
+  },
+  {
+    "method": "POST",
+    "path": "/api/frp/devices"
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/frp/devices/:id"
+  },
+  {
+    "method": "GET",
+    "path": "/api/frp/devices/:id"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/frp/devices/:id"
+  },
+  {
+    "method": "GET",
+    "path": "/api/frp/devices/:id/commands"
+  },
+  {
+    "method": "POST",
+    "path": "/api/frp/devices/:id/commands"
+  },
+  {
+    "method": "GET",
+    "path": "/api/frp/devices/:id/commands/next"
+  },
+  {
+    "method": "GET",
+    "path": "/api/frp/devices/:id/configs"
+  },
+  {
+    "method": "POST",
+    "path": "/api/frp/devices/:id/credential/revoke"
+  },
+  {
+    "method": "POST",
+    "path": "/api/frp/devices/:id/deploy-config"
+  },
+  {
+    "method": "POST",
+    "path": "/api/frp/devices/:id/enrollment"
+  },
+  {
+    "method": "GET",
+    "path": "/api/frp/devices/:id/mappings"
+  },
+  {
+    "method": "POST",
+    "path": "/api/frp/devices/:id/reload"
+  },
+  {
+    "method": "GET",
+    "path": "/api/frp/devices/:id/status"
+  },
+  {
+    "method": "POST",
+    "path": "/api/frp/devices/:id/status/report"
+  },
+  {
+    "method": "POST",
+    "path": "/api/frp/mappings"
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/frp/mappings/:id"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/frp/mappings/:id"
+  },
+  {
+    "method": "GET",
+    "path": "/api/frp/reservations"
+  },
+  {
+    "method": "GET",
+    "path": "/api/frp/servers"
+  },
+  {
+    "method": "POST",
+    "path": "/api/frp/servers"
+  },
+  {
+    "method": "GET",
+    "path": "/api/frp/servers/:id"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/frp/servers/:id"
+  },
+  {
+    "method": "GET",
+    "path": "/api/live-photos"
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/live-photos/:id"
+  },
+  {
+    "method": "GET",
+    "path": "/api/live-photos/:id"
+  },
+  {
+    "method": "POST",
+    "path": "/api/live-photos/auto-bind"
+  },
+  {
+    "method": "POST",
+    "path": "/api/live-photos/bind"
+  },
+  {
+    "method": "GET",
+    "path": "/api/operation-logs"
+  },
+  {
+    "method": "GET",
+    "path": "/api/operation-logs/export"
+  },
+  {
+    "method": "GET",
+    "path": "/api/public/shares/:code"
+  },
+  {
+    "method": "GET",
+    "path": "/api/public/shares/:code/download"
+  },
+  {
+    "method": "GET",
+    "path": "/api/resource/health"
+  },
+  {
+    "method": "GET",
+    "path": "/api/settings"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/settings"
+  },
+  {
+    "method": "GET",
+    "path": "/api/settings/permissions"
+  },
+  {
+    "method": "GET",
+    "path": "/api/settings/rate-window"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/settings/rate-window"
+  },
+  {
+    "method": "GET",
+    "path": "/api/shares"
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/shares/:code"
+  },
+  {
+    "method": "GET",
+    "path": "/api/storage/overview"
+  },
+  {
+    "method": "GET",
+    "path": "/api/workspaces"
+  },
+  {
+    "method": "POST",
+    "path": "/api/workspaces"
+  },
+  {
+    "method": "GET",
+    "path": "/api/workspaces/:id/members"
+  },
+  {
+    "method": "POST",
+    "path": "/api/workspaces/:id/members"
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/workspaces/:id/members/:user_id"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/workspaces/:id/members/:user_id"
+  },
+  {
+    "method": "GET",
+    "path": "/healthz"
+  },
+  {
+    "method": "GET",
+    "path": "/readyz"
+  }
+]

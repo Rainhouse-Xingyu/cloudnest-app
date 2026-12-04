@@ -1,0 +1,254 @@
+{
+  "schema": 1,
+  "head": "a2d60ec7a3d552265c4346decbe343d32fce1a4f",
+  "tree": "4ff32dfdc68274211d5238660d77812d749906b5",
+  "merge": "a10210591a7367f97b52cf40f2f8d083a55a232d",
+  "pr": 11,
+  "status": "success",
+  "workflow_runs": {
+    "pull_request": [
+      {
+        "id": 47230292293,
+        "name": "macOS client verification",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 156,
+        "jobs_url": "https://api.github.com/repos/Rainhouse-Xingyu/cloudnest-app/actions/runs/47230292293/jobs",
+        "logs_url": "https://api.github.com/repos/Rainhouse-Xingyu/cloudnest-app/actions/runs/47230292293/logs",
+        "workflow_id": 418088317
+      },
+      {
+        "id": 47230292449,
+        "name": "Backend verification",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 357,
+        "jobs_url": "https://api.github.com/repos/Rainhouse-Xingyu/cloudnest-app/actions/runs/47230292449/jobs",
+        "logs_url": "https://api.github.com/repos/Rainhouse-Xingyu/cloudnest-app/actions/runs/47230292449/logs",
+        "workflow_id": 391163736
+      }
+    ],
+    "push": [
+      {
+        "id": 47230284478,
+        "name": "Backend verification",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 356,
+        "jobs_url": "https://api.github.com/repos/Rainhouse-Xingyu/cloudnest-app/actions/runs/47230284478/jobs",
+        "logs_url": "https://api.github.com/repos/Rainhouse-Xingyu/cloudnest-app/actions/runs/47230284478/logs",
+        "workflow_id": 391163736
+      },
+      {
+        "id": 47230284220,
+        "name": "macOS client verification",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 155,
+        "jobs_url": "https://api.github.com/repos/Rainhouse-Xingyu/cloudnest-app/actions/runs/47230284220/jobs",
+        "logs_url": "https://api.github.com/repos/Rainhouse-Xingyu/cloudnest-app/actions/runs/47230284220/logs",
+        "workflow_id": 418088317
+      }
+    ]
+  },
+  "parsed": {
+    "full_pass": 410,
+    "full_skip": [],
+    "full_fail": [],
+    "full_packages": [
+      "ok  \tcloudenest_go/integration\t514.520s"
+    ],
+    "network_pass": 2,
+    "network_packages": [
+      "ok  \tcloudenest_go/integration\t98.023s"
+    ],
+    "ai_pass": 50,
+    "ai_skip": [],
+    "ai_packages": [
+      "ok  \tcloudenest_go/integration\t97.196s"
+    ],
+    "copy": [
+      "    copy_execution_test.go:338: actual TLS copy rows=274, elapsed=331.723002ms, statements=590, child SELECTs=8, namespace INSERT/SELECT=2/2"
+    ],
+    "scale": [
+      "    file_search_pages_test.go:243: actual TLS traversed 10001 seeded folders in 2.39284221s; first/last actual SELECTs=2/2",
+      "    file_search_pages_test.go:253: actual page EXPLAIN ANALYZE:",
+      "    file_search_pages_test.go:253: actual page EXPLAIN ANALYZE:",
+      "    file_search_pages_test.go:185: removed exactly 10001 private synthetic folder IDs; prior owner count=0 restored"
+    ]
+  },
+  "raw_pr_jobs_read": 12,
+  "jobs": [
+    {
+      "id": 144695268921,
+      "name": "agent-native",
+      "conclusion": "success",
+      "checkout": "HEAD is now at a102105 Merge a2d60ec7a3d552265c4346decbe343d32fce1a4f into dce05f218f263e57577a393442a88679b611b56b",
+      "selected_lines": [
+        "ok  \tcloudenest_go/internal/frpagent\t3.421s",
+        "--- PASS: TestAgentNativeCLIThreeTunnelsRestartAndReconnect (108.09s)",
+        "--- PASS: TestAgentNativeRetirementStopsTunnels (55.91s)",
+        "ok  \tcloudenest_go/integration\t165.018s",
+        "--- PASS: TestSystemdNativeCrashRecovery (58.27s)",
+        "ok  \tcloudenest_go/integration\t59.289s"
+      ]
+    },
+    {
+      "id": 144695268967,
+      "name": "Server and Agent release (macos-latest)",
+      "conclusion": "success",
+      "checkout": "HEAD is now at a102105 Merge a2d60ec7a3d552265c4346decbe343d32fce1a4f into dce05f218f263e57577a393442a88679b611b56b",
+      "selected_lines": [
+        "Ran 7 tests in 0.580s",
+        "Ran 4 tests in 0.007s",
+        "Verified release darwin/amd64 (cross-build; not executed)",
+        "Verified release darwin/arm64 with native CLI smoke"
+      ]
+    },
+    {
+      "id": 144695269003,
+      "name": "pdf-native",
+      "conclusion": "success",
+      "checkout": "HEAD is now at a102105 Merge a2d60ec7a3d552265c4346decbe343d32fce1a4f into dce05f218f263e57577a393442a88679b611b56b",
+      "selected_lines": [
+        "ok  \tcloudenest_go/internal/pdfextract\t7.983s",
+        "ok  \tcloudenest_go/internal/pdfextract\t1.461s"
+      ]
+    },
+    {
+      "id": 144695269037,
+      "name": "heif-native",
+      "conclusion": "success",
+      "checkout": "HEAD is now at a102105 Merge a2d60ec7a3d552265c4346decbe343d32fce1a4f into dce05f218f263e57577a393442a88679b611b56b",
+      "selected_lines": [
+        "ok  \tcloudenest_go/internal/imageprep\t2.125s"
+      ]
+    },
+    {
+      "id": 144695269084,
+      "name": "workspace-upgrade",
+      "conclusion": "success",
+      "checkout": "HEAD is now at a102105 Merge a2d60ec7a3d552265c4346decbe343d32fce1a4f into dce05f218f263e57577a393442a88679b611b56b",
+      "selected_lines": [
+        "--- PASS: TestLegacyWorkspaceUpgradePreservesFilesAndAuthorization (26.10s)",
+        "ok  \tcloudenest_go/integration\t27.127s",
+        "--- PASS: TestFRPUpgradeFromPreLedgerRelease (12.85s)",
+        "ok  \tcloudenest_go/integration\t13.882s",
+        "--- PASS: TestRecoveryDrillRotatesSessionsAndReenrollsAgents (3.46s)",
+        "ok  \tcloudenest_go/integration\t4.490s"
+      ]
+    },
+    {
+      "id": 144695269088,
+      "name": "Server and Agent release (ubuntu-latest)",
+      "conclusion": "success",
+      "checkout": "HEAD is now at a102105 Merge a2d60ec7a3d552265c4346decbe343d32fce1a4f into dce05f218f263e57577a393442a88679b611b56b",
+      "selected_lines": [
+        "Ran 7 tests in 0.392s",
+        "Ran 4 tests in 0.003s",
+        "Verified release linux/amd64 with native CLI smoke",
+        "Verified release linux/arm64 (cross-build; not executed)"
+      ]
+    },
+    {
+      "id": 144695269092,
+      "name": "vulnerabilities",
+      "conclusion": "success",
+      "checkout": "HEAD is now at a102105 Merge a2d60ec7a3d552265c4346decbe343d32fce1a4f into dce05f218f263e57577a393442a88679b611b56b",
+      "selected_lines": [
+        "Your code is affected by 0 vulnerabilities.",
+        "This scan also found 0 vulnerabilities in packages you import and 3",
+        "vulnerabilities in modules you require, but your code doesn't appear to call"
+      ]
+    },
+    {
+      "id": 144695269096,
+      "name": "build-test",
+      "conclusion": "success",
+      "checkout": "HEAD is now at a102105 Merge a2d60ec7a3d552265c4346decbe343d32fce1a4f into dce05f218f263e57577a393442a88679b611b56b",
+      "selected_lines": [
+        "ok  \tcloudenest_go/internal/frpreservation\t1.018s",
+        "ok  \tcloudenest_go/internal/handler\t1.576s",
+        "ok  \tcloudenest_go/internal/imageprep\t2.198s",
+        "ok  \tcloudenest_go/internal/middleware\t1.025s",
+        "ok  \tcloudenest_go/internal/pdfextract\t1.403s",
+        "ok  \tcloudenest_go/internal/retrievaleval\t1.157s",
+        "ok  \tcloudenest_go/internal/service\t1.309s",
+        "ok  \tcloudenest_go/internal/service/contract\t1.016s",
+        "ok  \tcloudenest_go/internal/storage/mysql\t1.020s",
+        "ok  \tcloudenest_go/internal/store\t1.054s",
+        "ok  \tcloudenest_go/internal/transfer\t1.038s",
+        "ok  \tcloudenest_go/integration\t514.520s",
+        "ok  \tcloudenest_go/integration\t98.023s",
+        "ok  \tcloudenest_go/integration\t97.196s",
+        "ok  \tcloudenest_go/integration\t0.006s [no tests to run]",
+        "ok  \tcloudenest_go/integration\t0.007s",
+        "ok  \tcloudenest_go/integration\t0.006s [no tests to run]"
+      ]
+    },
+    {
+      "id": 144695269114,
+      "name": "model-schema-baseline",
+      "conclusion": "success",
+      "checkout": "HEAD is now at a102105 Merge a2d60ec7a3d552265c4346decbe343d32fce1a4f into dce05f218f263e57577a393442a88679b611b56b",
+      "selected_lines": [
+        "ok  \tcloudenest_go/integration\t21.757s",
+        "ok  \tcloudenest_go/integration\t26.391s",
+        "--- PASS: TestMySQLTimeExecutionBackupRestore (2.51s)",
+        "ok  \tcloudenest_go/integration\t3.535s",
+        "ok  \tcloudenest_go/integration\t1.512s",
+        "ok  \tcloudenest_go/integration\t2.951s",
+        "--- PASS: TestOriginalModelInitializerUpgrade (35.22s)",
+        "ok  \tcloudenest_go/integration\t36.236s"
+      ]
+    },
+    {
+      "id": 144695269205,
+      "name": "agent-keychain",
+      "conclusion": "success",
+      "checkout": "HEAD is now at a102105 Merge a2d60ec7a3d552265c4346decbe343d32fce1a4f into dce05f218f263e57577a393442a88679b611b56b",
+      "selected_lines": [
+        "ok  \tcloudenest_go/internal/frpagent\t13.017s",
+        "ok  \tcloudenest_go/cmd/agent\t1.123s"
+      ]
+    },
+    {
+      "id": 144695268460,
+      "name": "macOS client (macos-26)",
+      "conclusion": "success",
+      "checkout": "HEAD is now at a102105 Merge a2d60ec7a3d552265c4346decbe343d32fce1a4f into dce05f218f263e57577a393442a88679b611b56b",
+      "selected_lines": [
+        "✔ Test run with 126 tests in 16 suites passed after 0.271 seconds.",
+        "--- PASS: TestMacOSClientSearchPages (17.22s)",
+        "ok  \tcloudenest_go/integration\t149.583s",
+        "ok  \tcloudenest_go/integration\t10.488s",
+        "** BUILD SUCCEEDED **",
+        "Actual archive round trip and seven rejection cases passed",
+        "Actual DMG mount, private installation copy and five guard cases passed"
+      ]
+    },
+    {
+      "id": 144695268855,
+      "name": "macOS client (xcode-27)",
+      "conclusion": "success",
+      "checkout": "HEAD is now at a102105 Merge a2d60ec7a3d552265c4346decbe343d32fce1a4f into dce05f218f263e57577a393442a88679b611b56b",
+      "selected_lines": [
+        "✔ Test run with 126 tests in 16 suites passed after 0.476 seconds.",
+        "--- PASS: TestMacOSClientSearchPages (33.22s)",
+        "ok  \tcloudenest_go/integration\t264.915s",
+        "ok  \tcloudenest_go/integration\t22.216s",
+        "** BUILD SUCCEEDED **",
+        "Actual archive round trip and seven rejection cases passed",
+        "Actual DMG mount, private installation copy and five guard cases passed"
+      ]
+    }
+  ],
+  "evidence_scope": "Selected evidence from all 12 raw PR job logs; not full log copies or digests. Both push workflow statuses verified separately; push raw logs not claimed read.",
+  "boundaries": [
+    "Both native CI jobs executed actual DMG mount, private installation copy and five guards; no app launch in CI",
+    "Separate local shipping-entry GUI acceptance followed actual DMG copy",
+    "Ad-hoc artifacts do not assert Developer ID, notarization or Gatekeeper download-quarantine acceptance",
+    "Three uncalled required-module advisories remain; called symbols/imported packages zero",
+    "G11 materials/final acceptance not complete; designated formal reviews unread and PRs unmerged"
+  ]
+}
