@@ -127,3 +127,7 @@ operation_log中的user_id/file_id是保留历史身份的逻辑引用，永久�
 服务器连接和新业务时间遵循明确UTC策略；照片captured_at_local表示相机本地日历、capture_offset另存，不能把它当UTC列。历史时间转换需要明确来源与受审请求，不能按列名自动改写。结构变更经过版本化计划、目标/结构摘要核对及逐步账本，生产启动拒绝未知结构，不静默AutoMigrate。MySQL DDL不是普通业务事务回滚，恢复窗口和SQL/文件备份须按[迁移与恢复证据](../remediation/G10-ACCEPTANCE.md)处理。
 
 本数据字典证明隔离环境的当前结构，不是生产库的快照或迁移授权。旧未登记对象、孤立旧关联、真实部署规模和操作者凭据仍有各自边界；不以图中的关系宣称历史数据均已清洗。
+
+## 跨环境制品复核
+
+G11提交7fdbe204的实际Linux CI按正式迁移导出40表/3外键/111路由，checkout为干净merge 6c634c88。已下载真实artifact 15791200095并核对GitHub给出的ZIP SHA-256，所有表/310列/107索引/3外键、路由、迁移账本及所选源码摘要与本机MySQL8.4.13清单完全相同。五个trigger与一个routine仅DEFINER分别为本机测试账号cloudnest_test@127.0.0.1和CI测试账号cloudnest_test@%，定义摘要及其他元数据相同；两个原始目录不被改写，完整结构指纹不被伪称相同。见[实际制品比较](data/ci-inventory-comparison.json)。这次明确解释测试账号差异，不改变生产审计的定义/权限检查。
