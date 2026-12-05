@@ -8,6 +8,8 @@
 
 基础提交7fdbe204的[精确CI收据](data/foundation-ci.json)已核实12项PR任务与两条push成功。分支创建的父提交另有Go模块DNS失败，新head push首次取消后原样重跑；原记录保留。已[下载并核对正式迁移制品](data/ci-inventory-comparison.json)，没有把只看任务状态称为结构比较。后续文档提交仍单独核查CI。
 
+报告提交a68d390的[12项PR与push收据](data/reports-ci.json)、REST提交01e13f4的[独立CI收据](data/api-ci.json)均已核实成功。[两轮原生实录](../remediation/G11-NATIVE-ACCEPTANCE.md)包括实际模型/三隧道、64 MiB+173字节跨进程恢复、授权/分享/设置/CSV及原始失败；完整单轮连续演示仍开放。实测发现的[绑定时间响应](../remediation/LIVE-PHOTO-CREATE-TIME.md)已补充修复前失败与修复后真实数据库/原生回归，后续新提交CI单独验收。
+
 | 序号 | 必需交付 | 当前状态 |
 |---|---|---|
 | 01 | [系统总体架构图与说明](01-architecture.md) | 可审阅稿；SVG已实际渲染检查 |
@@ -21,7 +23,7 @@
 | 09 | [系统安全测试报告](09-security-report.md) | 可审阅稿；风险/反例矩阵，指定正式Review仍延后 |
 | 10 | [macOS 客户端功能说明](10-macos-guide.md) | 可审阅稿；功能、键盘、实测与安装边界 |
 | 11 | [系统部署、运行与备份恢复指南](11-deployment-guide.md) | 可审阅稿；正式初始化/升级、配置优先级和三类凭据隔离 |
-| 12 | [毕业答辩演示流程与最终验收](12-defense-demo.md) | 流程稿已准备；连续完整演示待执行，不能列为通过 |
+| 12 | [毕业答辩演示流程与最终验收](12-defense-demo.md) | 两轮隔离实测已归档；完整单轮与总需求审计继续，不能列为全部通过 |
 
 ## 证据与使用方式
 

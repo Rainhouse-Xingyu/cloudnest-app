@@ -1,0 +1,219 @@
+{
+  "schema": 1,
+  "head": "01e13f4cd759898446fb6fdca63a5a87cafacd51",
+  "base": "a2d60ec7a3d552265c4346decbe343d32fce1a4f",
+  "pr": 12,
+  "merge_checkouts": [
+    "21044c0c1a936d90ef554abe7fbbc91a6e88469b"
+  ],
+  "runs": {
+    "pr_backend": 47271486281,
+    "pr_native": 47271486210,
+    "push_backend": 47271477385
+  },
+  "workflow_conclusions": [
+    {
+      "event": "pull_request",
+      "id": 47271486281,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "event": "pull_request",
+      "id": 47271486210,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "event": "push",
+      "id": 47271477385,
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "raw_pr_job_logs_read": 12,
+  "jobs": [
+    {
+      "id": 144834884469,
+      "name": "pdf-native",
+      "conclusion": "success"
+    },
+    {
+      "id": 144834884693,
+      "name": "build-test",
+      "conclusion": "success"
+    },
+    {
+      "id": 144834884717,
+      "name": "workspace-upgrade",
+      "conclusion": "success"
+    },
+    {
+      "id": 144834884762,
+      "name": "model-schema-baseline",
+      "conclusion": "success"
+    },
+    {
+      "id": 144834884765,
+      "name": "vulnerabilities",
+      "conclusion": "success"
+    },
+    {
+      "id": 144834884781,
+      "name": "heif-native",
+      "conclusion": "success"
+    },
+    {
+      "id": 144834884800,
+      "name": "agent-native",
+      "conclusion": "success"
+    },
+    {
+      "id": 144834884836,
+      "name": "agent-keychain",
+      "conclusion": "success"
+    },
+    {
+      "id": 144834884941,
+      "name": "Server and Agent release (ubuntu-latest)",
+      "conclusion": "success"
+    },
+    {
+      "id": 144834884975,
+      "name": "Server and Agent release (macos-latest)",
+      "conclusion": "success"
+    },
+    {
+      "id": 144834884432,
+      "name": "macOS client (macos-26)",
+      "conclusion": "success"
+    },
+    {
+      "id": 144834884815,
+      "name": "macOS client (xcode-27)",
+      "conclusion": "success"
+    }
+  ],
+  "backend_checks": [
+    {
+      "command": "./scripts/test-integration.sh",
+      "verbose_pass_markers": 410,
+      "verbose_skip_markers": 0,
+      "verbose_fail_markers": 0,
+      "packages": [
+        "ok  \tcloudenest_go/integration\t452.109s"
+      ]
+    },
+    {
+      "command": "./scripts/test-transfer-network.sh",
+      "verbose_pass_markers": 2,
+      "verbose_skip_markers": 0,
+      "verbose_fail_markers": 0,
+      "packages": [
+        "ok  \tcloudenest_go/integration\t97.624s"
+      ]
+    },
+    {
+      "command": "./scripts/test-ai-search.sh",
+      "verbose_pass_markers": 50,
+      "verbose_skip_markers": 0,
+      "verbose_fail_markers": 0,
+      "packages": [
+        "ok  \tcloudenest_go/integration\t80.317s"
+      ]
+    },
+    {
+      "command": "go test -tags=integration,performance -run '^$' ./integration",
+      "verbose_pass_markers": 0,
+      "verbose_skip_markers": 0,
+      "verbose_fail_markers": 0,
+      "packages": [
+        "ok  \tcloudenest_go/integration\t0.006s [no tests to run]"
+      ]
+    },
+    {
+      "command": "go test -tags=integration,aimodel,aieval,heifmodel -run '^TestAIEvaluationResponsePagination$' ./integration",
+      "verbose_pass_markers": 0,
+      "verbose_skip_markers": 0,
+      "verbose_fail_markers": 0,
+      "packages": [
+        "ok  \tcloudenest_go/integration\t0.006s"
+      ]
+    },
+    {
+      "command": "go test -tags=integration,aimodel,modelload -run '^$' ./integration",
+      "verbose_pass_markers": 0,
+      "verbose_skip_markers": 0,
+      "verbose_fail_markers": 0,
+      "packages": [
+        "ok  \tcloudenest_go/integration\t0.006s [no tests to run]"
+      ]
+    }
+  ],
+  "native": [
+    {
+      "job": 144834884432,
+      "runner": "macOS client (macos-26)",
+      "packages": [
+        "ok  \tcloudenest_go/integration\t201.123s",
+        "ok  \tcloudenest_go/integration\t20.458s"
+      ],
+      "guard_output": [
+        "2026-12-04T05:12:10.6609150Z         ✔ Test run with 1 test in 1 suite passed after 0.859 seconds.",
+        "2026-12-04T05:12:12.1200460Z         ✔ Test run with 1 test in 1 suite passed after 0.154 seconds.",
+        "2026-12-04T05:12:13.6236190Z         ✔ Test run with 1 test in 1 suite passed after 0.126 seconds.",
+        "2026-12-04T05:12:15.1908420Z         ✔ Test run with 1 test in 1 suite passed after 0.388 seconds.",
+        "2026-12-04T05:12:16.8274790Z         ✔ Test run with 1 test in 1 suite passed after 0.103 seconds.",
+        "2026-12-04T05:12:18.5527290Z         ✔ Test run with 1 test in 1 suite passed after 0.043 seconds.",
+        "2026-12-04T05:12:47.9283780Z         ✔ Test run with 1 test in 1 suite passed after 18.614 seconds.",
+        "2026-12-04T05:13:21.4798870Z         ✔ Test run with 1 test in 1 suite passed after 5.266 seconds.",
+        "2026-12-04T05:13:23.2633510Z         ✔ Test run with 1 test in 1 suite passed after 0.094 seconds.",
+        "2026-12-04T05:13:24.4972050Z         ✔ Test run with 1 test in 1 suite passed after 0.071 seconds.",
+        "2026-12-04T05:13:25.6949100Z         ✔ Test run with 1 test in 1 suite passed after 0.039 seconds.",
+        "2026-12-04T05:13:28.0383790Z         ✔ Test run with 1 test in 1 suite passed after 0.540 seconds.",
+        "2026-12-04T05:13:29.4939000Z         ✔ Test run with 1 test in 1 suite passed after 0.052 seconds.",
+        "2026-12-04T05:13:32.0109910Z         ✔ Test run with 1 test in 1 suite passed after 0.595 seconds.",
+        "2026-12-04T05:13:33.5382330Z         ✔ Test run with 1 test in 1 suite passed after 0.046 seconds.",
+        "2026-12-04T05:14:06.4821670Z \u001b[36;1mcodesign --verify --deep --strict \"$app\"\u001b[0m",
+        "2026-12-04T05:16:27.7234550Z ** BUILD SUCCEEDED **",
+        "2026-12-04T05:19:56.3132290Z Actual DMG mount, private installation copy and five guard cases passed"
+      ]
+    },
+    {
+      "job": 144834884815,
+      "runner": "macOS client (xcode-27)",
+      "packages": [
+        "ok  \tcloudenest_go/integration\t277.151s",
+        "ok  \tcloudenest_go/integration\t25.012s"
+      ],
+      "guard_output": [
+        "2026-12-04T05:13:41.7230600Z         ✔ Test run with 1 test in 1 suite passed after 0.951 seconds.",
+        "2026-12-04T05:13:44.6451010Z         ✔ Test run with 1 test in 1 suite passed after 0.183 seconds.",
+        "2026-12-04T05:13:47.8771790Z         ✔ Test run with 1 test in 1 suite passed after 0.165 seconds.",
+        "2026-12-04T05:13:51.0392900Z         ✔ Test run with 1 test in 1 suite passed after 0.483 seconds.",
+        "2026-12-04T05:13:54.3050710Z         ✔ Test run with 1 test in 1 suite passed after 0.117 seconds.",
+        "2026-12-04T05:13:56.9625290Z         ✔ Test run with 1 test in 1 suite passed after 0.057 seconds.",
+        "2026-12-04T05:14:29.3564400Z         ✔ Test run with 1 test in 1 suite passed after 18.862 seconds.",
+        "2026-12-04T05:15:05.1553410Z         ✔ Test run with 1 test in 1 suite passed after 5.060 seconds.",
+        "2026-12-04T05:15:08.2198590Z         ✔ Test run with 1 test in 1 suite passed after 0.083 seconds.",
+        "2026-12-04T05:15:10.0294600Z         ✔ Test run with 1 test in 1 suite passed after 0.062 seconds.",
+        "2026-12-04T05:15:11.8838880Z         ✔ Test run with 1 test in 1 suite passed after 0.035 seconds.",
+        "2026-12-04T05:15:16.3117590Z         ✔ Test run with 1 test in 1 suite passed after 0.654 seconds.",
+        "2026-12-04T05:15:19.4863800Z         ✔ Test run with 1 test in 1 suite passed after 0.056 seconds.",
+        "2026-12-04T05:15:23.4148450Z         ✔ Test run with 1 test in 1 suite passed after 0.679 seconds.",
+        "2026-12-04T05:15:25.8764290Z         ✔ Test run with 1 test in 1 suite passed after 0.064 seconds.",
+        "2026-12-04T05:16:05.4740900Z \u001b[36;1mcodesign --verify --deep --strict \"$app\"\u001b[0m",
+        "2026-12-04T05:19:00.7381330Z ** BUILD SUCCEEDED **",
+        "2026-12-04T05:22:20.3481120Z Actual DMG mount, private installation copy and five guard cases passed"
+      ]
+    }
+  ],
+  "push_status": "success; all ten job summaries verified; raw push logs not read",
+  "push_native": "No native push workflow for documentation-only change; both native PR jobs ran on the full PR.",
+  "limits": [
+    "Selected findings from all full PR job logs; not raw log archives.",
+    "No new GUI, real-model inference or public FRP acceptance from these CI runs.",
+    "The modified manual mixed-media fixture is uncommitted and not covered by this head's CI.",
+    "Goal and continuous demonstration remain open; deferred formal reviews unread, no merges."
+  ]
+}

@@ -14,6 +14,56 @@ import (
 	"cloudenest_go/model"
 )
 
+func TestLivePhotoBindingResponseUsesStoredCreationTime(t *testing.T) {
+	for _, automatic := range []bool{false, true} {
+		t.Run(fmt.Sprintf("automatic=%t", automatic), func(t *testing.T) {
+			f := newFixture(t)
+			image := f.upload(t, f.alice, "clock-pair.jpg", []byte("clock still fixture"))
+			videoName := "clock-different-motion.mov"
+			if automatic {
+				videoName = "clock-pair.mov"
+			}
+			video := f.upload(t, f.alice, videoName, []byte("clock motion fixture"))
+			var created model.LivePhoto
+			if automatic {
+				// Upload already auto-pairs matching stems. Remove only this
+				// disposable pair so the explicit auto-bind response creates one.
+				var initial model.LivePhoto
+				if err := f.db.First(&initial, "image_file_id=?", image.ID).Error; err != nil {
+					t.Fatal(err)
+				}
+				f.json(t, "DELETE", fmt.Sprintf("/api/live-photos/%d", initial.ID), f.alice, nil, 200)
+				var response struct {
+					CreatedItems []model.LivePhoto `json:"created_items"`
+				}
+				decode(t, f.json(t, "POST", "/api/live-photos/auto-bind", f.alice,
+					map[string]any{"file_ids": []int64{image.ID, video.ID}}, 200), &response)
+				if len(response.CreatedItems) != 1 {
+					t.Fatal("explicit auto-bind did not create exactly one pair", len(response.CreatedItems))
+				}
+				created = response.CreatedItems[0]
+			} else {
+				var response struct{ Item model.LivePhoto }
+				decode(t, f.json(t, "POST", "/api/live-photos/bind", f.alice,
+					map[string]int64{"image_file_id": image.ID, "video_file_id": video.ID}, 200), &response)
+				created = response.Item
+			}
+			var stored model.LivePhoto
+			if err := f.db.First(&stored, created.ID).Error; err != nil {
+				t.Fatal(err)
+			}
+			if created.CreateTime.IsZero() || !created.CreateTime.Equal(stored.CreateTime) {
+				t.Fatalf("binding response creation time %s differs from stored time %s", created.CreateTime, stored.CreateTime)
+			}
+			var detail struct{ Item model.LivePhoto }
+			decode(t, f.json(t, "GET", fmt.Sprintf("/api/live-photos/%d", created.ID), f.alice, nil, 200), &detail)
+			if !detail.Item.CreateTime.Equal(created.CreateTime) {
+				t.Fatal("bind and subsequent detail disagree about creation time")
+			}
+		})
+	}
+}
+
 func TestLivePhotoConcurrentBindingAndBothSourcePermissions(t *testing.T) {
 	f := newFixture(t)
 	image := f.upload(t, f.alice, "manual-still.heif", []byte("live photo still fixture"))

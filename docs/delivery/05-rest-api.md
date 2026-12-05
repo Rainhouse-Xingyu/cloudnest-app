@@ -247,6 +247,8 @@ Report含state/config_id/observed_at/expected/registered/failed/pending及可选
 
 LivePhotoView：id/image_file_id/video_file_id/create_time及image_file/video_file。嵌套SimpleFile包含id/filename/parent_id/file_type/current_version/size/user_id/create_time/update_time，不是完整File。自动绑定按同目录/同主干和受支持图片/MOV规则，真实媒体解码/播放由客户端另做验证。源码：[媒体Handler](../../cloudnest_go/internal/handler/live_photo_handler.go)。
 
+手动新建与自动绑定的created_items均返回事务内重新读取的数据库创建时间，与随后详情一致；该时间不代表照片拍摄时间，不改历史记录或相机EXIF。修复前零时间响应及修复后真实数据库/原生验证见[绑定时间记录](../remediation/LIVE-PHOTO-CREATE-TIME.md)。
+
 ## 设置、容量与业务审计
 
 | 方法/路径 | 输入 | 成功响应及能力协商 |

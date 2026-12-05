@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "source_head": "a68d39038f1f90607a38df2f964ab2d4bd5b5760",
+  "source_head": "01e13f4cd759898446fb6fdca63a5a87cafacd51",
   "document_worktree_dirty": true,
-  "api_document_sha256": "dcc97b7decf49ff98c2c14c1f60ea108785a8b7afd6215616f5725bb555fed4f",
+  "api_document_sha256": "9119dc2416e15a5a4646b91fe9c4aa26d5fb7236eff4e00d24ba98da29428c50",
   "guard_script_sha256": "174d98cba34be70072d4657885c09adcb73e879ec2e6a1df3c281e84d5cc882d",
   "operation_rows": 111,
   "duplicate_rows": 0,
@@ -23,13 +23,15 @@
     "New server requires present token string and revision zero; existing endpoint immutable",
     "Completed upload receipt replay is separate from unfinished epoch verification",
     "Diagnostic rejects upstream bitmaps; runtime heartbeat can include them",
-    "Metadata quota capability negotiation, audit CSV receipts and runtime metrics scopes"
+    "Metadata quota capability negotiation, audit CSV receipts and runtime metrics scopes",
+    "Manual/automatic Live Photo creation rereads the database default timestamp inside the original transaction; no route/request/schema change."
   ],
-  "behavioral_evidence": "Existing real TLS/MySQL/Redis/native tests and exact commit CI remain separately recorded in foundation-ci.json and G10 acceptance. No new product behavior or fresh GUI/model/public-FRP test is claimed for documentation. New API/guard commit CI still to run.",
+  "behavioral_evidence": "01e13f4 full PR CI and push backend succeeded, bound in api-ci.json. Later real GUI/probe sessions are individually recorded in native-acceptance-20261204.json. The subsequent Live Photo timestamp fix has uncached red/green/MySQL-timezone/native Core-Go evidence in live-photo-time-validation.json. New commit CI remains separately pending.",
   "limits": [
     "111 rows with nonempty descriptions and source hashes do not certify every semantic detail.",
     "241 inputs are tracked/nonignored non-test Go/module sources including fixtures/platform/tagged files, not compiler dependencies.",
     "No production data/migration/credentials changed, no PR merged, deferred formal reviews unread.",
     "Full continuous demonstration and whole Goal audit remain open."
-  ]
+  ],
+  "api_source_anchors_sha256": "d3bee980dbee4e740a30e27708d92d69a7e5cde2ce655791242497ce3d2d352e"
 }

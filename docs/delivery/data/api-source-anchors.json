@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_head": "a68d39038f1f90607a38df2f964ab2d4bd5b5760",
+  "source_head": "01e13f4cd759898446fb6fdca63a5a87cafacd51",
   "scope": "Git tracked plus nonignored untracked non-test Go files under cloudnest_go plus module files; includes fixtures, platform/tagged files and commands; not a compiler dependency manifest. Existing integration/CI evidence is separately bound to its actual revision. Documentation prose is manually reviewed, not inferred to be behaviorally complete from these hashes.",
   "selection_go_excluding_test_suffix": true,
   "count": 241,
@@ -177,7 +177,7 @@
     "cloudnest_go/internal/storage/mysql/frp_reservation.go": "0e96d40765b3da23c526a1a2b5ef124848992667231501d78fed22100b29e382",
     "cloudnest_go/internal/storage/mysql/frp_server.go": "8c2f63a0595aec58e6228c4bb7615db64a7483d8964738945a4cc55e04081470",
     "cloudnest_go/internal/storage/mysql/frp_server_rotation.go": "c44f932edb0f56f522b6b2dd5846b6be1a6355579717ca0759034893c85ffea2",
-    "cloudnest_go/internal/storage/mysql/live_photo_repo.go": "03661613afb19cc2faeb4b94b41ddb73724d16418b0ea537beec4c43bdc508b3",
+    "cloudnest_go/internal/storage/mysql/live_photo_repo.go": "e78e1c93a8e2ddb44caeb67695de23db25acfddee24167226df611e1bc2d1d5a",
     "cloudnest_go/internal/storage/mysql/operation_log_cursor.go": "bd16bbae248aad0625b45b710cb1dc93052bb805d12aef6aa37332716dbccb98",
     "cloudnest_go/internal/storage/mysql/operation_log_repo.go": "d1118e12506e123ee625f3a580ff55a064d71ee89eb06d8e23172490a9cf5d2b",
     "cloudnest_go/internal/storage/mysql/permission_repo.go": "4ef4dd140868979de2b64fae1530f82a9273cd807d1c3466cdcee18ec0525329",
@@ -246,5 +246,7 @@
     "cloudnest_go/model/frp_server.go": "1b38890cd296dedf494e99188c18ea7e97d777de9f447d43a1f8e773921515c1",
     "cloudnest_go/model/models.go": "abbedd16e3380dc4993fdda054452a583223ef5ccf2911c5e50e19300247e8e2",
     "cloudnest_go/model/transfer.go": "3d6af18484ec24edb536e633d1e24fa1df3c3346503478c53bf551d831b266e2"
-  }
+  },
+  "source_worktree_dirty": true,
+  "subsequent_change": "Live Photo insert rereads MySQL defaults inside the original transaction; no route/schema/request changes. Red/green and native evidence separately recorded."
 }

@@ -6,6 +6,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"net/http"
@@ -18,6 +19,8 @@ import (
 	"time"
 
 	"cloudenest_go/internal/app"
+	"cloudenest_go/internal/config"
+	"cloudenest_go/internal/indexqueue"
 	"cloudenest_go/model"
 )
 
@@ -80,6 +83,18 @@ func TestMacOSNativeUIFixture(t *testing.T) {
 	if aiLive {
 		f.cfg.AIOllamaBaseURL = "http://127.0.0.1:11434"
 		f.cfg.AIEmbeddingModel = "qwen3-embedding:0.6b"
+		// Real manual acceptance uses the production new-install defaults, not
+		// disposableConfig's one-second provider-failure budget or old 4B
+		// protocol-fixture vision helper. Other integration fixtures retain them.
+		f.cfg.AIOCRModel = config.DefaultVisionModel
+		f.cfg.AIOllamaModel = config.DefaultGenerationModel
+		f.cfg.AITimeoutSec = 120
+		f.cfg.AIPDFBinDir = os.Getenv("CLOUDNEST_TEST_POPPLER_BIN")
+		guide, err := filepath.Abs("../../docs/delivery/11-deployment-guide.md")
+		if err != nil {
+			t.Fatal(err)
+		}
+		f.cfg.AIGuideDocPath = guide
 		f.router = fixtureRouter(app.NewContainer(f.cfg, f.db, f.rdb).NewRouter())
 	}
 	if os.Getenv("CLOUDNEST_NATIVE_UI_LARGE_FILE") == "1" {
@@ -318,23 +333,68 @@ func TestMacOSNativeUIFixture(t *testing.T) {
 		content := "数据库迁移方案：MySQL 升级前先备份，并验证迁移后的数据一致性。迁移失败时回滚到已验证的备份。"
 		file := f.upload(t, f.alice, "Project Atlas.md", []byte(content))
 		f.upload(t, f.bob, "Private Atlas.md", []byte(content))
-		worker := textWorker(t, f, f.cfg.AIOllamaBaseURL)
+		worker := textWorkerWithVision(t, f, f.cfg.AIOllamaBaseURL, f.cfg.AIOCRModel)
 		ctx, cancel := context.WithCancel(t.Context())
 		defer cancel()
 		for {
 			worked, err := worker.Step(ctx)
-			if err != nil {
+			var failure *indexqueue.Failure
+			if err != nil && !(worked && errors.As(err, &failure) && failure.Code == "unsupported_type" && !failure.Retryable) {
 				t.Fatal("real UI model indexing required", err)
 			}
 			if !worked {
 				break
 			}
 		}
+		// Mixed media includes a real MOV for Live Photo playback. It must keep
+		// its explicit unsupported terminal state; every other seeded file is a
+		// supported text/image and must have actual published model output.
+		var initialFiles []model.File
+		if err := f.db.Where("is_folder=0 AND is_deleted=0").Order("id").Find(&initialFiles).Error; err != nil {
+			t.Fatal(err)
+		}
+		var indexed, unsupported int
+		for _, seeded := range initialFiles {
+			job := readIndex(t, f, seeded.ID)
+			var documents, chunks int64
+			if err := f.db.Model(&model.AIIndexDocument{}).Where("file_id=?", seeded.ID).Count(&documents).Error; err != nil {
+				t.Fatal(err)
+			}
+			if err := f.db.Model(&model.AIIndexChunk{}).Where("file_id=?", seeded.ID).Count(&chunks).Error; err != nil {
+				t.Fatal(err)
+			}
+			if strings.EqualFold(filepath.Ext(seeded.Filename), ".mov") {
+				if job.Status != "failed" || job.ErrorCode != "unsupported_type" || documents != 0 || chunks != 0 {
+					t.Fatal("MOV indexing must fail explicitly without publishing results", seeded.ID, job.Status, job.ErrorCode)
+				}
+				unsupported++
+				continue
+			}
+			if job.Status != "done" || job.ErrorCode != "" || documents != 1 || chunks == 0 {
+				t.Fatal("supported UI seed was not indexed", seeded.ID, job.Status, job.ErrorCode, documents, chunks)
+			}
+			var document model.AIIndexDocument
+			if err := f.db.First(&document, "file_id=?", seeded.ID).Error; err != nil {
+				t.Fatal(err)
+			}
+			if document.Generation != job.Generation || document.SourceHash != job.SourceHash || document.EmbeddingModel != f.cfg.AIEmbeddingModel || len(document.ModelDigest) != 64 || int64(document.ChunkCount) != chunks {
+				t.Fatal("UI seed index provenance mismatch", seeded.ID)
+			}
+			if document.ExtractionKind == "image" && (document.VisionModel != f.cfg.AIOCRModel || len(document.VisionDigest) != 64 || document.VisualDescription == "") {
+				t.Fatal("UI image seed lacks actual vision output", seeded.ID)
+			}
+			indexed++
+		}
+		manifest["ai_initial_indexed_count"], manifest["ai_initial_unsupported_count"] = indexed, unsupported
+		t.Logf("Initial real model indexing verified: %d supported files published; %d MOV files explicitly unsupported", indexed, unsupported)
 		done := make(chan struct{})
 		go func() { defer close(done); worker.Run(ctx) }()
 		defer func() { cancel(); <-done }()
 		manifest["ai_file_id"] = file.ID
 		manifest["ai_model"] = f.cfg.AIEmbeddingModel
+		manifest["ai_vision_model"] = f.cfg.AIOCRModel
+		manifest["ai_generation_model"] = f.cfg.AIOllamaModel
+		manifest["ai_timeout_seconds"] = f.cfg.AITimeoutSec
 	}
 	if os.Getenv("CLOUDNEST_NATIVE_UI_PERMISSION_ADMIN") == "1" {
 		admin := model.Role{RoleName: "admin"}
@@ -361,7 +421,9 @@ func TestMacOSNativeUIFixture(t *testing.T) {
 	t.Logf("Native UI fixture ready: %s", filepath.Join(absolute, "fixture.json"))
 	ticker := time.NewTicker(250 * time.Millisecond)
 	defer ticker.Stop()
-	timeout := time.NewTimer(20 * time.Minute)
+	// Full manual delivery demonstration spans several separately authenticated
+	// views. This is fixture lifetime only, not any HTTP/model/lease deadline.
+	timeout := time.NewTimer(45 * time.Minute)
 	defer timeout.Stop()
 	for {
 		select {
