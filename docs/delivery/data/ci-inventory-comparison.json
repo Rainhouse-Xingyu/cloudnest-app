@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "artifact": 15791200095,
+  "run": 47238085798,
+  "head": "7fdbe204db9c647192f4bfefc0ee74e655532cac",
+  "checkout": "6c634c88420f0d6a98d6d100fd48d91c58a2a60c",
+  "checkout_dirty": false,
+  "archive_sha256": "0215e887bf355fc12bcdb1a4d1ba7fab55d1986835f4162fe26f7069d95541f3",
+  "raw_ci_inventory_sha256": "3620814025fea4739f9626a61809823dd53bc5e9e6b232d9c840077a95b20639",
+  "normalized_tables_exactly_equal": true,
+  "routes_exactly_equal": 111,
+  "migration_ledger_exactly_equal": true,
+  "selected_source_hashes_equal": true,
+  "model_program_checksum_equal": true,
+  "remaining_metadata_differences": [
+    {
+      "kind": "triggers",
+      "name": "cn_agent_device_change_v1",
+      "field": "definer",
+      "local": "cloudnest_test@127.0.0.1",
+      "ci": "cloudnest_test@%"
+    },
+    {
+      "kind": "triggers",
+      "name": "cn_agent_device_delete_v1",
+      "field": "definer",
+      "local": "cloudnest_test@127.0.0.1",
+      "ci": "cloudnest_test@%"
+    },
+    {
+      "kind": "triggers",
+      "name": "cn_agent_device_retire_v1",
+      "field": "definer",
+      "local": "cloudnest_test@127.0.0.1",
+      "ci": "cloudnest_test@%"
+    },
+    {
+      "kind": "triggers",
+      "name": "cn_agent_user_delete_v1",
+      "field": "definer",
+      "local": "cloudnest_test@127.0.0.1",
+      "ci": "cloudnest_test@%"
+    },
+    {
+      "kind": "triggers",
+      "name": "cn_agent_user_disable_v1",
+      "field": "definer",
+      "local": "cloudnest_test@127.0.0.1",
+      "ci": "cloudnest_test@%"
+    },
+    {
+      "kind": "routines",
+      "name": "cn_agent_trigger_check_v2",
+      "field": "definer",
+      "local": "cloudnest_test@127.0.0.1",
+      "ci": "cloudnest_test@%"
+    }
+  ],
+  "limits": "Read actual downloaded artifact, verified GitHub-reported archive SHA-256; tables/columns/indexes/physical FKs equal. Trigger/routine definitions and remaining metadata equal; original actual definer identities differ by private fixture account. Neither raw catalog was changed, production audit comparison not weakened. Receipt contains selected facts, not raw archive/export. Artifact has external retention."
+}

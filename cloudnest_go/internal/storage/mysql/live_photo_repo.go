@@ -102,6 +102,11 @@ func insertLivePhoto(tx *gorm.DB, uid, imageID, videoID int64, automatic bool) (
 		}
 		return model.LivePhoto{}, err
 	}
+	// MySQL applies CURRENT_TIMESTAMP, but Create only fills the generated ID.
+	// Return the stored value for manual and automatic binding responses alike.
+	if err := tx.First(&row, row.ID).Error; err != nil {
+		return model.LivePhoto{}, err
+	}
 	return row, nil
 }
 

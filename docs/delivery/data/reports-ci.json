@@ -1,0 +1,163 @@
+{
+  "schema": 1,
+  "head": "a68d39038f1f90607a38df2f964ab2d4bd5b5760",
+  "base": "a2d60ec7a3d552265c4346decbe343d32fce1a4f",
+  "pr": 12,
+  "merge_checkouts": [
+    "0cb6b4566bbe9dd629a2fa8d563afa9dcd519963"
+  ],
+  "runs": {
+    "pr_backend": 47269186660,
+    "pr_native": 47269186798,
+    "push_backend": 47269179124
+  },
+  "raw_pr_job_logs_read": 12,
+  "jobs": [
+    {
+      "id": 144827287904,
+      "name": "model-schema-baseline",
+      "conclusion": "success"
+    },
+    {
+      "id": 144827288095,
+      "name": "agent-native",
+      "conclusion": "success"
+    },
+    {
+      "id": 144827288111,
+      "name": "vulnerabilities",
+      "conclusion": "success"
+    },
+    {
+      "id": 144827288139,
+      "name": "workspace-upgrade",
+      "conclusion": "success"
+    },
+    {
+      "id": 144827288151,
+      "name": "heif-native",
+      "conclusion": "success"
+    },
+    {
+      "id": 144827288229,
+      "name": "agent-keychain",
+      "conclusion": "success"
+    },
+    {
+      "id": 144827288294,
+      "name": "Server and Agent release (ubuntu-latest)",
+      "conclusion": "success"
+    },
+    {
+      "id": 144827288306,
+      "name": "build-test",
+      "conclusion": "success"
+    },
+    {
+      "id": 144827288328,
+      "name": "pdf-native",
+      "conclusion": "success"
+    },
+    {
+      "id": 144827288343,
+      "name": "Server and Agent release (macos-latest)",
+      "conclusion": "success"
+    },
+    {
+      "id": 144827288002,
+      "name": "macOS client (xcode-27)",
+      "conclusion": "success"
+    },
+    {
+      "id": 144827288545,
+      "name": "macOS client (macos-26)",
+      "conclusion": "success"
+    }
+  ],
+  "backend_checks": [
+    {
+      "command": "./scripts/test-integration.sh",
+      "verbose_pass_markers": 410,
+      "verbose_skip_markers": 0,
+      "verbose_fail_markers": 0,
+      "packages": [
+        "ok  \tcloudenest_go/integration\t642.380s"
+      ]
+    },
+    {
+      "command": "./scripts/test-transfer-network.sh",
+      "verbose_pass_markers": 2,
+      "verbose_skip_markers": 0,
+      "verbose_fail_markers": 0,
+      "packages": [
+        "ok  \tcloudenest_go/integration\t98.860s"
+      ]
+    },
+    {
+      "command": "./scripts/test-ai-search.sh",
+      "verbose_pass_markers": 50,
+      "verbose_skip_markers": 0,
+      "verbose_fail_markers": 0,
+      "packages": [
+        "ok  \tcloudenest_go/integration\t126.721s"
+      ]
+    },
+    {
+      "command": "go test -tags=integration,performance -run '^$' ./integration",
+      "verbose_pass_markers": 0,
+      "verbose_skip_markers": 0,
+      "verbose_fail_markers": 0,
+      "packages": [
+        "ok  \tcloudenest_go/integration\t0.007s [no tests to run]"
+      ]
+    },
+    {
+      "command": "go test -tags=integration,aimodel,aieval,heifmodel -run '^TestAIEvaluationResponsePagination$' ./integration",
+      "verbose_pass_markers": 0,
+      "verbose_skip_markers": 0,
+      "verbose_fail_markers": 0,
+      "packages": [
+        "ok  \tcloudenest_go/integration\t0.007s"
+      ]
+    },
+    {
+      "command": "go test -tags=integration,aimodel,modelload -run '^$' ./integration",
+      "verbose_pass_markers": 0,
+      "verbose_skip_markers": 0,
+      "verbose_fail_markers": 0,
+      "packages": [
+        "ok  \tcloudenest_go/integration\t0.007s [no tests to run]"
+      ]
+    }
+  ],
+  "native": [
+    {
+      "job": 144827288002,
+      "runner": "xcode-27",
+      "native_seconds": 283.194,
+      "non_utc_seconds": 24.087,
+      "release": true,
+      "harness": true,
+      "zip_and_seven_guards": true,
+      "dmg_private_install_and_five_guards": true
+    },
+    {
+      "job": 144827288545,
+      "runner": "macos-26",
+      "native_seconds": 218.02,
+      "non_utc_seconds": 21.895,
+      "release": true,
+      "harness": true,
+      "zip_and_seven_guards": true,
+      "dmg_private_install_and_five_guards": true
+    }
+  ],
+  "push_status": "success; all ten job summaries verified, raw push logs not read",
+  "push_native": "Not triggered for this documentation-only push; PR retains Go changes from earlier G11 commit and runs both native jobs.",
+  "limits": [
+    "Selected evidence from full PR logs, not verbatim raw log files or hashes",
+    "No new GUI, model inference or public FRP success claimed",
+    "New REST commit 01e13f4 CI remains separately bound",
+    "Goal and continuous demonstration open; deferred formal reviews unread, no PR merged"
+  ]
+}

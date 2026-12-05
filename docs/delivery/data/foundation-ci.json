@@ -1,0 +1,330 @@
+{
+  "schema": 1,
+  "head": "7fdbe204db9c647192f4bfefc0ee74e655532cac",
+  "merge": "6c634c88420f0d6a98d6d100fd48d91c58a2a60c",
+  "pr": 12,
+  "base": "a2d60ec7a3d552265c4346decbe343d32fce1a4f",
+  "pr_runs": [
+    47238085798,
+    47238085754
+  ],
+  "raw_pr_logs_read": 12,
+  "pr_jobs": [
+    {
+      "id": 144722276730,
+      "name": "agent-keychain",
+      "conclusion": "success"
+    },
+    {
+      "id": 144722276881,
+      "name": "vulnerabilities",
+      "conclusion": "success"
+    },
+    {
+      "id": 144722276904,
+      "name": "agent-native",
+      "conclusion": "success"
+    },
+    {
+      "id": 144722276945,
+      "name": "heif-native",
+      "conclusion": "success"
+    },
+    {
+      "id": 144722276972,
+      "name": "Server and Agent release (macos-latest)",
+      "conclusion": "success"
+    },
+    {
+      "id": 144722277061,
+      "name": "model-schema-baseline",
+      "conclusion": "success"
+    },
+    {
+      "id": 144722277078,
+      "name": "pdf-native",
+      "conclusion": "success"
+    },
+    {
+      "id": 144722277097,
+      "name": "workspace-upgrade",
+      "conclusion": "success"
+    },
+    {
+      "id": 144722277225,
+      "name": "build-test",
+      "conclusion": "success"
+    },
+    {
+      "id": 144722277250,
+      "name": "Server and Agent release (ubuntu-latest)",
+      "conclusion": "success"
+    },
+    {
+      "id": 144722276065,
+      "name": "macOS client (xcode-27)",
+      "conclusion": "success"
+    },
+    {
+      "id": 144722276383,
+      "name": "macOS client (macos-26)",
+      "conclusion": "success"
+    }
+  ],
+  "backend_checks": [
+    {
+      "command": "./scripts/test-integration.sh",
+      "passed": 410,
+      "skipped": 0,
+      "failed": 0,
+      "package_lines": [
+        "ok  \tcloudenest_go/integration\t525.866s"
+      ]
+    },
+    {
+      "command": "./scripts/test-transfer-network.sh",
+      "passed": 2,
+      "skipped": 0,
+      "failed": 0,
+      "package_lines": [
+        "ok  \tcloudenest_go/integration\t98.017s"
+      ]
+    },
+    {
+      "command": "./scripts/test-ai-search.sh",
+      "passed": 50,
+      "skipped": 0,
+      "failed": 0,
+      "package_lines": [
+        "ok  \tcloudenest_go/integration\t102.989s"
+      ]
+    },
+    {
+      "command": "go test -tags=integration,performance -run '^$' ./integration",
+      "package_lines": [
+        "ok  \tcloudenest_go/integration\t0.007s [no tests to run]"
+      ],
+      "verbose_marker_counts_only": {
+        "pass": 0,
+        "skip": 0,
+        "fail": 0
+      },
+      "scope": "Compile-only when -run ^$; pagination command executes its named case without verbose per-test markers."
+    },
+    {
+      "command": "go test -tags=integration,aimodel,aieval,heifmodel -run '^TestAIEvaluationResponsePagination$' ./integration",
+      "package_lines": [
+        "ok  \tcloudenest_go/integration\t0.007s"
+      ],
+      "verbose_marker_counts_only": {
+        "pass": 0,
+        "skip": 0,
+        "fail": 0
+      },
+      "scope": "Compile-only when -run ^$; pagination command executes its named case without verbose per-test markers."
+    },
+    {
+      "command": "go test -tags=integration,aimodel,modelload -run '^$' ./integration",
+      "package_lines": [
+        "ok  \tcloudenest_go/integration\t0.007s [no tests to run]"
+      ],
+      "verbose_marker_counts_only": {
+        "pass": 0,
+        "skip": 0,
+        "fail": 0
+      },
+      "scope": "Compile-only when -run ^$; pagination command executes its named case without verbose per-test markers."
+    }
+  ],
+  "new_checks": {
+    "delivery_structure": "40 tables, 310 columns, 107 indexes, 3 physical keys, 48 logical ER links",
+    "actual_routes": 111,
+    "actual_production_export": {
+      "tables": 40,
+      "physical_foreign_keys": 3,
+      "routes": 111,
+      "source": "6c634c88420f0d6a98d6d100fd48d91c58a2a60c",
+      "dirty": false,
+      "case_seconds": 1.74,
+      "package_seconds": 2.773
+    }
+  },
+  "native": [
+    {
+      "job": 144722276383,
+      "platform": "macos-26",
+      "real_native_seconds": 239.529,
+      "non_utc_seconds": 20.88,
+      "release": true,
+      "harness": true,
+      "zip_roundtrip_and_seven_guards": true,
+      "actual_dmg_private_install_and_five_guards": true
+    },
+    {
+      "job": 144722276065,
+      "platform": "xcode-27",
+      "real_native_seconds": 264.736,
+      "non_utc_seconds": 20.506,
+      "release": true,
+      "harness": true,
+      "zip_roundtrip_and_seven_guards": true,
+      "actual_dmg_private_install_and_five_guards": true
+    }
+  ],
+  "vulnerabilities": {
+    "called_symbols": 0,
+    "imported_packages": 0,
+    "required_module_uncalled": 3
+  },
+  "push": {
+    "native": {
+      "run": 47237987931,
+      "conclusion": "success",
+      "raw_logs_read": false
+    },
+    "backend": {
+      "run": 47237987848,
+      "first_conclusion": "cancelled",
+      "rerun_failed_jobs_requested": true,
+      "last_observed": "completed",
+      "conclusion": "success",
+      "retry_jobs": [
+        {
+          "id": 144820951669,
+          "name": "pdf-native",
+          "conclusion": "success"
+        },
+        {
+          "id": 144820951998,
+          "name": "heif-native",
+          "conclusion": "success"
+        },
+        {
+          "id": 144820952001,
+          "name": "build-test",
+          "conclusion": "success"
+        },
+        {
+          "id": 144820952029,
+          "name": "Server and Agent release (ubuntu-latest)",
+          "conclusion": "success"
+        },
+        {
+          "id": 144820952040,
+          "name": "Server and Agent release (macos-latest)",
+          "conclusion": "success"
+        },
+        {
+          "id": 144820952049,
+          "name": "agent-native",
+          "conclusion": "success"
+        },
+        {
+          "id": 144820952069,
+          "name": "workspace-upgrade",
+          "conclusion": "success"
+        },
+        {
+          "id": 144820952109,
+          "name": "vulnerabilities",
+          "conclusion": "success"
+        },
+        {
+          "id": 144820952173,
+          "name": "model-schema-baseline",
+          "conclusion": "success"
+        },
+        {
+          "id": 144820952339,
+          "name": "agent-keychain",
+          "conclusion": "success"
+        }
+      ],
+      "raw_retry_logs_read": [
+        144820952001,
+        144820952173,
+        144820951669
+      ],
+      "checks": [
+        {
+          "command": "./scripts/test-integration.sh",
+          "verbose_pass_markers": 410,
+          "verbose_skip_markers": 0,
+          "verbose_fail_markers": 0,
+          "package_lines": [
+            "ok  \tcloudenest_go/integration\t477.507s"
+          ]
+        },
+        {
+          "command": "./scripts/test-transfer-network.sh",
+          "verbose_pass_markers": 2,
+          "verbose_skip_markers": 0,
+          "verbose_fail_markers": 0,
+          "package_lines": [
+            "ok  \tcloudenest_go/integration\t97.568s"
+          ]
+        },
+        {
+          "command": "./scripts/test-ai-search.sh",
+          "verbose_pass_markers": 50,
+          "verbose_skip_markers": 0,
+          "verbose_fail_markers": 0,
+          "package_lines": [
+            "ok  \tcloudenest_go/integration\t89.013s"
+          ]
+        },
+        {
+          "command": "go test -tags=integration,performance -run '^$' ./integration",
+          "verbose_pass_markers": 0,
+          "verbose_skip_markers": 0,
+          "verbose_fail_markers": 0,
+          "package_lines": [
+            "ok  \tcloudenest_go/integration\t0.005s [no tests to run]"
+          ]
+        },
+        {
+          "command": "go test -tags=integration,aimodel,aieval,heifmodel -run '^TestAIEvaluationResponsePagination$' ./integration",
+          "verbose_pass_markers": 0,
+          "verbose_skip_markers": 0,
+          "verbose_fail_markers": 0,
+          "package_lines": [
+            "ok  \tcloudenest_go/integration\t0.006s"
+          ]
+        },
+        {
+          "command": "go test -tags=integration,aimodel,modelload -run '^$' ./integration",
+          "verbose_pass_markers": 0,
+          "verbose_skip_markers": 0,
+          "verbose_fail_markers": 0,
+          "package_lines": [
+            "ok  \tcloudenest_go/integration\t0.005s [no tests to run]"
+          ]
+        }
+      ],
+      "production_inventory": {
+        "source": "7fdbe204db9c647192f4bfefc0ee74e655532cac",
+        "dirty": false,
+        "tables": 40,
+        "foreign_keys": 3,
+        "routes": 111,
+        "package_seconds": 2.26
+      }
+    }
+  },
+  "branch_creation_parent_push": {
+    "head": "a2d60ec7a3d552265c4346decbe343d32fce1a4f",
+    "run": 47238000770,
+    "conclusion": "failure",
+    "pdf_job": 144722747891,
+    "scope": "separate branch-creation push, not G11 head",
+    "actual_error": "golang.org/x/sys@v0.49.0: Get https://proxy.golang.org/golang.org/x/sys/@v/v0.49.0.zip: dial tcp: lookup proxy.golang.org on 127.0.0.53:53: server misbehaving",
+    "test_body_executed": false
+  },
+  "limits": [
+    "Selected facts from full PR raw logs, not verbatim full log copies or hashes",
+    "No real Ollama inference or fresh GUI proven by these CI runs",
+    "No merge or deferred formal Review read",
+    "Both exact-head push workflows success after retry; all 12 PR logs plus three backend retry logs read, native push raw logs not read."
+  ],
+  "inventory_artifact_comparison": "ci-inventory-comparison.json"
+}

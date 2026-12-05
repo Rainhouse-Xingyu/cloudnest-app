@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "product_head": "a2d60ec7a3d552265c4346decbe343d32fce1a4f",
+  "branch": "codex/g11-delivery",
+  "source_dirty_at_local_tests": true,
+  "scope": "First three delivery drafts and new inventory/structure tools; remaining nine materials and final demonstration open. No production database or user data accessed. No PR merged or deferred formal reviews read.",
+  "checks": {
+    "contract_cli_race": {
+      "passed": true,
+      "package_seconds": 2.727,
+      "cases": "actual registration without environment/filesystem state; full match; missing, duplicate, unknown, trailing and oversized inventories rejected"
+    },
+    "production_inventory": {
+      "passed": true,
+      "package_seconds": 2.512,
+      "tables": 40,
+      "columns": 310,
+      "indexes_distinct": 107,
+      "foreign_keys": 3,
+      "routes": 111,
+      "route_registration_preserved_schema": true,
+      "raw_export_sha256": "97796ea8bac30e14120b738ecb14c1592c571fbfa571d2cd8154305cd6152e12"
+    },
+    "large_file": {
+      "passed": true,
+      "case_seconds": 251.34,
+      "package_seconds": 254.212,
+      "report": "../remediation/MACOS-LARGE-FILE-A2D60EC-20261204.json",
+      "source_selection_before_after_equal": true,
+      "selected_count": 632,
+      "limit": "not compiler dependency manifest; no fresh GiB GUI claim"
+    },
+    "diagrams": {
+      "actual_render": "AppKit NSImage to explicit 1600x1080 bitmap, visually inspected both final SVGs",
+      "limit": "Quick Look square thumbnail crop was unsuitable; full-frame previews used",
+      "svg_sha256": {
+        "architecture.svg": "dd0082b2e857adcb8ed218b0ed47ca69338ebd91590ba7815fde745ea6b8323e",
+        "storage-foreign-keys.svg": "a566265145bb20c35c7a9a2763f3454f2d79dd3c8c5c1a6989ab6711799a2b44"
+      }
+    },
+    "structure_guard": {
+      "passed": true,
+      "logical_links": 48,
+      "tables": 40,
+      "columns": 310,
+      "indexes_distinct": 107,
+      "foreign_keys": 3,
+      "corrected_document_errors": [
+        "workspace.root_file_id uniqueness",
+        "live_photo.image_file_id uniqueness",
+        "live_photo.video_file_id uniqueness"
+      ],
+      "limit": "Does not certify complete API bodies or final materials"
+    },
+    "go_vet_build": {
+      "passed": true,
+      "command": "make check",
+      "scope": "go vet ./... and go build ./..."
+    }
+  },
+  "local_log_sha256": {
+    "/tmp/cloudnest-g11-contract-cli-20261204.log": "269db981182ea606af455ee4a877d0e878121e142d019857b42d9de0299fde77",
+    "/tmp/cloudnest-g11-contract-check-20261204.log": "ab7efb44be95f89d7ab71a00d732a5fda2aabd521b9f8810a56c296176b5fbea",
+    "/tmp/cloudnest-g11-foundation-production-20261204.log": "84b1cdaa092c6feaf081c3133ba8dd4c97f92219bac301f450404da3080c9442",
+    "/tmp/cloudnest-g11-final-largefile-20261204.log": "2ad7ca5690166579c75326f030aa5f4429b9f028edac17ff6adfc72e1bad2b46",
+    "/tmp/cloudnest-g11-diagram-appkit-final-20261203.log": "66ba883f882ef4f00820388820048cb0c397307c0f90eb95bf2981f13c2a3687",
+    "/tmp/cloudnest-g11-foundation-make-check-20261204.log": "e26cc5093c501cf4045601064b48d9cd8e8ce1fe0c1dfab11ee95fcd6e2bf954"
+  },
+  "log_retention": "Paths/hashes identify private local logs; this receipt is selected evidence, not durable copies of full logs. CI exports future actual inventory as an artifact."
+}

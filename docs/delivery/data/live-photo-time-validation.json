@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "source_head": "01e13f4cd759898446fb6fdca63a5a87cafacd51",
+  "worktree_dirty": true,
+  "product_file": "cloudnest_go/internal/storage/mysql/live_photo_repo.go",
+  "product_sha256": "e78e1c93a8e2ddb44caeb67695de23db25acfddee24167226df611e1bc2d1d5a",
+  "regression_test": "TestLivePhotoBindingResponseUsesStoredCreationTime",
+  "red": {
+    "manual_and_auto_failed": true,
+    "error": "binding response creation time 0001-01-01 00:00:00 +0000 UTC differs from stored time 2026-12-04 12:45:15 +0000 UTC",
+    "case_seconds": 1.25,
+    "package_seconds": 3.111
+  },
+  "green": {
+    "top_level_pass": 6,
+    "skip": 0,
+    "fail": 0,
+    "package_seconds": 22.386,
+    "includes_actual_native_media": true
+  },
+  "non_utc_mysql": {
+    "default_time_zone": "+08:00",
+    "case_seconds": 1.27,
+    "package_seconds": 2.943,
+    "manual_and_auto_pass": true
+  },
+  "unit_race": "Three selected packages returned cached success; not represented as fresh unit execution. Fresh integration/native cases above are uncached.",
+  "tagged_vet": "Passed integration and mysql storage packages",
+  "source_inputs_unchanged_during_green": true,
+  "log_sha256": {
+    "red": "05fa991a0a7f3f83d2ad3178873263aaf36041310c2bc69b55c0090228e176b8",
+    "green": "9a0e846a521a71c9d5d67e94cf38e93097cfdf5c3796ae90edd2318d1457609c",
+    "zone": "bafa0c286aa2068c62296677bcc71d341576a07c1b36e5f845d65d9693927498",
+    "units": "877b1a1dcf6e1850f6d82bfdc429487980ba0b7ad171c22d27df3baf87e28984",
+    "vet": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "limits": [
+    "Disposable MySQL/Redis only; no production schema/data changes.",
+    "Native UI sessions predate this timestamp fix; actual native Core/Go media regression is separately rerun after fix.",
+    "Full CI for the new commit remains pending; api-ci.json binds the earlier 01e13f4 commit."
+  ]
+}

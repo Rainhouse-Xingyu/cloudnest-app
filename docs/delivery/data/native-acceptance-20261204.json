@@ -1,0 +1,563 @@
+{
+  "schema": 1,
+  "source_head": "01e13f4cd759898446fb6fdca63a5a87cafacd51",
+  "manual_fixture_dirty": true,
+  "source_scope": "rg-visible Go Swift C headers SQL modules and two backend/network runners; not actual compiler dependency graph",
+  "source_input_count": 632,
+  "source_manifest_sha256": "74229e398a38dd11fb64352439d699eacfe5ec574f22f33ce4d4708637a80c0d",
+  "source_inputs_changed_during_sessions": false,
+  "manual_fixture_sha256": "8da5fd2ee2e76a08ffbd5786496f2238ab94c3384545f96fd296d5fccb4db188",
+  "backend_runner_sha256": "3848c7902c1768cc95c4b6d424a04b0a4870f3279d6da3bc800ca6b891727120",
+  "initial_setup_failure": {
+    "passed": false,
+    "scope": "Initial combined manual fixture; unsupported MOV indexing aborted before manifest/GUI, not a model or GUI success",
+    "fixture_directory": "/tmp/cloudnest-native-ui-g11-demo-N0bFnD",
+    "source_before": "/tmp/cloudnest-g11-demo-final-before-20261204.json",
+    "log_sha256": "9e9ba405734a209cc4daa7381fd6bc741987ea7861e51d5df297a918968762c5",
+    "actual_error": "real UI model indexing required AI index processing failed: unsupported_type",
+    "case_seconds": 20.76,
+    "manifest_created": false,
+    "cleanup": {
+      "forced_stop": false,
+      "stopped": true,
+      "utc": "2026-12-04T05:13:16.798626Z"
+    }
+  },
+  "first_partial_session": {
+    "started_utc": "2026-12-04T05:21:42.525695+00:00",
+    "head": "01e13f4cd759898446fb6fdca63a5a87cafacd51",
+    "scope": "Isolated pinned-TLS native UI entry using shipping App/Core views, memory session and disposable DB; not production Keychain/system-trust joint login",
+    "source_before": "/tmp/cloudnest-g11-demo-mixed-before-20261204.json",
+    "fixture_directory": "/tmp/cloudnest-native-ui-g11-mixed-AO6Lug",
+    "origin": "https://127.0.0.1:65115",
+    "certificate_sha256": "468174fd18ae990a0a1e10568e30f9819a8acd23224c319f4ec3eb4f6f2980d9",
+    "model_outputs_verified": {
+      "ai_initial_indexed_count": 8,
+      "ai_initial_unsupported_count": 1,
+      "ai_model": "qwen3-embedding:0.6b",
+      "ai_vision_model": "qwen3-vl:2b-instruct",
+      "ai_generation_model": "qwen3-vl:2b-instruct",
+      "ai_timeout_seconds": 120
+    },
+    "models": [
+      {
+        "name": "qwen3-vl:2b-instruct",
+        "digest": "afc393e3572c07db0bc84aa460d928a16c75f3fbb9ca9e0dccc4fbd2dafb573e",
+        "size": 1930568531
+      },
+      {
+        "name": "qwen3-embedding:0.6b",
+        "digest": "ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d",
+        "size": 639150858
+      }
+    ],
+    "sw_vers": "ProductName:\t\tmacOS\nProductVersion:\t\t27.2.1\nBuildVersion:\t\t26B131\n",
+    "hardware": "Apple M2\n8589934592\n",
+    "steps": [
+      {
+        "recorded_utc": "2026-12-04T05:25:21.291763+00:00",
+        "step": "login",
+        "observed": "Real pinned HTTPS Alice login; server https://127.0.0.1:65115; shipping view with private memory vault"
+      },
+      {
+        "recorded_utc": "2026-12-04T05:25:21.291763+00:00",
+        "step": "files",
+        "observed": "Created G11 Native Demo folder; native file panel selected Demo Alpha.txt and Demo Beta.md together, list published sizes 49 and 66 bytes; Command multi-selection inspector showed 2; Project filter removed previous selection and disabled download. This run used file panel, not Finder drag."
+      },
+      {
+        "recorded_utc": "2026-12-04T05:25:21.291763+00:00",
+        "step": "preview",
+        "observed": "Actual Quick Look displayed the 78-byte backend Preview.txt body; screenshot observed via CUA"
+      },
+      {
+        "recorded_utc": "2026-12-04T05:25:21.291763+00:00",
+        "step": "versions",
+        "observed": "Actual version upload based on v2 appended v3 at 63 bytes with submitted description; restoring v1 appended v4 at 25 bytes; table retained versions 1 through 4. Old-window 409 not yet exercised in this continuous run."
+      },
+      {
+        "recorded_utc": "2026-12-04T05:25:21.291763+00:00",
+        "step": "version-download",
+        "bytes": 25,
+        "sha256": "894be253157d677ae957d79f3534e60baff2752a6e785ec06ae048d61dba658e",
+        "expected_bytes_match": true,
+        "path": "/tmp/cloudnest-native-ui-g11-mixed-AO6Lug/Demo files/History version 1.txt"
+      },
+      {
+        "recorded_utc": "2026-12-04T05:27:18.296278+00:00",
+        "step": "frp-deploy-and-bytes",
+        "gui_command": "d0851667275d5e2645e59c6b4f4db4d7",
+        "gui_receipt": "success / ok, one attempt",
+        "probes": [
+          {
+            "protocol": "tcp",
+            "target": "127.0.0.1:65121",
+            "host": "127.0.0.1",
+            "sni": null,
+            "path": "/g11-tcp-1be4ab0f0a79f78b85d753fb346439da",
+            "status": 200,
+            "response_sha256": "b9154984cf39b7621ff95374a3c3ab83d6fb6198d4d114bfcb1172d5f64162c4",
+            "exact_nonce_body": true,
+            "tls_verified": false
+          },
+          {
+            "protocol": "http",
+            "target": "127.0.0.1:65119",
+            "host": "example.com",
+            "sni": null,
+            "path": "/g11-http-1be4ab0f0a79f78b85d753fb346439da",
+            "status": 200,
+            "response_sha256": "214c3d4a0ffef6210ab85576d7567bfda5aaffe4d26912b14922143cd084afc9",
+            "exact_nonce_body": true,
+            "tls_verified": false
+          },
+          {
+            "protocol": "https",
+            "target": "127.0.0.1:65120",
+            "host": "example.com",
+            "sni": "example.com",
+            "path": "/g11-https-1be4ab0f0a79f78b85d753fb346439da",
+            "status": 200,
+            "response_sha256": "6a053135970171158bf814503966941293ecf6d961a5580b74d824b325322004",
+            "exact_nonce_body": true,
+            "tls_verified": true
+          }
+        ],
+        "scope": "Actual GUI deployment plus independent exact-byte network probes; loopback, not new public-server acceptance"
+      },
+      {
+        "recorded_utc": "2026-12-04T05:28:16.679264+00:00",
+        "step": "AI-query-and-rebuild",
+        "observed": "GUI hybrid query returned Project Atlas.md with real migration snippet and just-uploaded Demo Beta.md with English semantic snippet; Bob private text absent. Index list showed MOV unsupported. GUI confirmed Project Atlas rebuild, observed pending then refreshed current available with one chunk. No source mutation/provider-outage scenario yet."
+      },
+      {
+        "recorded_utc": "2026-12-04T05:28:16.679264+00:00",
+        "step": "frp-stop",
+        "gui_command": "126eb68db93d2f590cd2de4dcecba738",
+        "gui_receipt": "success / ok, one attempt",
+        "tcp_target": "127.0.0.1:65121",
+        "connection_refused": true,
+        "scope": "Stop only; not forget_config or occupation release"
+      },
+      {
+        "recorded_utc": "2026-12-04T05:33:33.011367+00:00",
+        "step": "file-collaboration",
+        "target_file_id": 1,
+        "observed": "Bob initial personal list 2 files; Alice read grant made Preview.txt visible on Bob refresh (3). Bob attempted real new-version upload, server denied and history cleared/disabled; GUI also retained queued-transfer notice. Alice changed read to write with old-value confirmation. Bob refreshed, uploaded same 63-byte sample as version 2, creator Bob. Alice revoked; Bob old history refresh denied/cleared; file-list refresh removed target/selection/inspector (2 remain).",
+        "limits": "Current read-grant UI offers version upload until server denial; no client capability precheck claimed. Failed/old success notice remains beside denial, recorded for final usability audit."
+      },
+      {
+        "recorded_utc": "2026-12-04T05:33:33.011367+00:00",
+        "step": "workspace",
+        "workspace_id": 3,
+        "observed": "Legacy null-root workspace open-files disabled; new G11 Team Workspace created dedicated root. Alice added Bob viewer; Bob root read-only, upload/new-folder disabled. Alice promoted to editor; Bob reloaded spaces list and reopened root; created actual Created by Bob editor folder. Owner removed Bob; old root refresh denied and cleared item; spaces-list refresh removed workspace.",
+        "limits": "File refresh keeps explicitly labelled last-read role; roles reloaded through spaces list, no push permission-update claim."
+      },
+      {
+        "recorded_utc": "2026-12-04T12:11:16.175319+00:00",
+        "step": "live-photo",
+        "observed": "GUI linked image 5 to actual MOV 6; PHLivePhoto system decode succeeded with LIVE badge; play button produced currently-playing text and visible moving-square displacement in screenshot. Synthetic but real media, not placeholder MOV. Read-only unbind not yet repeated in this session."
+      },
+      {
+        "recorded_utc": "2026-12-04T12:11:16.175567+00:00",
+        "step": "share-partial",
+        "observed": "Created Demo Alpha.txt share: 1 hour, 2 downloads, passcode required. Copied link through GUI into Bob anonymous receiver, verified target-origin confirmation; wrong passcode rejected without file details. Correct passcode/download/revoke not completed before fixture expiry."
+      }
+    ],
+    "app": {
+      "path": "/tmp/cloudnest-native-ui-build-6omlubk4/CloudNest Native UI.app",
+      "bundle_id": "org.cloudnest.macos.native-ui-test.8a274d0bbebd4e27ab0f9d5658a84a45",
+      "executable_sha256": "aeb58c1f6efa38a465a0c452550deb84c2deea475120d65d32bb5bcfe4f59319",
+      "build_log": "/tmp/cloudnest-g11-demo-mixed-ui-build-20261204.log"
+    },
+    "terminal": {
+      "passed": false,
+      "reason": "45-minute manual fixture expired during interruption; cannot claim uninterrupted complete demonstration",
+      "case_seconds": 2728.6,
+      "package_seconds": 2729.291,
+      "cleanup": {
+        "forced_stop": false,
+        "stopped": true,
+        "utc": "2026-12-04T06:05:55.691162Z"
+      },
+      "source_after": "/tmp/cloudnest-g11-demo-mixed-after-20261204.json",
+      "source_inputs_changed": false,
+      "log_sha256": "a6789e777b9e24d818f3aec0bd72ceca69d1757d7613495b28cca9d8498650d3"
+    }
+  },
+  "second_session": {
+    "schema": 1,
+    "started_utc": "2026-12-04T12:13:04.751644+00:00",
+    "head": "01e13f4cd759898446fb6fdca63a5a87cafacd51",
+    "source_bytes_before": "/tmp/cloudnest-g11-demo-mixed-before-20261204.json",
+    "source_bytes_match_after_first_session": true,
+    "fixture_directory": "/tmp/cloudnest-native-ui-g11-resume-M5trYa",
+    "origin": "https://127.0.0.1:51988",
+    "scope": "Second isolated native UI session after prior fixture expired; cannot concatenate as one uninterrupted session",
+    "apps": [
+      {
+        "role": "Alice",
+        "path": "/tmp/cloudnest-native-ui-g11-resume-M5trYa/Alice Native UI.app",
+        "bundle_id": "org.cloudnest.macos.native-ui-test.g11.2d4124cab55640f4a774725ea1f20099",
+        "binary_sha256": "a10dee7b853ce44d29d49df0447e8beefd5bc59c1234b716451e88296adfd6e2"
+      },
+      {
+        "role": "Bob",
+        "path": "/tmp/cloudnest-native-ui-g11-resume-M5trYa/Bob Native UI.app",
+        "bundle_id": "org.cloudnest.macos.native-ui-test.g11.72b2fd07c9d841f784a2cb3d30418f5d",
+        "binary_sha256": "0a4bee9a15ba55e20e4e830b76a0a18dac6553cc15f40e1d171656bd88e08f62"
+      }
+    ],
+    "initial_supported_indexed": 8,
+    "initial_unsupported_MOV": 1,
+    "steps": [
+      {
+        "recorded_utc": "2026-12-04T12:17:12.423669+00:00",
+        "step": "share-full-lifecycle",
+        "observed": "GUI created share (1 hour, 2 downloads, required passcode); receiver remained unlogged. Target origin confirmed. Details showed count 0; actual verified download saved 49 bytes; owner list count 1/2. Revoked via owner GUI; recipient reread refused and removed details/download control. Wrong-passcode path preserved separately in prior session.",
+        "download_bytes": 49,
+        "sha256": "eb97264550a743b7a08bee8e492319d0526063555b2f08c1efae74ad50933fa2",
+        "source_bytes_equal": true,
+        "request_observations": [
+          {
+            "authorization": false,
+            "cookie": false,
+            "download": false,
+            "method": "GET",
+            "passcode": true,
+            "utc": "2026-12-04T12:16:03.428331Z"
+          },
+          {
+            "authorization": false,
+            "cookie": false,
+            "download": true,
+            "method": "GET",
+            "passcode": true,
+            "utc": "2026-12-04T12:16:29.226043Z"
+          },
+          {
+            "authorization": false,
+            "cookie": false,
+            "download": false,
+            "method": "GET",
+            "passcode": true,
+            "utc": "2026-12-04T12:16:54.118341Z"
+          }
+        ]
+      },
+      {
+        "recorded_utc": "2026-12-04T12:20:08.562578+00:00",
+        "step": "upload-pause-normal-quit",
+        "journal": {
+          "id": "D43BB0B6-AB36-43C7-BE19-7F9557805056",
+          "phase": "paused",
+          "confirmedBytes": 4194304,
+          "totalBytes": 67109037,
+          "revision": 7,
+          "epoch": 1,
+          "direction": "upload"
+        },
+        "app_process_absent": true,
+        "source": {
+          "path": "/tmp/cloudnest-native-ui-g11-resume-M5trYa/Resume checkpoint.bin",
+          "bytes": 67109037,
+          "sha256": "a1d2c963829a5a98ca9c48dba04dd2958870fa2dabc26b1935cb6188a6a1dba4"
+        },
+        "observed": "GUI pause displayed 4.2 MB; normal Cmd-Q, exact Alice binary process absent; stored journal remains paused at server-confirmed 4 MiB."
+      },
+      {
+        "recorded_utc": "2026-12-04T12:20:08.562935+00:00",
+        "step": "AI-invoice-and-IP",
+        "observed": "GUI natural query found Receipt scan.png using actual OCR (Laptop Computer/CNY5999/192.0.2.42). Config-IP query returned only Node configuration.toml with exact IP field; invoice with same printed IP excluded."
+      },
+      {
+        "recorded_utc": "2026-12-04T12:21:19.663851+00:00",
+        "step": "upload-reopen-resume",
+        "observed": "Exact app relaunched after process absence. Memory session required Alice reauthentication. GUI restored paused task at 4.2 MB; Continue resumed original task from 4 MiB. Completion still pending."
+      },
+      {
+        "recorded_utc": "2026-12-04T12:23:36.649896+00:00",
+        "step": "quota-and-audit",
+        "observed": "Actual admin conditional change file-entry cap unset→1, retained 13 files/folders. New-folder attempt rejected with quantity-specific GUI message, no new row. Changed cap 1→100000; new Quota restored folder succeeded, list 14. Audit filtered settings_update/success to two rows; native CSV export independently parsed two corresponding rows.",
+        "csv_rows": 2,
+        "csv_sha256": "15c03243b1b7ba0b4bec0531d77212063574d8d212456718307ada1f5ad0e0fd",
+        "gui_sha_matches": true
+      },
+      {
+        "recorded_utc": "2026-12-04T12:26:05.310592+00:00",
+        "step": "settings-stale-window",
+        "observed": "Both independent native processes authenticated as disposable Alice admin. Second process held share_default_expire_hours=24 edit form. First changed 24→48. Second attempted 24→72, received conflict, save/input disabled with close/refresh instruction. Closing reread settings=48. Bob-named process is Alice for this segment, not a Bob admin grant."
+      },
+      {
+        "recorded_utc": "2026-12-04T12:28:42.804748+00:00",
+        "step": "regenerate-save-deploy-three-tunnels",
+        "gui_config_id": 2,
+        "gui_command": "70ec4c9e8a89be27c3040e46d6b95bec",
+        "gui_receipt": "success / ok, one attempt",
+        "observed": "GUI selected registered server revision 1, previewed redacted token and actual TCP/HTTP/HTTPS mappings, saved new config 2 without deployment, then explicitly deployed from history.",
+        "probes": [
+          {
+            "protocol": "tcp",
+            "target": "127.0.0.1:51995",
+            "host": "127.0.0.1",
+            "sni": null,
+            "path": "/g11-resume-tcp-3ba935ad5d5c3831954db7d0fc3ac477",
+            "status": 200,
+            "sha256": "62d0d02600bc8d165ac3d52ab21de4d568f530076089ac71639f759187c0985f",
+            "exact_nonce_body": true
+          },
+          {
+            "protocol": "http",
+            "target": "127.0.0.1:51993",
+            "host": "example.com",
+            "sni": null,
+            "path": "/g11-resume-http-3ba935ad5d5c3831954db7d0fc3ac477",
+            "status": 200,
+            "sha256": "5eccc13b6eb323a4d8dfc01c4e34a5858be1cac136ce08297c22b61e76236ab7",
+            "exact_nonce_body": true
+          },
+          {
+            "protocol": "https",
+            "target": "127.0.0.1:51994",
+            "host": "example.com",
+            "sni": "example.com",
+            "path": "/g11-resume-https-3ba935ad5d5c3831954db7d0fc3ac477",
+            "status": 200,
+            "sha256": "1368f4fac9ce200ecadb7c34519ad998ae3d663b11efbb3018a46c73e9b8ae81",
+            "exact_nonce_body": true
+          }
+        ],
+        "scope": "Fresh loopback test, not a new public-server acceptance."
+      },
+      {
+        "recorded_utc": "2026-12-04T12:28:42.804762+00:00",
+        "step": "photo-partial-retry",
+        "observed": "Parallel photo upload while Alice upload active hit actual server 429; Scene A completed, B/C/D failed visibly with Continue. Retried original B alone and completed; original C now running. No concurrent limit raised and no success claimed for failed tasks."
+      },
+      {
+        "recorded_utc": "2026-12-04T12:29:40.693338+00:00",
+        "step": "frp-stop-after-regeneration",
+        "gui_command": "19640201541be13b12b98fb1bc7c6e09",
+        "receipt": "success/ok one attempt",
+        "tcp_refused": true
+      },
+      {
+        "recorded_utc": "2026-12-04T12:32:08.162220+00:00",
+        "step": "frp-restart-and-forget",
+        "gui_start_command": "7026b4b3b32b39c9df94050d4b2150b6",
+        "restart_nonce": "/g11-restarted-bf1b4e54cbff5e4cc3e45838e35f73f9",
+        "exact_restart_body": true,
+        "forget_command": "51d685e1c255ed9fdcaa3e65b889176a",
+        "forget_status": "succeeded",
+        "forget_code": "ok",
+        "before_reservations": 3,
+        "after_reservations": 0,
+        "tcp_refused_after_forget": true,
+        "scope": "Restart submitted via real GUI. forget_config submitted through real authenticated API to same disposable Agent; no native forget button claimed. Separate API probe session, not extracted GUI credentials."
+      },
+      {
+        "recorded_utc": "2026-12-04T12:35:56.740492+00:00",
+        "step": "download-pause-normal-quit",
+        "journal": {
+          "id": "A202788E-9B01-48C3-B39F-13B53F2ED404",
+          "name": "Verified resumed download.bin",
+          "phase": "paused",
+          "confirmedBytes": 25165824,
+          "totalBytes": 67109037,
+          "revision": 10,
+          "epoch": 0,
+          "direction": "download",
+          "persisted_chunks": 6
+        },
+        "app_process_absent": true,
+        "observed": "GUI paused at 25.2 MB, Cmd-Q ended exact Alice process. Complete 4 MiB chunks and checkpoint retained; resumed download/hash not yet claimed."
+      },
+      {
+        "recorded_utc": "2026-12-04T12:35:56.740765+00:00",
+        "step": "photo-date-query",
+        "observed": "All A/B/C/D real model indices available (one chunk each). After completion, GUI previous-year coastline query returns Scene A only; excludes identical undated B, previous-year forest C and current-year city D. Without year, A+B searchable, and port-city D appears as a tail semantic false positive.",
+        "limits": "Neutral names and explicit synthetic EXIF; 3 independent photographs/4 uploads, not a new generalization benchmark. D tail error preserved, no perfect precision claim."
+      },
+      {
+        "recorded_utc": "2026-12-04T12:35:56.740768+00:00",
+        "step": "start-after-forget",
+        "gui_command": "5ae5109349ec11b5859abda27fb776a3",
+        "gui_receipt": "failed/config_invalid one attempt",
+        "observed": "GUI runtime sample showed stopped/no deployment/0 expected proxies; user-requested start after trusted forget failed explicitly."
+      },
+      {
+        "recorded_utc": "2026-12-04T12:38:29.458198+00:00",
+        "step": "source-change-auto-reindex",
+        "file_id": 10,
+        "observed": "Actual native version upload changed Project Atlas.md v1/135 bytes to v2/137 bytes, old history retained. Real GUI query ORBIT-20261204 recovery checkpoint returned new Atlas source text first with keyword+semantic; also Demo Beta semantic and binary filename checkpoint match. No unique-only result claim.",
+        "index_api": {
+          "file_id": 10,
+          "filename": "Project Atlas.md",
+          "generation": 2,
+          "status": "done",
+          "attempts": 1,
+          "error_code": "",
+          "available_at": "2026-12-04T12:37:45.177852Z",
+          "updated_at": "2026-12-04T12:37:46.236579Z",
+          "source_current": true,
+          "indexed_current": true,
+          "chunk_count": 1,
+          "indexed_at": "2026-12-04T12:37:46.235414Z"
+        }
+      },
+      {
+        "recorded_utc": "2026-12-04T12:39:27.728379+00:00",
+        "step": "complete-upload-download-recovery",
+        "bytes": 67109037,
+        "source_sha256": "a1d2c963829a5a98ca9c48dba04dd2958870fa2dabc26b1935cb6188a6a1dba4",
+        "download_sha256": "a1d2c963829a5a98ca9c48dba04dd2958870fa2dabc26b1935cb6188a6a1dba4",
+        "source_matches": true,
+        "download_traces": [
+          {
+            "etag": "\"sha256-a1d2c963829a5a98ca9c48dba04dd2958870fa2dabc26b1935cb6188a6a1dba4\"",
+            "if_range": "",
+            "path": "/api/files/23/download",
+            "range": "bytes=0-",
+            "status": 206,
+            "utc": "2026-12-04T12:35:36.423321Z",
+            "written_bytes": 25427968
+          },
+          {
+            "etag": "\"sha256-a1d2c963829a5a98ca9c48dba04dd2958870fa2dabc26b1935cb6188a6a1dba4\"",
+            "if_range": "\"sha256-a1d2c963829a5a98ca9c48dba04dd2958870fa2dabc26b1935cb6188a6a1dba4\"",
+            "path": "/api/files/23/download",
+            "range": "bytes=25165824-",
+            "status": 206,
+            "utc": "2026-12-04T12:38:37.413992Z",
+            "written_bytes": 41943213
+          }
+        ],
+        "observed": "Upload pause/normal-exit/reauth/resume completed; download pause/normal-exit/reauth/resume completed. Exact total 64 MiB+173 bytes. Two real 206 requests; resume at persisted 24 MiB with original ETag If-Range.",
+        "scope": "Artificially paced private TLS fixture on this host, not throughput benchmark or a new GiB GUI claim."
+      },
+      {
+        "recorded_utc": "2026-12-04T12:42:20.398630+00:00",
+        "step": "readonly-live-photo",
+        "observed": "Second native process explicitly logged out Alice, logged in actual Bob (user2). Read-only pair visible; attempted unbind through GUI confirmation, server denied, selection/list cleared and controls disabled. Independent owner API GET confirmed pair still linked, then revoked both read grants with expected_permission=read.",
+        "setup": "Pair creation and read grants used real owner API in this second session; original native bind/play recorded in first session.",
+        "pair_create_time_after_get": "2026-12-04T12:40:19Z"
+      },
+      {
+        "recorded_utc": "2026-12-04T12:42:20.398630+00:00",
+        "step": "metrics-and-session-api",
+        "admin_metrics_status": 200,
+        "metrics_version": 1,
+        "ordinary_metrics_status": 403,
+        "old_token_after_logout_status": 401,
+        "scope": "Independent strict TLS API probe sessions; not extracted native GUI token. Actual native logout separately observed."
+      },
+      {
+        "recorded_utc": "2026-12-04T12:43:22.139418+00:00",
+        "step": "GUI-logout-and-shutdown",
+        "observed": "Bob media refresh after both grants revoked showed 0 pairs. Both actual native account screens explicitly logged out and returned empty username/password with disabled login. Normal Cmd-Q; exact two binary paths absent from process list. Unknown older helper left untouched.",
+        "health": [
+          {
+            "path": "/healthz",
+            "status": 200,
+            "value": "alive"
+          },
+          {
+            "path": "/readyz",
+            "status": 200,
+            "value": "ready"
+          }
+        ],
+        "native_processes_absent": true
+      }
+    ],
+    "calendar_fixture_provenance": [
+      {
+        "bytes": 3525117,
+        "name": "Scene A.png",
+        "offset": "+08:00",
+        "original_metadata_stripped": true,
+        "source": "beach-a",
+        "source_sha256": "34290e655970bd35b889284a14c8a2403dfa414e824f68c83d8ccdacb4e2451d",
+        "synthetic_capture_local": "2025:06:15 10:20:30",
+        "upload_sha256": "0dbfd2ebc5de8802dcc0a034500a94e05aa81d409f65f04babe8d7454e5c52e5"
+      },
+      {
+        "bytes": 3525020,
+        "name": "Scene B.png",
+        "offset": "+08:00",
+        "original_metadata_stripped": true,
+        "source": "beach-a",
+        "source_sha256": "34290e655970bd35b889284a14c8a2403dfa414e824f68c83d8ccdacb4e2451d",
+        "synthetic_capture_local": "",
+        "upload_sha256": "8a62007b0986c46ae3535b1d4ddc977eb38d37de70543a9bd3753b7b6fc8c004"
+      },
+      {
+        "bytes": 12281569,
+        "name": "Scene C.png",
+        "offset": "+08:00",
+        "original_metadata_stripped": true,
+        "source": "forest-a",
+        "source_sha256": "ee825733911502a2eecaf903f90be5d29a062c78216a41bea668f9d93bf5c8e0",
+        "synthetic_capture_local": "2025:06:15 10:20:30",
+        "upload_sha256": "e3f9da7980bbe085d281c7a644da3c4ece747e237f380cc5711e2588a4be326a"
+      },
+      {
+        "bytes": 7820575,
+        "name": "Scene D.png",
+        "offset": "+08:00",
+        "original_metadata_stripped": true,
+        "source": "city-a",
+        "source_sha256": "90831c7fe2dc60ed66b0d2f05a5a1134205c40547f450e6d9f31fead41606867",
+        "synthetic_capture_local": "2026:06:15 10:20:30",
+        "upload_sha256": "47e71778932e5573b06f26635d33c8947b4512bbb8f9d87739cd468a09c4b2f0"
+      }
+    ],
+    "calendar_scope": "Four uploads from three fixed public-source photos, one same-pixel undated negative. Neutral names, original metadata removed; 2025/2026 dates explicitly synthetic. Small demonstration, not a new quality benchmark.",
+    "source_change_input": {
+      "name": "Atlas current version.md",
+      "sha256": "2fefd15546dbdc1dfd9bc942f45d8189896884c3f352ab3b4281d4e5e5a1e49a",
+      "bytes": 137,
+      "marker": "ORBIT-20261204"
+    },
+    "observed_api_create_time_issue": {
+      "bind_response_create_time": "0001-01-01T00:00:00Z",
+      "later_get_create_time": "2026-12-04T12:40:19Z",
+      "scope": "Fresh disposable bind response; investigate after stopping fixture, no product-source edits during live acceptance."
+    },
+    "terminal": {
+      "fixture_case_passed": true,
+      "case_seconds": 1884.37,
+      "package_seconds": 1888.228,
+      "cleanup": {
+        "forced_stop": false,
+        "stopped": true,
+        "utc": "2026-12-04T12:43:23.228244Z"
+      },
+      "source_after": "/tmp/cloudnest-g11-demo-resume-after-20261204.json",
+      "source_inputs_changed": false,
+      "log_sha256": "8ac356d48eb7ba8379986f9e0b8f641dba59dda6f7c5dca059b038388c738b44",
+      "scope": "Manual fixture lifecycle passed; GUI/probe results are enumerated individually. Does not assert every subcase in the fourteen-step plan ran uninterrupted in this second session. Earlier expired session retained separately."
+    }
+  },
+  "postrun_model_inventory_utc": "2026-12-04T12:47:54.688855+00:00",
+  "postrun_models": [
+    {
+      "name": "qwen3-vl:2b-instruct",
+      "digest": "afc393e3572c07db0bc84aa460d928a16c75f3fbb9ca9e0dccc4fbd2dafb573e",
+      "bytes": 1930568531
+    },
+    {
+      "name": "qwen3-embedding:0.6b",
+      "digest": "ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d",
+      "bytes": 639150858
+    }
+  ],
+  "limits": [
+    "Actual pinned-TLS test entry uses shipping App/Core views, in-memory vault, private task journals and isolated Go/SQL/Redis/Agent; not production Keychain/system-trust combined login.",
+    "GUI fixture uses reference integration migrations. Actual production migration/restore proof is separately documented and CI-bound.",
+    "First session expired at 45-minute bound. Second fixture lifecycle passed; individual GUI/probe observations are enumerated. No claim all fourteen subcases ran in one uninterrupted full demonstration.",
+    "Manual source snapshots predate the separately tested Live Photo timestamp readback fix.",
+    "Four photo uploads from three fixed public photographs, synthetic dates and neutral filenames; port-city tail false positive preserved. No new broad quality benchmark or public FRP retest.",
+    "Model names/defaults and actual output were exercised; installed digests recorded at preparation/postrun, no per-document digest export for second GUI session.",
+    "Both test services/apps stopped; existing formal services and unknown historical helper were not changed. Deferred formal PR reviews unread; no PR merged."
+  ]
+}

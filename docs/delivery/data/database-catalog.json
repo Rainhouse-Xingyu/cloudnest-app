@@ -1,0 +1,5014 @@
+{
+  "schema": 1,
+  "source_head": "a2d60ec7a3d552265c4346decbe343d32fce1a4f",
+  "source_dirty": true,
+  "scope": "new guarded private database, production model plan/apply plus file-name/storage-reference migrations; no AutoMigrate or production data",
+  "model_version": "20261130_01_model_schema",
+  "source_files_sha256": {
+    "cloudnest_go/go.mod": "548d0ed9eb9aa96c374be38eab9199f908970eb031d0de0b1a4fa17470ce2999",
+    "cloudnest_go/go.sum": "ed011c719e2dc200fd0adcd84e7c504b36321fa949a1e53e9d77b070e1e181c3",
+    "cloudnest_go/internal/app/container.go": "a96a4fcf7ba777e3e3e007df87249e292b97c47ffaaba14d3bbc9e18ca72d163",
+    "cloudnest_go/internal/config/config.go": "419eea68f6583fead239b154be4d26224fb1c02a44c3125f685679c4458247f1",
+    "cloudnest_go/internal/middleware/auth.go": "5b28db28e423cf58a14911bb461e722ca672d004df8797ea191b8efb9184b039",
+    "cloudnest_go/internal/store/agent_schema.go": "4ebebedafff68b96210fbb8f4dc2301103f5bac9d06d56d92fb6df259d67ae5f",
+    "cloudnest_go/internal/store/ai_index_schema.go": "dc85d8ee3b9cf58a397703be86ec1dad01ba9294eecf641268706a2bb87e4bd5",
+    "cloudnest_go/internal/store/file_name_audit.go": "2f9ec849f0d3b95115b094daecfb134200ab2e3da0e8a532744d601aca795f41",
+    "cloudnest_go/internal/store/file_name_migration.go": "3e208304f4784ba0e70ce0f9958178bdfcf440f8ffc8c6e0a476c0a09a323cb5",
+    "cloudnest_go/internal/store/frp_mapping_schema.go": "aab3605087614379bb8594c27b314b57415869fbf30962f7dececc6c784cc531",
+    "cloudnest_go/internal/store/frp_reservation_schema.go": "c5f61a538aafa663f0f028923593c9aafcb52f98a5bf304f96efa35616b3fd4d",
+    "cloudnest_go/internal/store/frp_server_schema.go": "6dc14addaaed611748dfdcd429f2a6c4f1fd91ac1a026edba8cd1564a4ab341e",
+    "cloudnest_go/internal/store/live_photo_schema.go": "d62689802b587b0bd8fd26438984e5499a244ac69585b6223973683f484a34f3",
+    "cloudnest_go/internal/store/migrations/20261021_00_legacy_models.json": "2351eb8d41f01ff88c616c5013dd253062abc9c4bb03b70c8c5f815fd62f0280",
+    "cloudnest_go/internal/store/migrations/20261114_00_legacy_models.json": "06448d002e68fd964cb2afa89d31eb996597f5ac00e70b7a728b8fa2910160ee",
+    "cloudnest_go/internal/store/migrations/20261129_01_model_baseline.json": "61c5fe2abea9eae091f467abcf324834dd6f4d5203bfa04c6bd9b47a42532aac",
+    "cloudnest_go/internal/store/migrations/20261130_01_model_program.json": "3b6adcf93782f4495a87cb615b84049be06c994a7987d7c322f9d0c67f0fa87a",
+    "cloudnest_go/internal/store/model_migration_apply.go": "37d724b866c3f9c5e9bed66113670c5f610a6fd66035388c69936f6424841778",
+    "cloudnest_go/internal/store/model_migration_journal.go": "eab06d19de8803f083b0b20156a425e16f71ce1692c0c18f3d2bf02c38e85b23",
+    "cloudnest_go/internal/store/model_migration_plan.go": "d6c48dbc02cd24983249de9fd8c21f797b4984d2634558d05c7af51a17ce3d80",
+    "cloudnest_go/internal/store/model_migration_probe.go": "b502ae32d4fa35060af320ccd4b77fde2b1e8927163de6d4c29e807e8e5558fd",
+    "cloudnest_go/internal/store/model_migration_spec.go": "69f3bf6d63653503e44d8a6591237b2f4c7fb84be343503fa3404582fe821753",
+    "cloudnest_go/internal/store/model_reference_integration.go": "31b3c5ad9cf324918388cdc23123c2b13db69abfa1e849850497b5551ec883e7",
+    "cloudnest_go/internal/store/model_schema_catalog.go": "3b581305d216b443231f7b6d2c3bac313f86180b27fae92f9c68553868dc0510",
+    "cloudnest_go/internal/store/model_schema_plan.go": "2a5b6aec3ff5c6598e2c344710a8dc5b192495b0cf3dbcb5c01f8ad591511ae3",
+    "cloudnest_go/internal/store/mysql.go": "5903d0dcf990b390eb5ce2ad81e9a57493ee570f1fcf4335453e4f60a3e80740",
+    "cloudnest_go/internal/store/mysql_log.go": "273f474d91aead9b5001864683dedf90aabddc3b43cda69e4fadb4461d3f3128",
+    "cloudnest_go/internal/store/mysql_time.go": "f129322095b976488bdbad967a6552007beeaff7036b3bc654b63675ca903cff",
+    "cloudnest_go/internal/store/mysql_time_apply.go": "cd86332fb3ea2c3af24ed12c255b6f143e12d030556c69624cc910b027ee74f4",
+    "cloudnest_go/internal/store/mysql_time_audit.go": "849fcf63b517894420e0be1b26593d1a835529d8e48b84103f8ac6d77413eb55",
+    "cloudnest_go/internal/store/mysql_time_plan.go": "6f90bf048d0f60648fed6cf36e3c624101cf5f6c4e441753d5ea43fb25fcb800",
+    "cloudnest_go/internal/store/quota_schema.go": "68b8d2c21e93e592060ee87c58d3342530c1cb063ea2d4e8385ed3fe8048c1d0",
+    "cloudnest_go/internal/store/redis.go": "a8a6482729339e4284b50fddf9f44b68cc41d0a431b267440b00c008befa5716",
+    "cloudnest_go/internal/store/schema_audit.go": "b042164934b3e9fad17d86e5a4f4c29a32ef460d00029dec1eeea55275ad742b",
+    "cloudnest_go/internal/store/share_schema.go": "9859e1f742e88cfee1d5891e65f550ffb038b115ceeba1ae16be8e8b3df03c90",
+    "cloudnest_go/internal/store/storage_gc_schema.go": "b9522dfc422e55862aa37bcb3a06a37e808d155c557e1d7b05e101b7285d6a26",
+    "cloudnest_go/internal/store/storage_lease_schema.go": "1afeb233ffc6c05aef97bdabed1618eb60e3379c67375d40db9f6ce9ea047da8",
+    "cloudnest_go/internal/store/storage_reference_audit.go": "74f9993df3712bf7c48acc1f03190af85d2ed030d699c20a925bf1b15ecd9eb8",
+    "cloudnest_go/internal/store/storage_reference_migration.go": "aea4e3685502201e2601da538955898301b999aa471a65606ceb87db1c34c307",
+    "cloudnest_go/internal/store/transfer_schema.go": "fc90184421de7377b4b9bb935f8e42603ffc0570bb6bc492ad301c355a7b36ab",
+    "cloudnest_go/internal/store/upload_chunk_schema.go": "13c612e2f50e225a4ec5f1b40aabdc5ac4e0f0832553c1ec3d4913f1df91da36",
+    "cloudnest_go/internal/store/upload_result_schema.go": "6fab2a9ddb22cf38ece8d742469d5fd1ff4578b4b098cd8c245ce11306a297e8",
+    "cloudnest_go/internal/store/version_upload_schema.go": "90838232f8d6e8c9ba4e30eb3a3cdcab847c9043b120d86063c688b78860f931",
+    "cloudnest_go/internal/store/workspace_schema.go": "fd5d4f371f17396b5e4fbc2ab4e39ed82fb95208ec3498c582c4d7081f81695c",
+    "cloudnest_go/model/agent_binding.go": "3e9f2f2637a61597b7c29a6e4e25596509b0c35d955b964f9c94f6e35ae8dc27",
+    "cloudnest_go/model/agent_command.go": "f15254accdd4d89c331040f0b40035c8a071df393fa2011dd4ca298ae18d2f9d",
+    "cloudnest_go/model/ai_index.go": "ec7497aa4422bd3e3457a33da990bf55a4e2db2eca0aea7b9a1aca090db84370",
+    "cloudnest_go/model/command_time.go": "1124bd0922708bffbdb24b698aaa3fff041be7b2db165f7670660fccc7015aa2",
+    "cloudnest_go/model/frp_mapping_pool.go": "6a370827b047c07e5f3a2b2b5ce3e2aab1767ae5a657be9c0774c584b89f8ad2",
+    "cloudnest_go/model/frp_reservation.go": "b7126a1a0449c91b71a74f7e4cd38600ac331c9f2744bd6f11a28c9992aefaf1",
+    "cloudnest_go/model/frp_server.go": "1b38890cd296dedf494e99188c18ea7e97d777de9f447d43a1f8e773921515c1",
+    "cloudnest_go/model/models.go": "abbedd16e3380dc4993fdda054452a583223ef5ccf2911c5e50e19300247e8e2",
+    "cloudnest_go/model/transfer.go": "3d6af18484ec24edb536e633d1e24fa1df3c3346503478c53bf551d831b266e2"
+  },
+  "source_selection": "Pinned module, router, configuration, auth policy, production store/model sources and compiled migration JSON; includes platform/tagged files, not a compiler dependency manifest.",
+  "model_program_checksum": "3b6adcf93782f4495a87cb615b84049be06c994a7987d7c322f9d0c67f0fa87a",
+  "raw_export_sha256": "97796ea8bac30e14120b738ecb14c1592c571fbfa571d2cd8154305cd6152e12",
+  "schema_fingerprint": "1020467acf24b40c9904ce20145ce65492aa50ce26e5fd4d65c9f7fdf3bf9a88",
+  "counts": {
+    "checks": 1,
+    "columns": 310,
+    "constraints": 67,
+    "database_defaults": 1,
+    "events": 0,
+    "foreign_keys": 3,
+    "indexes": 140,
+    "key_columns": 81,
+    "migration_ledger": 3,
+    "parameters": 1,
+    "partitions": 40,
+    "routines": 1,
+    "tables": 40,
+    "triggers": 5,
+    "views": 0
+  },
+  "tables": [
+    {
+      "name": "agent_binding",
+      "purpose": "独立设备凭据、一次注册码摘要与撤销状态",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "columns": [
+        {
+          "column_name": "device_id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "owner_id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "enrollment_id",
+          "column_type": "char(32)",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "enrollment_digest",
+          "column_type": "binary(32)",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "enrollment_expires",
+          "column_type": "datetime(6)",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "credential_id",
+          "column_type": "char(32)",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "credential_digest",
+          "column_type": "binary(32)",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "last_seen_at",
+          "column_type": "datetime(6)",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "client_version",
+          "column_type": "varchar(64)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "column_name": "runtime_report",
+          "column_type": "varchar(640)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "device_id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "idx_agent_binding_owner_id",
+          "unique": false,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "owner_id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "uq_agent_credential_id",
+          "unique": true,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "credential_id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "uq_agent_enrollment_id",
+          "unique": true,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "enrollment_id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "agent_command",
+      "purpose": "持久白名单命令、租约、幂等与回执",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "columns": [
+        {
+          "column_name": "id",
+          "column_type": "char(32)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "device_id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "credential_id",
+          "column_type": "char(32)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "request_id",
+          "column_type": "char(32)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "action",
+          "column_type": "varchar(24)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "requested_config_id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "config_id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "config_sha256",
+          "column_type": "char(64)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "status",
+          "column_type": "varchar(16)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "attempts",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "claim_id",
+          "column_type": "char(32)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "lease_id",
+          "column_type": "char(32)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "lease_expires",
+          "column_type": "datetime(6)",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "expires_at",
+          "column_type": "datetime(6)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "created_at",
+          "column_type": "datetime(6)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "completed_at",
+          "column_type": "datetime(6)",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "diagnostic_data",
+          "column_type": "varchar(512)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "column_name": "result_code",
+          "column_type": "varchar(32)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "ix_agent_pending",
+          "unique": false,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "device_id",
+              "prefix": null,
+              "order": "A"
+            },
+            {
+              "name": "status",
+              "prefix": null,
+              "order": "A"
+            },
+            {
+              "name": "created_at",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "uq_agent_request",
+          "unique": true,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "device_id",
+              "prefix": null,
+              "order": "A"
+            },
+            {
+              "name": "request_id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "ai_index_chunk",
+      "purpose": "文本块、位移、向量与文件代次关联",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "columns": [
+        {
+          "column_name": "file_id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "ordinal",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "start_rune",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "end_rune",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "content",
+          "column_type": "text",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "vector",
+          "column_type": "varbinary(16384)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "file_id",
+              "prefix": null,
+              "order": "A"
+            },
+            {
+              "name": "ordinal",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "ai_index_document",
+      "purpose": "成功索引的来源/模型/提取类型与文件级状态",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "columns": [
+        {
+          "column_name": "extraction_kind",
+          "column_type": "varchar(32)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "column_name": "vision_model",
+          "column_type": "varchar(200)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "column_name": "vision_digest",
+          "column_type": "char(64)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "column_name": "has_ocr",
+          "column_type": "tinyint(1)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        },
+        {
+          "column_name": "captured_at_local",
+          "column_type": "datetime(6)",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "capture_offset",
+          "column_type": "varchar(6)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "column_name": "visual_description",
+          "column_type": "varchar(4096)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "column_name": "visual_tags",
+          "column_type": "varchar(4096)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "column_name": "file_id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "generation",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "source_hash",
+          "column_type": "char(64)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "pipeline",
+          "column_type": "varchar(64)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "embedding_model",
+          "column_type": "varchar(200)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "model_digest",
+          "column_type": "char(64)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "dimensions",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "chunk_count",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "text_bytes",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "indexed_at",
+          "column_type": "datetime(6)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "file_id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "ai_index_job",
+      "purpose": "持久索引意图、代次、租约和重试状态",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "columns": [
+        {
+          "column_name": "file_id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "generation",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "source_hash",
+          "column_type": "char(64)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "pipeline",
+          "column_type": "varchar(64)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "status",
+          "column_type": "varchar(20)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "attempts",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "available_at",
+          "column_type": "datetime(6)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "lease_until",
+          "column_type": "datetime(6)",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "lease_token",
+          "column_type": "char(64)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "error_code",
+          "column_type": "varchar(64)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "updated_at",
+          "column_type": "datetime(6)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "file_id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "idx_ai_index_expiry",
+          "unique": false,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "lease_until",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "idx_ai_index_ready",
+          "unique": false,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "pipeline",
+              "prefix": null,
+              "order": "A"
+            },
+            {
+              "name": "status",
+              "prefix": null,
+              "order": "A"
+            },
+            {
+              "name": "available_at",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "ai_metadata",
+      "purpose": "兼容的文件级OCR/标签/描述元数据",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "columns": [
+        {
+          "column_name": "source_hash",
+          "column_type": "char(64)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "column_name": "id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "auto_increment",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "file_id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "tags",
+          "column_type": "varchar(255)",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "description",
+          "column_type": "text",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "ocr_text",
+          "column_type": "text",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "create_time",
+          "column_type": "datetime",
+          "is_nullable": "YES",
+          "extra": "DEFAULT_GENERATED",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": "9ff7b5b715046baeffdb1af30ed68f6e43b40bf43d1f76734de5b26ecacb58e8"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "ai_task",
+      "purpose": "手动AI动作的结果历史",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "columns": [
+        {
+          "column_name": "id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "auto_increment",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "user_id",
+          "column_type": "bigint",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "file_id",
+          "column_type": "bigint",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "task_type",
+          "column_type": "varchar(50)",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "status",
+          "column_type": "varchar(20)",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "result",
+          "column_type": "text",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "create_time",
+          "column_type": "datetime",
+          "is_nullable": "YES",
+          "extra": "DEFAULT_GENERATED",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": "9ff7b5b715046baeffdb1af30ed68f6e43b40bf43d1f76734de5b26ecacb58e8"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "idx_ai_task_file_id",
+          "unique": false,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "file_id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "idx_ai_task_user_id",
+          "unique": false,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "user_id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "cloudnest_model_migration",
+      "purpose": "版本二基础模型执行计划与逐步恢复账本",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_bin",
+      "columns": [
+        {
+          "column_name": "version",
+          "column_type": "varchar(64)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "ascii",
+          "collation_name": "ascii_bin",
+          "default_sha256": null
+        },
+        {
+          "column_name": "program_checksum",
+          "column_type": "char(64)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "ascii",
+          "collation_name": "ascii_bin",
+          "default_sha256": null
+        },
+        {
+          "column_name": "plan_sha",
+          "column_type": "char(64)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "ascii",
+          "collation_name": "ascii_bin",
+          "default_sha256": null
+        },
+        {
+          "column_name": "plan_json",
+          "column_type": "longtext",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_bin",
+          "default_sha256": null
+        },
+        {
+          "column_name": "state",
+          "column_type": "varchar(16)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "ascii",
+          "collation_name": "ascii_bin",
+          "default_sha256": null
+        },
+        {
+          "column_name": "step",
+          "column_type": "bigint unsigned",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        },
+        {
+          "column_name": "tables_sha",
+          "column_type": "char(64)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "ascii",
+          "collation_name": "ascii_bin",
+          "default_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "column_name": "objects_sha",
+          "column_type": "char(64)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "ascii",
+          "collation_name": "ascii_bin",
+          "default_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "column_name": "created_at",
+          "column_type": "datetime(6)",
+          "is_nullable": "NO",
+          "extra": "DEFAULT_GENERATED",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": "d03e4f1e9470e5a136e005c9c7cd013b968b08a4e24f0f33a3968a57d91325b0"
+        },
+        {
+          "column_name": "updated_at",
+          "column_type": "datetime(6)",
+          "is_nullable": "NO",
+          "extra": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP(6)",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": "d03e4f1e9470e5a136e005c9c7cd013b968b08a4e24f0f33a3968a57d91325b0"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "version",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "cloudnest_schema_migration",
+      "purpose": "独立名称/存储引用迁移的版本与摘要账本",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "columns": [
+        {
+          "column_name": "version",
+          "column_type": "varchar(96)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "checksum",
+          "column_type": "char(64)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "ascii",
+          "collation_name": "ascii_bin",
+          "default_sha256": null
+        },
+        {
+          "column_name": "applied_at",
+          "column_type": "datetime(6)",
+          "is_nullable": "NO",
+          "extra": "DEFAULT_GENERATED",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": "d03e4f1e9470e5a136e005c9c7cd013b968b08a4e24f0f33a3968a57d91325b0"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "version",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "device",
+      "purpose": "FRP设备资料与退役状态",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "columns": [
+        {
+          "column_name": "retired_at",
+          "column_type": "datetime(6)",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "auto_increment",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "user_id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "device_name",
+          "column_type": "varchar(100)",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "device_ip",
+          "column_type": "varchar(50)",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "status",
+          "column_type": "tinyint",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+        },
+        {
+          "column_name": "create_time",
+          "column_type": "datetime",
+          "is_nullable": "YES",
+          "extra": "DEFAULT_GENERATED",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": "9ff7b5b715046baeffdb1af30ed68f6e43b40bf43d1f76734de5b26ecacb58e8"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "idx_device_retired_at",
+          "unique": false,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "retired_at",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "idx_device_user_id",
+          "unique": false,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "user_id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "file",
+      "purpose": "逻辑文件、目录树与当前内容指针",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "columns": [
+        {
+          "column_name": "id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "auto_increment",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "user_id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "filename",
+          "column_type": "varchar(255)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "parent_id",
+          "column_type": "bigint",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        },
+        {
+          "column_name": "is_folder",
+          "column_type": "tinyint",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        },
+        {
+          "column_name": "file_type",
+          "column_type": "varchar(50)",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "size",
+          "column_type": "bigint",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        },
+        {
+          "column_name": "storage_id",
+          "column_type": "bigint",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "workspace_id",
+          "column_type": "bigint",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "current_version",
+          "column_type": "bigint",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+        },
+        {
+          "column_name": "is_deleted",
+          "column_type": "tinyint",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        },
+        {
+          "column_name": "create_time",
+          "column_type": "datetime",
+          "is_nullable": "YES",
+          "extra": "DEFAULT_GENERATED",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": "9ff7b5b715046baeffdb1af30ed68f6e43b40bf43d1f76734de5b26ecacb58e8"
+        },
+        {
+          "column_name": "update_time",
+          "column_type": "datetime",
+          "is_nullable": "YES",
+          "extra": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": "9ff7b5b715046baeffdb1af30ed68f6e43b40bf43d1f76734de5b26ecacb58e8"
+        },
+        {
+          "column_name": "cn_active_scope_v1",
+          "column_type": "bigint",
+          "is_nullable": "YES",
+          "extra": "VIRTUAL GENERATED",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "cn_active_name_v1",
+          "column_type": "varchar(255)",
+          "is_nullable": "YES",
+          "extra": "VIRTUAL GENERATED",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "idx_cn_file_storage_v1",
+          "unique": false,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "storage_id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "idx_file_parent_id",
+          "unique": false,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "parent_id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "idx_file_user_id",
+          "unique": false,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "user_id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "idx_file_workspace_id",
+          "unique": false,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "workspace_id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "uq_file_active_name_v1",
+          "unique": true,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "cn_active_scope_v1",
+              "prefix": null,
+              "order": "A"
+            },
+            {
+              "name": "cn_active_name_v1",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        }
+      ],
+      "foreign_keys": [
+        {
+          "name": "cn_file_storage_v1",
+          "columns": [
+            "storage_id"
+          ],
+          "parent": "storage",
+          "parent_columns": [
+            "id"
+          ],
+          "on_update": "RESTRICT",
+          "on_delete": "RESTRICT"
+        }
+      ]
+    },
+    {
+      "name": "file_namespace",
+      "purpose": "命名和数量核验范围的事务锁键",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "columns": [
+        {
+          "column_name": "namespace_key",
+          "column_type": "varchar(64)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "namespace_key",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "file_permission",
+      "purpose": "单文件读写授权",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "columns": [
+        {
+          "column_name": "id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "auto_increment",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "file_id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "user_id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "permission",
+          "column_type": "enum('read','write','download')",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "idx_file_permission_file_id",
+          "unique": false,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "file_id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "idx_file_permission_user_id",
+          "unique": false,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "user_id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "file_version",
+      "purpose": "文件版本与来源验证状态",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "columns": [
+        {
+          "column_name": "id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "auto_increment",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "file_id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "version",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "source_verified",
+          "column_type": "tinyint(1)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        },
+        {
+          "column_name": "file_type",
+          "column_type": "varchar(50)",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "storage_id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "size",
+          "column_type": "bigint",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "create_user",
+          "column_type": "bigint",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "comment",
+          "column_type": "varchar(255)",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "create_time",
+          "column_type": "datetime",
+          "is_nullable": "YES",
+          "extra": "DEFAULT_GENERATED",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": "9ff7b5b715046baeffdb1af30ed68f6e43b40bf43d1f76734de5b26ecacb58e8"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "idx_cn_version_storage_v1",
+          "unique": false,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "storage_id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "idx_file_version",
+          "unique": true,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "file_id",
+              "prefix": null,
+              "order": "A"
+            },
+            {
+              "name": "version",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        }
+      ],
+      "foreign_keys": [
+        {
+          "name": "cn_version_storage_v1",
+          "columns": [
+            "storage_id"
+          ],
+          "parent": "storage",
+          "parent_columns": [
+            "id"
+          ],
+          "on_update": "RESTRICT",
+          "on_delete": "RESTRICT"
+        }
+      ]
+    },
+    {
+      "name": "frp_config",
+      "purpose": "设备配置版本、服务器版本引用与加密文本",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "columns": [
+        {
+          "column_name": "server_id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        },
+        {
+          "column_name": "server_revision_id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        },
+        {
+          "column_name": "id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "auto_increment",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "device_id",
+          "column_type": "bigint",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "config_text",
+          "column_type": "text",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "create_time",
+          "column_type": "datetime",
+          "is_nullable": "YES",
+          "extra": "DEFAULT_GENERATED",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": "9ff7b5b715046baeffdb1af30ed68f6e43b40bf43d1f76734de5b26ecacb58e8"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "idx_frp_config_server_id",
+          "unique": false,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "server_id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "idx_frp_config_server_revision_id",
+          "unique": false,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "server_revision_id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "frp_mapping",
+      "purpose": "设备映射、服务器作用域及规范化冲突键",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "columns": [
+        {
+          "column_name": "server_id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        },
+        {
+          "column_name": "id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "auto_increment",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "device_id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "local_port",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "remote_port",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "domain",
+          "column_type": "varchar(100)",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "status",
+          "column_type": "tinyint",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+        },
+        {
+          "column_name": "create_time",
+          "column_type": "datetime",
+          "is_nullable": "YES",
+          "extra": "DEFAULT_GENERATED",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": "9ff7b5b715046baeffdb1af30ed68f6e43b40bf43d1f76734de5b26ecacb58e8"
+        },
+        {
+          "column_name": "cn_domain_key_v1",
+          "column_type": "varchar(108)",
+          "is_nullable": "YES",
+          "extra": "STORED GENERATED",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_bin",
+          "default_sha256": null
+        },
+        {
+          "column_name": "cn_port_key_v2",
+          "column_type": "bigint",
+          "is_nullable": "YES",
+          "extra": "STORED GENERATED",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "idx_frp_mapping_server_id",
+          "unique": false,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "server_id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "uq_frp_domain_v2",
+          "unique": true,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "server_id",
+              "prefix": null,
+              "order": "A"
+            },
+            {
+              "name": "cn_domain_key_v1",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "uq_frp_port_v2",
+          "unique": true,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "server_id",
+              "prefix": null,
+              "order": "A"
+            },
+            {
+              "name": "cn_port_key_v2",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "frp_mapping_pool",
+      "purpose": "映射资源分配的数据库锁锚点",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "columns": [
+        {
+          "column_name": "id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "frp_reservation",
+      "purpose": "部署后保留的运行资源占用",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "columns": [
+        {
+          "column_name": "id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "auto_increment",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "owner_id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "device_id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "credential_id",
+          "column_type": "varchar(32)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "reference",
+          "column_type": "varchar(64)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "config_id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "server_id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "kind",
+          "column_type": "varchar(8)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "resource",
+          "column_type": "varchar(253)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "reconciled_at",
+          "column_type": "datetime(6)",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "idx_frp_reservation_config_id",
+          "unique": false,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "config_id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "idx_frp_reservation_owner_id",
+          "unique": false,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "owner_id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "ix_frp_reservation_generation",
+          "unique": false,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "device_id",
+              "prefix": null,
+              "order": "A"
+            },
+            {
+              "name": "credential_id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "ix_frp_reservation_resource",
+          "unique": false,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "server_id",
+              "prefix": null,
+              "order": "A"
+            },
+            {
+              "name": "kind",
+              "prefix": null,
+              "order": "A"
+            },
+            {
+              "name": "resource",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "uq_frp_reservation_reference",
+          "unique": true,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "reference",
+              "prefix": null,
+              "order": "A"
+            },
+            {
+              "name": "kind",
+              "prefix": null,
+              "order": "A"
+            },
+            {
+              "name": "resource",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "frp_reservation_schema",
+      "purpose": "运行占用协议版本标记",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "columns": [
+        {
+          "column_name": "id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "version",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "frp_server",
+      "purpose": "服务器身份与当前登记状态",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "columns": [
+        {
+          "column_name": "id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "auto_increment",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "user_id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "address",
+          "column_type": "varchar(253)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "port",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "revision_id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        },
+        {
+          "column_name": "enabled",
+          "column_type": "tinyint(1)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "created_at",
+          "column_type": "datetime(6)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "idx_frp_server_user_id",
+          "unique": false,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "user_id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "uq_frp_server_endpoint",
+          "unique": true,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "address",
+              "prefix": null,
+              "order": "A"
+            },
+            {
+              "name": "port",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "frp_server_revision",
+      "purpose": "服务器不可变版本和加密配置资料",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "columns": [
+        {
+          "column_name": "id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "auto_increment",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "server_id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "data",
+          "column_type": "text",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "created_at",
+          "column_type": "datetime(6)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "idx_frp_server_revision_server_id",
+          "unique": false,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "server_id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "live_photo",
+      "purpose": "照片与视频的逻辑配对",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "columns": [
+        {
+          "column_name": "id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "auto_increment",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "image_file_id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "video_file_id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "create_time",
+          "column_type": "datetime",
+          "is_nullable": "YES",
+          "extra": "DEFAULT_GENERATED",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": "9ff7b5b715046baeffdb1af30ed68f6e43b40bf43d1f76734de5b26ecacb58e8"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "uq_live_photo_image_v1",
+          "unique": true,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "image_file_id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "uq_live_photo_video_v1",
+          "unique": true,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "video_file_id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "operation_log",
+      "purpose": "操作主体、对象、动作、结果与审计时间",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "columns": [
+        {
+          "column_name": "id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "auto_increment",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "user_id",
+          "column_type": "bigint",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "file_id",
+          "column_type": "bigint",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "action",
+          "column_type": "varchar(50)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "status",
+          "column_type": "varchar(20)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": "aee408847d35e44e99430f0979c3357b85fe8dbb4535a494301198adbee85f27"
+        },
+        {
+          "column_name": "detail",
+          "column_type": "varchar(500)",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "client_ip",
+          "column_type": "varchar(64)",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "create_time",
+          "column_type": "datetime",
+          "is_nullable": "YES",
+          "extra": "DEFAULT_GENERATED",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": "9ff7b5b715046baeffdb1af30ed68f6e43b40bf43d1f76734de5b26ecacb58e8"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "idx_operation_log_action",
+          "unique": false,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "action",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "idx_operation_log_file_id",
+          "unique": false,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "file_id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "idx_operation_log_user_id",
+          "unique": false,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "user_id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "role",
+      "purpose": "角色定义",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "columns": [
+        {
+          "column_name": "id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "auto_increment",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "role_name",
+          "column_type": "varchar(50)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "description",
+          "column_type": "varchar(255)",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "uni_role_role_name",
+          "unique": true,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "role_name",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "share",
+      "purpose": "分享码、提取码哈希、到期和下载次数",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "columns": [
+        {
+          "column_name": "id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "auto_increment",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "file_id",
+          "column_type": "bigint",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "user_id",
+          "column_type": "bigint",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "share_code",
+          "column_type": "varchar(20)",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "passcode_hash",
+          "column_type": "varchar(60)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "column_name": "max_downloads",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        },
+        {
+          "column_name": "download_count",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        },
+        {
+          "column_name": "expire_time",
+          "column_type": "datetime",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "create_time",
+          "column_type": "datetime",
+          "is_nullable": "YES",
+          "extra": "DEFAULT_GENERATED",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": "9ff7b5b715046baeffdb1af30ed68f6e43b40bf43d1f76734de5b26ecacb58e8"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "uni_share_share_code",
+          "unique": true,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "share_code",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "storage",
+      "purpose": "SHA-256标识的物理对象与托管状态",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "columns": [
+        {
+          "column_name": "managed",
+          "column_type": "tinyint(1)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        },
+        {
+          "column_name": "managed_root",
+          "column_type": "varchar(500)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "column_name": "managed_path",
+          "column_type": "varchar(500)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "column_name": "orphaned_at",
+          "column_type": "datetime(6)",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "gc_token",
+          "column_type": "char(64)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "column_name": "gc_path",
+          "column_type": "varchar(500)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "column_name": "quarantined_at",
+          "column_type": "datetime(6)",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "state",
+          "column_type": "varchar(24)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": "96879611650f80a81392a52e0db9b0237669087c4518e1c130e541a505e0eeef"
+        },
+        {
+          "column_name": "id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "auto_increment",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "file_hash",
+          "column_type": "char(64)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "file_path",
+          "column_type": "varchar(500)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "file_size",
+          "column_type": "bigint",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "create_time",
+          "column_type": "datetime",
+          "is_nullable": "YES",
+          "extra": "DEFAULT_GENERATED",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": "9ff7b5b715046baeffdb1af30ed68f6e43b40bf43d1f76734de5b26ecacb58e8"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "idx_storage_gc",
+          "unique": false,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "managed",
+              "prefix": null,
+              "order": "A"
+            },
+            {
+              "name": "state",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "uni_storage_file_hash",
+          "unique": true,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "file_hash",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "storage_garbage",
+      "purpose": "受控回收状态和证据",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "columns": [
+        {
+          "column_name": "token",
+          "column_type": "char(64)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "storage_id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "root",
+          "column_type": "varchar(500)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "original_path",
+          "column_type": "varchar(500)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "trash_path",
+          "column_type": "varchar(500)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "file_hash",
+          "column_type": "char(64)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "file_size",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "status",
+          "column_type": "varchar(24)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "created_at",
+          "column_type": "datetime(6)",
+          "is_nullable": "NO",
+          "extra": "DEFAULT_GENERATED",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": "d03e4f1e9470e5a136e005c9c7cd013b968b08a4e24f0f33a3968a57d91325b0"
+        },
+        {
+          "column_name": "completed_at",
+          "column_type": "datetime(6)",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "token",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "idx_storage_garbage_status",
+          "unique": false,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "status",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "idx_storage_garbage_storage_id",
+          "unique": false,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "storage_id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "storage_quota_policy",
+      "purpose": "容量/数量策略的锁锚点",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "columns": [
+        {
+          "column_name": "id",
+          "column_type": "tinyint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "storage_read_lease",
+      "purpose": "限期保留物理对象的读取租约",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "columns": [
+        {
+          "column_name": "token",
+          "column_type": "char(64)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "storage_id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "expires_at",
+          "column_type": "datetime(6)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "token",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "idx_storage_read_lease_expires_at",
+          "unique": false,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "expires_at",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "idx_storage_read_lease_storage_id",
+          "unique": false,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "storage_id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        }
+      ],
+      "foreign_keys": [
+        {
+          "name": "fk_storage_read_lease_storage",
+          "columns": [
+            "storage_id"
+          ],
+          "parent": "storage",
+          "parent_columns": [
+            "id"
+          ],
+          "on_update": "RESTRICT",
+          "on_delete": "RESTRICT"
+        }
+      ]
+    },
+    {
+      "name": "system_setting",
+      "purpose": "系统/个人配置键值",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "columns": [
+        {
+          "column_name": "id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "auto_increment",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "setting_key",
+          "column_type": "varchar(100)",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "setting_value",
+          "column_type": "varchar(255)",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "description",
+          "column_type": "varchar(255)",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "uni_system_setting_setting_key",
+          "unique": true,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "setting_key",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "transfer_artifact",
+      "purpose": "上传候选、归档、缓存的持久登记与清理状态",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "columns": [
+        {
+          "column_name": "cache_key",
+          "column_type": "char(64)",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "transfer_epoch",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        },
+        {
+          "column_name": "token",
+          "column_type": "char(64)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "volume_id",
+          "column_type": "char(64)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "relative_path",
+          "column_type": "varchar(500)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "user_id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "task_id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "kind",
+          "column_type": "varchar(16)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "state",
+          "column_type": "varchar(16)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "bytes",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "size",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        },
+        {
+          "column_name": "sha256",
+          "column_type": "char(64)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "column_name": "device",
+          "column_type": "bigint unsigned",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        },
+        {
+          "column_name": "inode",
+          "column_type": "bigint unsigned",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        },
+        {
+          "column_name": "expires_at",
+          "column_type": "datetime(6)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "created_at",
+          "column_type": "datetime(6)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "token",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "idx_transfer_artifact_task_id",
+          "unique": false,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "task_id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "idx_transfer_artifact_user_id",
+          "unique": false,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "user_id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "idx_transfer_cache",
+          "unique": true,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "volume_id",
+              "prefix": null,
+              "order": "A"
+            },
+            {
+              "name": "cache_key",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "idx_transfer_path",
+          "unique": true,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "volume_id",
+              "prefix": null,
+              "order": "A"
+            },
+            {
+              "name": "relative_path",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "idx_transfer_reconcile",
+          "unique": false,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "volume_id",
+              "prefix": null,
+              "order": "A"
+            },
+            {
+              "name": "state",
+              "prefix": null,
+              "order": "A"
+            },
+            {
+              "name": "expires_at",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "transfer_volume",
+      "purpose": "临时卷身份与共享容量配置",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "columns": [
+        {
+          "column_name": "id",
+          "column_type": "char(64)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "root_path",
+          "column_type": "varchar(500)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "limit_bytes",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "min_free_bytes",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "upload_chunk",
+      "purpose": "已确认不可变分片的身份",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "columns": [
+        {
+          "column_name": "artifact_token",
+          "column_type": "char(64)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "column_name": "sha256",
+          "column_type": "char(64)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "column_name": "md5",
+          "column_type": "char(32)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "column_name": "id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "auto_increment",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "upload_id",
+          "column_type": "varchar(100)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "chunk_index",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "chunk_size",
+          "column_type": "bigint",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "chunk_path",
+          "column_type": "varchar(500)",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "status",
+          "column_type": "tinyint",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        },
+        {
+          "column_name": "create_time",
+          "column_type": "datetime",
+          "is_nullable": "YES",
+          "extra": "DEFAULT_GENERATED",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": "9ff7b5b715046baeffdb1af30ed68f6e43b40bf43d1f76734de5b26ecacb58e8"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "idx_upload_chunk",
+          "unique": true,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "upload_id",
+              "prefix": null,
+              "order": "A"
+            },
+            {
+              "name": "chunk_index",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "idx_upload_chunk_artifact_token",
+          "unique": false,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "artifact_token",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "upload_task",
+      "purpose": "上传意图、代次、预留、终态与完成回执",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "columns": [
+        {
+          "column_name": "version_file_id",
+          "column_type": "bigint",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "version_base",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        },
+        {
+          "column_name": "version_comment",
+          "column_type": "varchar(255)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "column_name": "quota_user_id",
+          "column_type": "bigint",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "transfer_epoch",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        },
+        {
+          "column_name": "transfer_protocol",
+          "column_type": "smallint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        },
+        {
+          "column_name": "transfer_volume",
+          "column_type": "char(64)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "column_name": "merge_artifact",
+          "column_type": "char(64)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "column_name": "chunk_protocol",
+          "column_type": "smallint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        },
+        {
+          "column_name": "result_version",
+          "column_type": "smallint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        },
+        {
+          "column_name": "result_file_id",
+          "column_type": "bigint",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "result_json",
+          "column_type": "text",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "contract_version",
+          "column_type": "smallint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        },
+        {
+          "column_name": "reserved_bytes",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        },
+        {
+          "column_name": "parent_id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        },
+        {
+          "column_name": "expires_at",
+          "column_type": "datetime(6)",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "auto_increment",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "upload_id",
+          "column_type": "varchar(100)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "user_id",
+          "column_type": "bigint",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "filename",
+          "column_type": "varchar(255)",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "total_size",
+          "column_type": "bigint",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "chunk_size",
+          "column_type": "bigint",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "total_chunks",
+          "column_type": "bigint",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "uploaded_chunks",
+          "column_type": "bigint",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        },
+        {
+          "column_name": "status",
+          "column_type": "tinyint",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        },
+        {
+          "column_name": "create_time",
+          "column_type": "datetime",
+          "is_nullable": "YES",
+          "extra": "DEFAULT_GENERATED",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": "9ff7b5b715046baeffdb1af30ed68f6e43b40bf43d1f76734de5b26ecacb58e8"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "idx_upload_quota",
+          "unique": false,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "user_id",
+              "prefix": null,
+              "order": "A"
+            },
+            {
+              "name": "contract_version",
+              "prefix": null,
+              "order": "A"
+            },
+            {
+              "name": "status",
+              "prefix": null,
+              "order": "A"
+            },
+            {
+              "name": "expires_at",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "idx_upload_task_expires_at",
+          "unique": false,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "expires_at",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "idx_version_upload_quota",
+          "unique": false,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "quota_user_id",
+              "prefix": null,
+              "order": "A"
+            },
+            {
+              "name": "contract_version",
+              "prefix": null,
+              "order": "A"
+            },
+            {
+              "name": "status",
+              "prefix": null,
+              "order": "A"
+            },
+            {
+              "name": "expires_at",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "idx_version_upload_target",
+          "unique": false,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "version_file_id",
+              "prefix": null,
+              "order": "A"
+            },
+            {
+              "name": "status",
+              "prefix": null,
+              "order": "A"
+            },
+            {
+              "name": "expires_at",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "uni_upload_task_upload_id",
+          "unique": true,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "upload_id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "user",
+      "purpose": "账户、启用状态与认证代次",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "columns": [
+        {
+          "column_name": "auth_version",
+          "column_type": "bigint unsigned",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        },
+        {
+          "column_name": "id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "auto_increment",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "username",
+          "column_type": "varchar(50)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "password",
+          "column_type": "varchar(255)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "email",
+          "column_type": "varchar(100)",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "status",
+          "column_type": "tinyint",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+        },
+        {
+          "column_name": "create_time",
+          "column_type": "datetime",
+          "is_nullable": "YES",
+          "extra": "DEFAULT_GENERATED",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": "9ff7b5b715046baeffdb1af30ed68f6e43b40bf43d1f76734de5b26ecacb58e8"
+        },
+        {
+          "column_name": "update_time",
+          "column_type": "datetime",
+          "is_nullable": "YES",
+          "extra": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": "9ff7b5b715046baeffdb1af30ed68f6e43b40bf43d1f76734de5b26ecacb58e8"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "uni_user_username",
+          "unique": true,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "username",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "user_path_permission",
+      "purpose": "按用户自定义方法/路径授权",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "columns": [
+        {
+          "column_name": "id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "auto_increment",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "user_id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "path",
+          "column_type": "varchar(255)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "method",
+          "column_type": "varchar(10)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1"
+        },
+        {
+          "column_name": "create_time",
+          "column_type": "datetime",
+          "is_nullable": "YES",
+          "extra": "DEFAULT_GENERATED",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": "9ff7b5b715046baeffdb1af30ed68f6e43b40bf43d1f76734de5b26ecacb58e8"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "idx_user_path_method",
+          "unique": true,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "user_id",
+              "prefix": null,
+              "order": "A"
+            },
+            {
+              "name": "path",
+              "prefix": null,
+              "order": "A"
+            },
+            {
+              "name": "method",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "idx_user_path_permission_user_id",
+          "unique": false,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "user_id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "user_role",
+      "purpose": "账户与角色的逻辑关联",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "columns": [
+        {
+          "column_name": "id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "auto_increment",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "user_id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "role_id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "idx_user_role_role_id",
+          "unique": false,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "role_id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "idx_user_role_user_id",
+          "unique": false,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "user_id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "user_storage_ledger",
+      "purpose": "用户逻辑用量及上传预留账本",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "columns": [
+        {
+          "column_name": "user_id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "used_bytes",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        },
+        {
+          "column_name": "reserved_bytes",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        },
+        {
+          "column_name": "unmetered_refs",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        },
+        {
+          "column_name": "accounting_valid",
+          "column_type": "tinyint(1)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        },
+        {
+          "column_name": "revision",
+          "column_type": "bigint unsigned",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        },
+        {
+          "column_name": "updated_at",
+          "column_type": "datetime(6)",
+          "is_nullable": "NO",
+          "extra": "DEFAULT_GENERATED",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": "d03e4f1e9470e5a136e005c9c7cd013b968b08a4e24f0f33a3968a57d91325b0"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "user_id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "workspace",
+      "purpose": "协作空间、所有者与实际根目录",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "columns": [
+        {
+          "column_name": "id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "auto_increment",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "name",
+          "column_type": "varchar(100)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        },
+        {
+          "column_name": "root_file_id",
+          "column_type": "bigint",
+          "is_nullable": "YES",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "owner_id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "create_time",
+          "column_type": "datetime",
+          "is_nullable": "YES",
+          "extra": "DEFAULT_GENERATED",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": "9ff7b5b715046baeffdb1af30ed68f6e43b40bf43d1f76734de5b26ecacb58e8"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "idx_workspace_owner_id",
+          "unique": false,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "owner_id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "uq_workspace_root_v1",
+          "unique": true,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "root_file_id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "workspace_user",
+      "purpose": "空间成员及viewer/editor等角色",
+      "engine": "InnoDB",
+      "collation": "utf8mb4_0900_ai_ci",
+      "columns": [
+        {
+          "column_name": "id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "auto_increment",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "workspace_id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "user_id",
+          "column_type": "bigint",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": null,
+          "collation_name": null,
+          "default_sha256": null
+        },
+        {
+          "column_name": "role",
+          "column_type": "varchar(20)",
+          "is_nullable": "NO",
+          "extra": "",
+          "character_set_name": "utf8mb4",
+          "collation_name": "utf8mb4_0900_ai_ci",
+          "default_sha256": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        },
+        {
+          "name": "idx_ws_user",
+          "unique": true,
+          "type": "BTREE",
+          "visible": "YES",
+          "columns": [
+            {
+              "name": "workspace_id",
+              "prefix": null,
+              "order": "A"
+            },
+            {
+              "name": "user_id",
+              "prefix": null,
+              "order": "A"
+            }
+          ]
+        }
+      ],
+      "foreign_keys": []
+    }
+  ],
+  "triggers": [
+    {
+      "trigger_name": "cn_agent_device_change_v1",
+      "event_manipulation": "UPDATE",
+      "event_object_table": "device",
+      "action_order": "1",
+      "action_orientation": "ROW",
+      "action_timing": "AFTER",
+      "statement_sha256": "5646ec46baea62cccc55c24e8d6b86eb8ae55ba7c1950dd170c39f749a3aef3c",
+      "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+      "definer": "cloudnest_test@127.0.0.1",
+      "character_set_client": "utf8mb4",
+      "collation_connection": "utf8mb4_0900_ai_ci",
+      "database_collation": "utf8mb4_0900_ai_ci"
+    },
+    {
+      "trigger_name": "cn_agent_device_delete_v1",
+      "event_manipulation": "DELETE",
+      "event_object_table": "device",
+      "action_order": "1",
+      "action_orientation": "ROW",
+      "action_timing": "AFTER",
+      "statement_sha256": "9c78e7e26dfe8bdc59e59ec944b17b15cc4e7a143412f13951313d270c3d89db",
+      "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+      "definer": "cloudnest_test@127.0.0.1",
+      "character_set_client": "utf8mb4",
+      "collation_connection": "utf8mb4_0900_ai_ci",
+      "database_collation": "utf8mb4_0900_ai_ci"
+    },
+    {
+      "trigger_name": "cn_agent_device_retire_v1",
+      "event_manipulation": "UPDATE",
+      "event_object_table": "device",
+      "action_order": "2",
+      "action_orientation": "ROW",
+      "action_timing": "AFTER",
+      "statement_sha256": "0afd6dbf8986781f27be39dcc8609f0b361478f627eca95541e82c4b88ec83b3",
+      "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+      "definer": "cloudnest_test@127.0.0.1",
+      "character_set_client": "utf8mb4",
+      "collation_connection": "utf8mb4_0900_ai_ci",
+      "database_collation": "utf8mb4_0900_ai_ci"
+    },
+    {
+      "trigger_name": "cn_agent_user_delete_v1",
+      "event_manipulation": "DELETE",
+      "event_object_table": "user",
+      "action_order": "1",
+      "action_orientation": "ROW",
+      "action_timing": "AFTER",
+      "statement_sha256": "dd9197ab9f02cfe815fa6489d0c3f049d11739d0c3a3ce78e045feb815c92a06",
+      "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+      "definer": "cloudnest_test@127.0.0.1",
+      "character_set_client": "utf8mb4",
+      "collation_connection": "utf8mb4_0900_ai_ci",
+      "database_collation": "utf8mb4_0900_ai_ci"
+    },
+    {
+      "trigger_name": "cn_agent_user_disable_v1",
+      "event_manipulation": "UPDATE",
+      "event_object_table": "user",
+      "action_order": "1",
+      "action_orientation": "ROW",
+      "action_timing": "AFTER",
+      "statement_sha256": "5a24b6d1535e261993803f2a9b55d05c26fe9fdd5ece0803198e37bd34c392f1",
+      "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+      "definer": "cloudnest_test@127.0.0.1",
+      "character_set_client": "utf8mb4",
+      "collation_connection": "utf8mb4_0900_ai_ci",
+      "database_collation": "utf8mb4_0900_ai_ci"
+    }
+  ],
+  "routines": [
+    {
+      "routine_name": "cn_agent_trigger_check_v2",
+      "routine_type": "PROCEDURE",
+      "return_type_sha256": null,
+      "routine_body": "SQL",
+      "definition_sha256": "9dfb3d472b26c90e5e096a2ad8c3a4a23b44dd48b8ba5214468088bf3886139b",
+      "is_deterministic": "NO",
+      "sql_data_access": "READS SQL DATA",
+      "security_type": "DEFINER",
+      "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+      "definer": "cloudnest_test@127.0.0.1",
+      "character_set_client": "utf8mb4",
+      "collation_connection": "utf8mb4_0900_ai_ci",
+      "database_collation": "utf8mb4_0900_ai_ci"
+    }
+  ],
+  "migration_ledger": [
+    {
+      "version": "20261022_01_file_active_names",
+      "checksum": "3ba090123f60c0c508020a7b24bc2602bf5371a33013d701d0a900b609172425"
+    },
+    {
+      "version": "20261022_02_file_storage_refs",
+      "checksum": "2fbd2be87b71ebe2d8872bf255e3a38e6a3ab0e073cf41f857ff67c4c043f98c"
+    },
+    {
+      "version": "20261022_03_version_storage_refs",
+      "checksum": "410a7e07310fbccfd022ebae00efcfe3092108177bd25186bde1f8134de05f2c"
+    }
+  ],
+  "limits": "Actual private schema after production migrations, not production-user data. Physical foreign keys are explicit; other domain links are logical. Index count in the raw audit counts components, not distinct index objects."
+}
